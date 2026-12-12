@@ -349,8 +349,8 @@ const Recipe *get_recipes(int &r_count) {
 		{ { "first_person", TTRC("First person"), TTRC("Walk and look around a small level."), "GuiVisibilityVisible", ProjectTemplates::TONE_INFO }, build_first_person, add_movement_actions },
 		{ { "interface_app", TTRC("Interface app"), TTRC("Menus and forms, no game."), "CanvasLayer", ProjectTemplates::TONE_SUCCESS }, build_interface_app, nullptr },
 		{ { ProjectTemplates::SAMPLE_ID, TTRC("Lantern Cove"), TTRC("A harbour at dusk to look around."), "Camera", ProjectTemplates::TONE_WARNING }, LanternCove::build, nullptr },
-		{ { ProjectTemplates::COSMIC_COLLECTOR_ID, TTRC("Cosmic Collector (2D)"), TTRC("Collect crystals, avoid walls, and build your own 2D game."), "2D", ProjectTemplates::TONE_INFO }, nullptr, nullptr, &UgnStarterTemplates::cosmic_collector },
-		{ { ProjectTemplates::ORBITAL_COURSE_ID, TTRC("Orbital Course (3D)"), TTRC("Run, jump, and collect beacons in a playable 3D course."), "3D", ProjectTemplates::TONE_ACCENT }, nullptr, nullptr, &UgnStarterTemplates::orbital_course },
+		{ { ProjectTemplates::COSMIC_COLLECTOR_ID, TTRC("Cosmic Collector — Simple 2D"), TTRC("Simple 2D learning project: movement, collectibles, scoring, and restart."), "2D", ProjectTemplates::TONE_INFO }, nullptr, nullptr, &UgnStarterTemplates::cosmic_collector },
+		{ { ProjectTemplates::ORBITAL_COURSE_ID, TTRC("Orbital Course — Simple 3D"), TTRC("Simple 3D learning project: camera, movement, jumping, and beacons."), "3D", ProjectTemplates::TONE_ACCENT }, nullptr, nullptr, &UgnStarterTemplates::orbital_course },
 	};
 	r_count = sizeof(recipes) / sizeof(recipes[0]);
 	return recipes;
