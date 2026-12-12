@@ -281,10 +281,12 @@ Error apply_starter(const UgnStarterTemplates::Entry &p_starter, const String &p
 	ERR_FAIL_COND_V_MSG(directory.is_null(), err, vformat("Cannot open the new project folder: %s", p_dir));
 	// ProjectForm saves project.orblit after this succeeds. Protect it as well
 	// as every copied resource, including files other than the main scene.
-	ERR_FAIL_COND_V_MSG(directory->file_exists("project.orblit") || directory->dir_exists("project.orblit") || directory->is_link("project.orblit"), ERR_ALREADY_EXISTS, "The destination already contains project.orblit.");
+	// Windows link checks require an absolute path, unlike file_exists.
+	const String destination = directory->get_current_dir();
+	ERR_FAIL_COND_V_MSG(directory->file_exists("project.orblit") || directory->dir_exists("project.orblit") || directory->is_link(destination.path_join("project.orblit")), ERR_ALREADY_EXISTS, "The destination already contains project.orblit.");
 	for (int i = 0; i < p_starter.file_count; i++) {
 		const String name = p_starter.files[i].name;
-		ERR_FAIL_COND_V_MSG(directory->file_exists(name) || directory->dir_exists(name) || directory->is_link(name), ERR_ALREADY_EXISTS, vformat("The starter project would replace an existing file: %s", name));
+		ERR_FAIL_COND_V_MSG(directory->file_exists(name) || directory->dir_exists(name) || directory->is_link(destination.path_join(name)), ERR_ALREADY_EXISTS, vformat("The starter project would replace an existing file: %s", name));
 	}
 
 	Vector<String> created_files;

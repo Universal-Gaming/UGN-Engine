@@ -12,6 +12,9 @@ on:
       - dist/scripts/ugn_windows_gui_check.py
       - dist/ugn-preview-version.txt
       - samples/ugn-starters/**
+      - engine/editor/project_manager/**
+      - tests/editor/test_editor_new_project.cpp
+      - tests/editor/test_editor_project_template.cpp
   pull_request:
     paths:
       - .github/workflows/ugn-preview.yml
@@ -20,6 +23,9 @@ on:
       - dist/scripts/ugn_windows_gui_check.py
       - dist/ugn-preview-version.txt
       - samples/ugn-starters/**
+      - engine/editor/project_manager/**
+      - tests/editor/test_editor_new_project.cpp
+      - tests/editor/test_editor_project_template.cpp
   workflow_dispatch:
     inputs:
       preview_version:
