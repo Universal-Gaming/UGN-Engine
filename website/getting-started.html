@@ -5,22 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080b18">
   <title>Get started — UGN Engine</title>
-  <meta name="description" content="Get started with UGN Engine: find published Windows editor downloads, explore the source, and learn the current graph scripting workflow.">
+  <meta name="description" content="Get started with UGN Engine, an open-source 2D and 3D game engine. Explore editor builds, source, first-game validation, standalone exports, and future development goals.">
   <link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/getting-started.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="UGN Engine">
   <meta property="og:title" content="Get started — UGN Engine">
-  <meta property="og:description" content="Your starting point for downloads, source setup, and learning UGN Engine.">
+  <meta property="og:description" content="Your starting point for UGN's 2D and 3D engine: editor builds, first-game workflows, standalone exports, and the development roadmap.">
   <meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/getting-started.html">
   <meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="UGN Engine wordmark with purple and cyan orbital artwork on a deep navy background">
+  <meta property="og:image:alt" content="Purple and cyan UGN Engine logo with a hexagonal emblem and orbital rings">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Get started — UGN Engine">
-  <meta name="twitter:description" content="Your starting point for downloads, source setup, and learning UGN Engine.">
+  <meta name="twitter:description" content="Explore UGN's 2D and 3D engine, first-game workflows, standalone export goals, and development roadmap.">
   <meta name="twitter:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+  <meta name="twitter:image:alt" content="Purple and cyan UGN Engine logo with a hexagonal emblem and orbital rings">
+  <link rel="icon" href="favicon.ico" sizes="any" type="image/x-icon">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="enhancements.css">
   <script src="site.js" defer></script>
@@ -44,7 +47,7 @@
     <section class="guide-hero wrap" aria-labelledby="guide-heading">
       <p class="eyebrow">UGN ENGINE / GET STARTED</p>
       <h1 id="guide-heading">Start small.<br><span class="gradient-text">Build your world.</span></h1>
-      <p>Get oriented, find an editor download, and choose a useful first project. This guide connects UGN's source and releases with the learning resources that fit the current engine.</p>
+      <p>UGN Engine is an open-source 2D and 3D game engine. Get oriented, check editor availability, and follow a small game from scene creation toward a standalone build. The UGN edition is in early development, so verified release notes guide each step.</p>
       <div class="guide-actions"><a class="button button-primary" href="./#downloads">Check Windows releases <span aria-hidden="true">→</span></a><a class="text-link" href="#source">Explore the source <span aria-hidden="true">↓</span></a></div>
     </section>
 
@@ -56,17 +59,18 @@
           <li><a href="#download">02 · Get an editor</a></li>
           <li><a href="#source">03 · Explore the source</a></li>
           <li><a href="#learn">04 · Learn the basics</a></li>
-          <li><a href="#help">05 · Get help</a></li>
+          <li><a href="#roadmap">05 · Engine roadmap</a></li>
+          <li><a href="#help">06 · Get help</a></li>
         </ul>
       </nav>
 
       <div class="guide-content">
         <section class="guide-section" id="about" aria-labelledby="about-heading">
           <p class="eyebrow">01 / THE PROJECT</p>
-          <h2 id="about-heading">An open foundation, a UGN direction.</h2>
-          <p>UGN Engine is Universal Gaming Network's fork of <a href="https://github.com/ChxisB/orblit">Orblit</a>. The inherited engine and editor provide the starting point; UGN's branding and changes live in <a href="https://github.com/Universal-Gaming/UGN-Engine">our repository</a>. Upstream credit and license notices remain part of the project.</p>
-          <p>The project is in early development. Use each release's notes to see what was built and verified, which platforms it supports, and what still needs work.</p>
-          <div class="note-box"><p><strong>The website and the editor are separate.</strong> This site is your guide and download hub. The editor is a desktop application; its availability is shown in the Windows release panel.</p></div>
+          <h2 id="about-heading">A complete game-engine direction.</h2>
+          <p>UGN Engine is Universal Gaming Network's open-source engine and editor for 2D and 3D games, developed as a fork of <a href="https://github.com/ChxisB/orblit">Orblit</a>. It is intended to support the full development process: creating scenes and gameplay, running projects, building them, and exporting standalone games. The inherited code and UGN's changes live in <a href="https://github.com/Universal-Gaming/UGN-Engine">our repository</a>, with upstream credit and license notices preserved.</p>
+          <p>The immediate priority is a working Windows editor and a verified create-to-export workflow. Future work will improve the engine's performance, rendering, tools, and extensibility as real projects establish what is needed. The roadmap describes goals; release notes identify completed and tested work.</p>
+          <div class="note-box"><p><strong>Current stage: early engine development.</strong> The source and website are available. A tested UGN editor release and complete standalone-game export workflow are not yet confirmed. This site provides project information, guides, and release links; the editor runs as a desktop application.</p></div>
         </section>
 
         <section class="guide-section" id="download" aria-labelledby="download-heading">
@@ -74,8 +78,8 @@
           <h2 id="download-heading">Start with a published build.</h2>
           <ol class="step-list">
             <li><strong>Check the Windows release panel.</strong> It looks for a published UGN Windows x64 editor package and links to the download when one is available. If the automatic check cannot finish, use GitHub Releases directly.</li>
-            <li><strong>Read the release notes.</strong> Confirm the platform, version, installation steps, and known limitations. Preview builds are labeled separately from stable releases.</li>
-            <li><strong>Try a small project first.</strong> Once a build is available, follow its installation instructions. Make a copy of any existing project before trying it with a preview editor.</li>
+            <li><strong>Read the release notes.</strong> Confirm the platform, version, installation steps, and known limitations. Check separately for editor launch, project save/reopen, and game-export results. A successful compile alone does not establish those results.</li>
+            <li><strong>Try a small project first.</strong> Once a build is available, follow its installation instructions. Use a new test project or a copy of an existing project with a preview editor, then work through the small-game checks below.</li>
           </ol>
           <div class="guide-actions"><a class="button button-secondary" href="./#downloads">View Windows availability <span aria-hidden="true">→</span></a><a class="text-link" href="https://github.com/Universal-Gaming/UGN-Engine/releases">All UGN releases <span aria-hidden="true">↗</span></a></div>
         </section>
@@ -93,6 +97,7 @@ cd UGN-Engine</code></pre>
           <ul>
             <li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/main/engine"><strong>Engine source</strong></a> — the engine and editor implementation.</li>
             <li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/main/docs"><strong>Reference documentation</strong></a> — technical documentation kept with the source.</li>
+            <li><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/main/docs/UGN_DEVELOPMENT.md"><strong>UGN development plan</strong></a> — engine milestones, validation requirements, and future goals.</li>
             <li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/main/website"><strong>Website source</strong></a> — the pages you are reading now.</li>
           </ul>
           <h3>Build from source</h3>
@@ -102,18 +107,35 @@ cd UGN-Engine</code></pre>
 
         <section class="guide-section" id="learn" aria-labelledby="learn-heading">
           <p class="eyebrow">04 / LEARN THE BASICS</p>
-          <h2 id="learn-heading">Make one thing happen.</h2>
-          <p>Keep your first experiment small: one scene, one object, and one visible change. That gives you a useful way to learn the editor and recognize when something is working.</p>
+          <h2 id="learn-heading">Take one small game all the way.</h2>
+          <p>Start with one scene, one controllable object, and a clear result. The first UGN validation examples should cover both a small 2D game and a small 3D game, using the same sequence from editing to standalone play.</p>
           <ol class="step-list">
             <li><strong>Get oriented.</strong> Read the <a href="https://orblitengine.com/docs/">upstream documentation overview</a> to understand the engine's scene, asset, and scripting workflow.</li>
             <li><strong>Try a graph script.</strong> Follow <a href="https://orblitengine.com/docs/start/your-first-graph-script/">Your first graph script</a> to learn how steps and values connect. Some screenshots show an older editor layout, so follow the accompanying text as well.</li>
-            <li><strong>Test your change.</strong> Run the scene, save the project, and reopen it. When the small example works, move on to the <a href="https://orblitengine.com/docs/start/export-a-game/">upstream game export guide</a> and check the export support provided by your editor build.</li>
+            <li><strong>Run, save, and reopen.</strong> Test input and gameplay in the editor, save the scene and project, close the editor, and reopen the same project. Confirm that assets, script connections, and settings are retained.</li>
+            <li><strong>Export a standalone game.</strong> Use the <a href="https://orblitengine.com/docs/start/export-a-game/">upstream game export guide</a> alongside the export support documented for your UGN build. Launch the exported game outside the editor and check input, assets, gameplay, and a clean exit.</li>
+            <li><strong>Record the result.</strong> Keep the editor version or source commit, the example project, export settings, and any errors together. These checks are the first-release acceptance targets, not a claim that the current UGN build already passes them.</li>
           </ol>
           <div class="note-box"><p><strong>Choose tutorials for the current engine.</strong> Orblit 2.0 removed C#. Its older <a href="https://orblitengine.com/docs/start/your-first-project/">first-project tutorial</a> explicitly says it is awaiting a rewrite. Start with graph scripting and the current C/C++ documentation instead of following that older C# example.</p></div>
         </section>
 
+        <section class="guide-section" id="roadmap" aria-labelledby="roadmap-heading">
+          <p class="eyebrow">05 / ENGINE ROADMAP</p>
+          <h2 id="roadmap-heading">A dependable base, then room to grow.</h2>
+          <p>UGN's goal is an engine that can develop alongside the games made with it. The following stages are planned work, and each depends on evidence from the stage before it.</p>
+          <ol class="step-list">
+            <li><strong>First Windows editor.</strong> Establish a reproducible Windows x64 build, verify startup, and publish a package with its source revision, checksums, and clear limitations.</li>
+            <li><strong>Complete 2D and 3D examples.</strong> Create, run, save, reopen, and export one small game of each type. Verify both exported games outside the editor before describing the complete workflow as ready.</li>
+            <li><strong>Measure and improve.</strong> Profile representative scenes, loading, memory use, and frame times. Use reproducible measurements to prioritize renderer and asset-pipeline improvements as project demands grow.</li>
+            <li><strong>Strengthen the tools.</strong> Improve editor usability, diagnostics, project management, and documentation based on the working examples and contributor feedback.</li>
+            <li><strong>Develop extension workflows.</strong> Improve the way contributors extend the engine and integrate reusable tools. Additional platforms and larger-world workflows require their own build, runtime, and export validation.</li>
+          </ol>
+          <div class="note-box"><p><strong>Progress is measured by working builds.</strong> The detailed development plan records the checks required to turn these goals into verified capabilities. Each stage should produce a usable example, a repeatable result, and release notes describing what works.</p></div>
+          <a class="text-link" href="https://github.com/Universal-Gaming/UGN-Engine/blob/main/docs/UGN_DEVELOPMENT.md">Read the development plan <span aria-hidden="true">↗</span></a>
+        </section>
+
         <section class="guide-section" id="help" aria-labelledby="help-heading">
-          <p class="eyebrow">05 / GET HELP</p>
+          <p class="eyebrow">06 / GET HELP</p>
           <h2 id="help-heading">Bring the details with you.</h2>
           <p>When asking for help, include your operating system, the release version or source commit, the exact error, and the steps that reproduce it. A small example project or screenshot can make a problem much easier to understand.</p>
           <div class="guide-actions"><a class="button button-primary" href="https://discord.universalgaming.us">Join UGN on Discord <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/Universal-Gaming/UGN-Engine/actions">View build results <span aria-hidden="true">↗</span></a></div>

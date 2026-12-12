@@ -27,7 +27,7 @@ def make_splash_editor(target, source, env):
         file.write(f"""\
 #include "core/math/color.h"
 
-static const Color boot_splash_editor_bg_color = Color(0.078, 0.063, 0.054);
+static const Color boot_splash_editor_bg_color = Color(0.0314, 0.0510, 0.1059);
 inline constexpr const unsigned char boot_splash_editor_png[] = {{
 	{methods.format_buffer(buffer, 1)}
 }};

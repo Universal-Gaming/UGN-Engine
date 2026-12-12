@@ -25,7 +25,7 @@ def version_info_builder(target, source, env):
 #define ORBLIT_VERSION_BUILD "{build}"
 #define ORBLIT_VERSION_MODULE_CONFIG "{module_config}"
 #define ORBLIT_VERSION_WEBSITE "{website}"
-#define ORBLIT_VERSION_DOCS_URL ORBLIT_VERSION_WEBSITE "/docs"
+#define ORBLIT_VERSION_DOCS_URL "https://orblitengine.com/docs"
 """.format(**source[0].read())
         )
 

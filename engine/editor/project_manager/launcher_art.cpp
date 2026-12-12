@@ -8,7 +8,7 @@
 
 namespace {
 
-const Color DUSK_TONE = Color(0.17f, 0.1f, 0.06f);
+const Color DUSK_TONE = Color(0.0314f, 0.0510f, 0.1059f);
 const Color WASH_CLEAR = Color(0.03f, 0.03f, 0.04f, 0.0f);
 const Color WASH_TOP = Color(0.03f, 0.03f, 0.04f, 0.5f);
 const Color WASH_BOTTOM = Color(0.03f, 0.03f, 0.04f, 0.94f);

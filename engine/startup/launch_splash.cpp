@@ -34,7 +34,7 @@ constexpr int QUIET_FRAMES = 4;
 constexpr double SLOW_STEP = 0.05;
 constexpr double WARM_LIMIT = 3.0;
 
-const Color ORBLIT_BACKGROUND(0.078, 0.063, 0.054);
+const Color ORBLIT_BACKGROUND(0.0314, 0.0510, 0.1059);
 const Color ENTRY_BACKGROUND(0, 0, 0);
 
 bool is_button_press(const Ref<InputEvent> &p_event) {

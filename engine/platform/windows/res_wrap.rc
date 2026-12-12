@@ -17,13 +17,13 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName",            "Orblit Engine"
+            VALUE "CompanyName",            "Universal Gaming Network"
             VALUE "FileDescription",        ORBLIT_VERSION_NAME " (Console)"
             VALUE "FileVersion",            ORBLIT_VERSION_NUMBER
             VALUE "ProductName",            ORBLIT_VERSION_NAME " (Console)"
             VALUE "Licence",                "MIT"
             VALUE "LegalCopyright",         "(c) 2026-present Orblit Engine contributors"
-            VALUE "Info",                   "https://orblitengine.com"
+            VALUE "Info",                   "https://universal-gaming.github.io/UGN-Engine"
             VALUE "ProductVersion",         ORBLIT_VERSION_FULL_BUILD
         END
     END

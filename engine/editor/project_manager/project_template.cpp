@@ -222,7 +222,7 @@ Entity *build_interface_app() {
 
 	Label *title = memnew(Label);
 	title->set_name("Title");
-	title->set_text("Hello, Orblit");
+	title->set_text("Hello, UGN Engine");
 	title->set_horizontal_alignment(HORIZONTAL_ALIGNMENT_CENTER);
 	column->add_child(title);
 

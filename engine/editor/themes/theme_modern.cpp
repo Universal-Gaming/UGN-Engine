@@ -334,15 +334,15 @@ static void _shape_header_chrome(const Ref<EditorTheme> &p_theme, const EditorPa
 }
 
 // The name in the corner is a button in plain clothes, so a press opens the about box.
-static void _set_wordmark(const Ref<EditorTheme> &p_theme, const StringName &p_type, const Color &p_color) {
+static void _set_wordmark(const Ref<EditorTheme> &p_theme, const StringName &p_type) {
 	const Color clear(0, 0, 0, 0);
 	const int radius = EDSCALE_RND(8);
 	p_theme->set_type_variation(p_type, "Button");
 	// No side padding, so the name lines up with the words beneath it. The inherited disabled box would otherwise set the padding.
 	p_theme->set_constant("align_to_largest_stylebox", p_type, 0);
 	_set_button_states(p_theme, p_type, _box(clear, clear, radius, 0), _box(clear, clear, radius, 0), _box(clear, clear, radius, 0));
-	// The wordmark picture is white and orange. The tint matches its white letters to the page's text colour.
-	_set_color_set(p_theme, p_type, { "icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color", "icon_focus_color" }, p_color);
+	// Keep the approved UGN artwork's colors in every branding-button state.
+	_set_color_set(p_theme, p_type, { "icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color", "icon_focus_color", "icon_disabled_color" }, Color(1, 1, 1, 1));
 }
 
 // The launcher buttons: a filled accent button, an outlined one and the wordmark.
@@ -360,8 +360,8 @@ static void _shape_launcher_buttons(const Ref<EditorTheme> &p_theme, const Edito
 	_set_button_states(p_theme, "LauncherOutlineButton", _box(clear, p_palette.control_edge, radius, 13), _box(p_palette.raised, p_palette.control_edge_lit, radius, 13), _box(p_palette.raised, p_palette.control_edge_lit, radius, 13));
 	_set_color_set(p_theme, "LauncherOutlineButton", { "font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color" }, p_palette.text);
 
-	_set_wordmark(p_theme, "LauncherWordmark", p_palette.text);
-	_set_wordmark(p_theme, "LauncherArtWordmark", LAUNCHER_ART_TEXT);
+	_set_wordmark(p_theme, "LauncherWordmark");
+	_set_wordmark(p_theme, "LauncherArtWordmark");
 }
 
 // A label that carries its own space above and below, since a box container gaps every child the same.

@@ -1,4 +1,12 @@
-launcher_art.jpg is a render made in Orblit of this scene:
+The current launcher_art.jpg is original UGN cosmic artwork.
+Copyright (c) 2026 Universal Gaming Network.
+Distributed under the MIT license in the repository root.
+It does not contain the original Bistro scene.
+
+The following upstream attribution is retained as a historical record
+for the artwork included before the UGN rebranding:
+
+The original launcher_art.jpg was a render made in Orblit of this scene:
 
 Amazon Lumberyard Bistro, Open Research Content Archive (ORCA).
 Amazon Lumberyard, July 2017.

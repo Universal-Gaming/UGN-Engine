@@ -30,7 +30,7 @@ void EditorAbout::_notification(int p_what) {
 }
 
 EditorAbout::EditorAbout() {
-	set_title(TTRC("Thanks from the Orblit community!"));
+	set_title(TTRC("About UGN Engine"));
 	set_hide_on_ok(true);
 
 	VBoxContainer *vbc = memnew(VBoxContainer);
@@ -58,7 +58,7 @@ EditorAbout::EditorAbout() {
 	_about_text_label->set_focus_mode(Control::FOCUS_ACCESSIBILITY);
 	_about_text_label->set_v_size_flags(Control::SIZE_SHRINK_CENTER);
 	_about_text_label->set_auto_translate_mode(AUTO_TRANSLATE_MODE_DISABLED);
-	_about_text_label->set_text(String(U"© 2026-present Orblit Engine contributors."));
+	_about_text_label->set_text(String(U"UGN Engine by Universal Gaming Network.\nAn open-source 2D and 3D game engine.\nBased on Orblit Engine.\n© 2026-present Orblit Engine contributors.\n© 2026-present Chris Beckett."));
 	version_info_vbc->add_child(_about_text_label);
 
 	hbc->add_child(version_info_vbc);

@@ -29,7 +29,7 @@ static const StepText step_texts[ProjectForm::STEP_COUNT] = {
 	{ TTRC("Pick a template"), TTRC("Start close to your idea. You can change anything later."), TTRC("Next: Details") },
 	{ TTRC("Name your project"), TTRC("Choose where it lives."), TTRC("Next: Renderer") },
 	{ TTRC("Pick a renderer"), TTRC("You can change this later in Project settings."), TTRC("Next: Create") },
-	{ TTRC("Check and create"), TTRC("One last look before Orblit makes the folder."), TTRC("Create project") },
+	{ TTRC("Check and create"), TTRC("One last look before UGN Engine makes the folder."), TTRC("Create project") },
 };
 
 void NewProjectPage::_update() {
@@ -166,7 +166,7 @@ NewProjectPage::NewProjectPage() {
 
 	// A picture in a button's clothes, so the wordmark matches the one on the start screen.
 	wordmark = memnew(Button);
-	wordmark->set_accessibility_name("Orblit");
+	wordmark->set_accessibility_name("UGN Engine");
 	wordmark->set_theme_type_variation("LauncherWordmark");
 	wordmark->set_h_size_flags(SIZE_SHRINK_BEGIN);
 	wordmark->set_focus_mode(FOCUS_NONE);

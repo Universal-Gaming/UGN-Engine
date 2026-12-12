@@ -333,8 +333,8 @@ void ProjectManager::_build_art(Entity *p_parent) {
 	_add_title_clearance(column);
 
 	title_bar_logo = _make_button("", "LauncherArtWordmark", callable_mp(this, &ProjectManager::_show_about));
-	title_bar_logo->set_accessibility_name("Orblit");
-	title_bar_logo->set_tooltip_text(TTR("About Orblit"));
+	title_bar_logo->set_accessibility_name("UGN Engine");
+	title_bar_logo->set_tooltip_text(TTR("About UGN Engine"));
 	title_bar_logo->set_h_size_flags(Control::SIZE_SHRINK_BEGIN);
 	column->add_child(title_bar_logo);
 
@@ -345,8 +345,8 @@ void ProjectManager::_build_art(Entity *p_parent) {
 
 	column->add_child(_make_label(TTRC("Build worlds that move."), "LauncherArtHeading"));
 	column->add_child(_make_label(TTRC("Water, voxels, networking and a visual scripter in one editor."), "LauncherArtLead"));
-	// The scene in the picture is shared under CC BY 4.0, which asks for credit where it is shown.
-	column->add_child(_make_label(TTRC("Amazon Lumberyard Bistro, NVIDIA ORCA. CC BY 4.0."), "LauncherArtCredit"));
+	// Original UGN artwork. The upstream artwork attribution is retained in LICENSE.launcher_art.txt.
+	column->add_child(_make_label(TTRC("Universal Gaming Network · UGN Studios"), "LauncherArtCredit"));
 }
 
 void ProjectManager::_build_start_column(Entity *p_parent) {
@@ -438,7 +438,7 @@ void ProjectManager::_build_filter_row(Entity *p_parent) {
 	popup->add_shortcut(ED_SHORTCUT("project_manager/scan_projects", TTRC("Scan for projects"), KeyModifierMask::CMD_OR_CTRL | Key::S), MORE_SCAN);
 	popup->add_item(TTRC("Remove missing projects"), MORE_REMOVE_MISSING);
 	popup->add_separator();
-	popup->add_item(TTRC("About Orblit"), MORE_ABOUT);
+	popup->add_item(TTRC("About UGN Engine"), MORE_ABOUT);
 	popup->connect(SceneStringName(id_pressed), callable_mp(this, &ProjectManager::_on_more_selected));
 	popup->connect("about_to_popup", callable_mp(this, &ProjectManager::_update_more_menu));
 }
@@ -814,7 +814,7 @@ void ProjectManager::_open_selected_projects_check_warnings() {
 
 	// Check if the config_version property was empty or 0.
 	if (config_version == 0) {
-		ask_update_label->set_text(vformat(TTR("The selected project \"%s\" does not specify its supported Orblit version in its configuration file (\"project.orblit\").\n\nProject path: %s\n\nIf you proceed with opening it, it will be converted to Orblit's current configuration file format.\n\nWarning: You won't be able to open the project with previous versions of the engine anymore."), project.project_name, project.path));
+		ask_update_label->set_text(vformat(TTR("The selected project \"%s\" does not specify its supported engine version in its configuration file (\"project.orblit\").\n\nProject path: %s\n\nIf you proceed with opening it, it will be converted to UGN Engine's current configuration file format.\n\nWarning: You won't be able to open the project with previous versions of the engine anymore."), project.project_name, project.path));
 		ask_update_settings->popup_centered(popup_min_size);
 		return;
 	}
@@ -839,7 +839,7 @@ void ProjectManager::_open_selected_projects_check_warnings() {
 			const String &feature = unsupported_features[i];
 			if (feature == "Double Precision") {
 				ask_update_backup->show();
-				warning_message += TTR("Warning: This project uses double precision floats, but this version of\nOrblit uses single precision floats. Opening this project may cause data loss.\n\n");
+				warning_message += TTR("Warning: This project uses double precision floats, but this version of\nUGN Engine uses single precision floats. Opening this project may cause data loss.\n\n");
 				unsupported_features.remove_at(i);
 				i--;
 			} else if (ProjectList::project_feature_looks_like_version(feature)) {
@@ -847,14 +847,14 @@ void ProjectManager::_open_selected_projects_check_warnings() {
 				if (project.control->is_older_version()) {
 					ask_upgrade_tool->show();
 				}
-				warning_message += vformat(TTR("Warning: This project was last edited in Orblit %s. Opening will change it to Orblit %s.\n\n"), Variant(feature), Variant(ORBLIT_VERSION_BRANCH));
+				warning_message += vformat(TTR("Warning: This project was last edited with engine version %s. Opening in UGN Engine will change it to %s.\n\n"), Variant(feature), Variant(ORBLIT_VERSION_BRANCH));
 				unsupported_features.remove_at(i);
 				i--;
 			}
 		}
 		if (!unsupported_features.is_empty()) {
 			String unsupported_features_str = String(", ").join(unsupported_features);
-			warning_message += vformat(TTR("Warning: This project uses the following features not supported by this build of Orblit:\n\n%s\n\n"), unsupported_features_str);
+			warning_message += vformat(TTR("Warning: This project uses the following features not supported by this build of UGN Engine:\n\n%s\n\n"), unsupported_features_str);
 		}
 		warning_message += TTR("Open anyway? Project will be modified.");
 		ask_update_label->set_horizontal_alignment(HORIZONTAL_ALIGNMENT_CENTER);
@@ -921,7 +921,7 @@ void ProjectManager::_clone_project() {
 
 void ProjectManager::_on_project_cloned(const String &p_path) {
 	if (!FileAccess::exists(p_path.path_join("project.orblit"))) {
-		_show_error(vformat(TTR("The folder \"%s\" was copied, but it holds no Orblit project."), p_path));
+		_show_error(vformat(TTR("The folder \"%s\" was copied, but it holds no compatible project.orblit file."), p_path));
 		return;
 	}
 	_on_project_created(p_path, false);
@@ -1031,7 +1031,7 @@ void ProjectManager::_open_recovery_mode_ask(bool manual) {
 	// Only show the initial crash preamble if this popup wasn't manually triggered.
 	if (!manual) {
 		recovery_mode_details +=
-				TTR("It looks like Orblit crashed when opening this project the last time. If you're having problems editing this project, you can try to open it in Recovery Mode.") +
+				TTR("It looks like UGN Engine crashed when opening this project the last time. If you're having problems editing this project, you can try to open it in Recovery Mode.") +
 				String::utf8("\n\n");
 	}
 

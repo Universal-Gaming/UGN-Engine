@@ -56,7 +56,7 @@ void EditorVersionButton::pressed() {
 	DisplaySystem::get_singleton()->clipboard_set(_get_version_string(FORMAT_WITH_BUILD));
 	EditorToaster *toaster = EditorToaster::get_singleton();
 	if (toaster) {
-		toaster->popup_str(TTR("Copied Orblit editor version."));
+		toaster->popup_str(TTR("Copied UGN Engine editor version."));
 	}
 }
 

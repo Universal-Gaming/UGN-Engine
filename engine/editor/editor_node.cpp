@@ -2172,7 +2172,7 @@ void EditorNode::_dialog_display_load_error(String p_file, Error p_error) {
 				show_warning(vformat(TTR("Missing file '%s' or one of its dependencies."), p_file.get_file()));
 			} break;
 			case ERR_FILE_UNRECOGNIZED: {
-				show_warning(vformat(TTR("File '%s' is saved in a format that is newer than the formats supported by this version of Orblit, so it can't be opened."), p_file.get_file()));
+				show_warning(vformat(TTR("File '%s' is saved in a format that is newer than the formats supported by this version of UGN Engine, so it can't be opened."), p_file.get_file()));
 			} break;
 			default: {
 				show_warning(vformat(TTR("Error while loading file '%s'."), p_file.get_file()));
@@ -4057,14 +4057,14 @@ void EditorNode::_menu_option_confirm(int p_option, bool p_confirmed) {
 			OS::get_singleton()->shell_open(ORBLIT_VERSION_DOCS_URL "/");
 		} break;
 		case HELP_REPORT_A_BUG: {
-			OS::get_singleton()->shell_open("https://github.com/ChxisB/orblit/issues");
+			OS::get_singleton()->shell_open("https://github.com/Universal-Gaming/UGN-Engine/issues");
 		} break;
 		case HELP_COPY_SYSTEM_INFO: {
 			String info = _get_system_info();
 			DisplaySystem::get_singleton()->clipboard_set(info);
 		} break;
 		case HELP_COMMUNITY: {
-			OS::get_singleton()->shell_open(ORBLIT_VERSION_DOCS_URL "/community/");
+			OS::get_singleton()->shell_open("https://discord.universalgaming.us");
 		} break;
 		case HELP_ABOUT: {
 			if (!about) {
@@ -6171,7 +6171,7 @@ String EditorNode::_get_system_info() const {
 	}
 	const String distribution_version = OS::get_singleton()->get_version_alias();
 
-	String orblit_version = "Orblit v" + String(ORBLIT_VERSION_FULL_CONFIG);
+	String orblit_version = String(ORBLIT_VERSION_NAME) + " v" + String(ORBLIT_VERSION_FULL_CONFIG);
 	if (String(ORBLIT_VERSION_BUILD) != "official") {
 		String hash = String(ORBLIT_VERSION_HASH);
 		hash = hash.is_empty() ? String("unknown") : vformat("(%s)", hash.left(9));
@@ -9207,7 +9207,7 @@ EditorNode::EditorNode() {
 
 	ED_SHORTCUT_AND_COMMAND("editor/copy_system_info", TTRC("Copy System Info"));
 	ED_SHORTCUT_AND_COMMAND("editor/report_a_bug", TTRC("Report a Bug"));
-	ED_SHORTCUT_AND_COMMAND("editor/about", TTRC("About Orblit..."));
+	ED_SHORTCUT_AND_COMMAND("editor/about", TTRC("About UGN Engine..."));
 
 	// Use the Ctrl modifier so F2 can be used to rename nodes in the scene tree dock.
 	ED_SHORTCUT_AND_COMMAND("editor/editor_2d", TTRC("Open 2D Workspace"), KeyModifierMask::CTRL | Key::F1);
@@ -9548,7 +9548,7 @@ EditorNode::EditorNode() {
 
 	disk_changed = memnew(ConfirmationDialog);
 	{
-		disk_changed->set_title(TTR("Files have been modified outside Orblit"));
+		disk_changed->set_title(TTR("Files have been modified outside UGN Engine"));
 
 		VBoxContainer *vbc = memnew(VBoxContainer);
 		disk_changed->add_child(vbc);

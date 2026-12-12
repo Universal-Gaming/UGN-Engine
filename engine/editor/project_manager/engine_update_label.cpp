@@ -284,7 +284,7 @@ void EngineUpdateLabel::pressed() {
 		} break;
 
 		case UpdateStatus::UPDATE_AVAILABLE: {
-			OS::get_singleton()->shell_open("https://github.com/ChxisB/orblit/releases/tag/v" + available_newer_version);
+			OS::get_singleton()->shell_open("https://github.com/Universal-Gaming/UGN-Engine/releases");
 		} break;
 
 		default: {

@@ -9,6 +9,25 @@ static Color _hex(uint32_t p_rgb) {
 
 static const EditorPalette palettes[] = {
 	{
+			"UGN Cosmic",
+			_hex(0x080D1B), // window
+			_hex(0x0C1224), // field
+			_hex(0x111A2F), // panel
+			_hex(0x19243D), // raised
+			_hex(0x24314E), // lifted
+			_hex(0x304061), // lifted_lit
+			_hex(0x233250), // line
+			_hex(0x7486AC), // control_edge
+			_hex(0x465B82), // control_edge_lit
+			_hex(0xF1F5FF), // text
+			_hex(0xC0CDEA), // text_soft
+			_hex(0x95A7CC), // text_dim
+			_hex(0xA78BFA), // accent
+			_hex(0x6952AB), // accent_tint_edge
+			_hex(0x252044), // accent_tint_fill
+			_hex(0x67E8F9), // accent_text
+	},
+	{
 			"Ember",
 			_hex(0x0C0908), // window
 			_hex(0x100C0A), // field
