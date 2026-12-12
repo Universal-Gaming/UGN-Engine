@@ -35,9 +35,9 @@ The three files in `docs/examples/` are source-reviewed graph examples for the d
 
 ## Documentation scope
 
-The wiki is versioned for `0.1.0-preview.1`, source `a00a19449b67e1b9934b499bae549589005a8489`. Native menu labels, formats, and shortcuts were checked against that source. Supplied screenshots show the project manager and editor. The public package passed five headless checks; this does not validate every interactive editor feature.
+The wiki is versioned for `0.1.0-preview.4`, source `5e996dcbf3e473ec03b5c33dee3399847326ce88`. Download, built-in starter, and export guidance match that published package. Detailed native menu, format, and shortcut lessons retain their cited source-review scope. The supplied screenshots show the earlier editor interface; the project-template screenshot predates the two new starters.
 
-Use the version-pinned source when upstream learning pages describe a different interface. Current UGN native graph controls differ from several upstream guides, and older lessons refer to C#. The preview does not include matching UGN export templates. Keep that prerequisite visible in the export guide and avoid promising a verified standalone game build.
+Use the version-pinned source when upstream learning pages describe a different interface. Current UGN native graph controls differ from several upstream guides, and older lessons refer to C#. Preview 4 includes matching Windows x64 debug and release export templates, plus Cosmic Collector (2D) and Orbital Course (3D) in New project. Four native wizard tests passed 303 assertions; both starters passed automated gameplay, debug/release export, standalone startup, and rendered-output checks. These checks do not establish complete interactive feature or physical GPU compatibility.
 
 Update `reference.html` in `docs-source/` and the generator's release/revision constants as part of documenting a new preview. Record what was actually tested on hardware separately from source review.
 
@@ -47,11 +47,11 @@ Update `reference.html` in `docs-source/` and the generator's release/revision c
 
 The current published ZIP is:
 
-`UGN-Engine-0.1.0-preview.1-windows-x86_64.zip`
+`UGN-Engine-0.1.0-preview.4-windows-x86_64.zip`
 
-Its public download was fetched without authentication on December 12, 2026. The complete 59,502,098-byte ZIP matched both the published SHA256SUMS.txt and GitHub's asset digest:
+The public release was published on December 12, 2026. Its 133,421,957-byte editor ZIP (127.2 MiB), companion starter-games ZIP, export-template TPZ, and checksum file were verified by the [successful release workflow](https://github.com/Universal-Gaming/UGN-Engine/actions/runs/48987669617). GitHub records this SHA-256 digest for the editor ZIP:
 
-`0444a587861a7483ef3240d5991f547f571dab5dc4de49d778717ba114c508d4`
+`362d8f51e47854a7f8658b7776b0cf70c2b46535605022b3042d74954ba56240`
 
 The direct HTML download link works without JavaScript and remains available if the release API is unavailable or rate limited. It also remains when a limited collection response has no matching newer package. The dynamic panel, hero download, version label, release-notes link, and checksum link update together when another valid release is found. An API failure must not erase the known published download.
 

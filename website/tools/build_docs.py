@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs'
 SOURCE = ROOT / 'docs-source'
 BASE = 'https://universal-gaming.github.io/UGN-Engine/'
-RELEASE = '0.1.0-preview.1'
-REVISION = 'a00a19449b67e1b9934b499bae549589005a8489'
+RELEASE = '0.1.0-preview.4'
+REVISION = '5e996dcbf3e473ec03b5c33dee3399847326ce88'
 
 PAGES = [
  ('Start here', 'index', 'UGN Editor Wiki', 'A practical guide to your first projects, the editor workspace, and the tools behind your games.'),
@@ -135,9 +135,9 @@ def build(check=False):
 <main class="wiki-main" id="main">
 <div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>{e(group)}</span></div>
 <article>
-<header class="article-header"><p class="eyebrow">{e(group)}</p><h1>{e(title)}</h1><p class="article-description">{e(description)}</p><div class="article-meta"><span>Preview 1 guide</span><span>{minutes} min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<header class="article-header"><p class="eyebrow">{e(group)}</p><h1>{e(title)}</h1><p class="article-description">{e(description)}</p><div class="article-meta"><span>Preview 4 guide</span><span>{minutes} min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
 <div class="article-content">{body}</div>
-<footer class="article-footer"><p>Written for UGN Engine <strong>{RELEASE}</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence">{''.join(pager)}</nav></footer>
+<footer class="article-footer"><p>Updated for UGN Engine <strong>{RELEASE}</strong>. Release and export guidance follow the published package; detailed lessons retain their cited source-review and testing scope. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence">{''.join(pager)}</nav></footer>
 </article>
 <footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/{REVISION}/LICENSE.md">License &amp; attribution</a></footer>
 </main>

@@ -15,7 +15,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="wiki.css">
 <script src="wiki.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Input & playtesting", "description": "Set up input actions, run a project or scene, and use Output and Debugger to investigate behavior.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/input-playtesting.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Input & playtesting", "description": "Set up input actions, run a project or scene, and use Output and Debugger to investigate behavior.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/input-playtesting.html", "inLanguage": "en", "version": "0.1.0-preview.4", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to guide</a>
@@ -28,7 +28,7 @@
 </header>
 <div class="wiki-layout">
 <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
-<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.4</span></div>
 <nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
 <li><a href="index.html">UGN Editor Wiki</a></li>
 <li><a href="installation.html">Download &amp; install</a></li>
@@ -65,10 +65,10 @@
 <main class="wiki-main" id="main">
 <div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Add behavior</span></div>
 <article>
-<header class="article-header"><p class="eyebrow">Add behavior</p><h1>Input &amp; playtesting</h1><p class="article-description">Set up input actions, run a project or scene, and use Output and Debugger to investigate behavior.</p><div class="article-meta"><span>Preview 1 guide</span><span>9 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<header class="article-header"><p class="eyebrow">Add behavior</p><h1>Input &amp; playtesting</h1><p class="article-description">Set up input actions, run a project or scene, and use Output and Debugger to investigate behavior.</p><div class="article-meta"><span>Preview 4 guide</span><span>9 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
 <div class="article-content"><h2 id="make-an-action-describe-an-intention">Make an action describe an intention<a class="heading-link" href="#make-an-action-describe-an-intention" aria-label="Link to Make an action describe an intention">#</a></h2>
 <p>An input action names something the player wants to do, such as <code>interact</code>, <code>jump</code>, or <code>move_left</code>. Keyboard keys, mouse buttons, or gamepad events can trigger that name. Your graph reads the action, so changing a binding does not require rebuilding the behavior.</p>
-<p>This chapter follows the native Preview 1 editor. Use it with the <a href="first-3d-project.html">Third person lesson</a> or the downloadable <a href="graph-scripting.html#count-input-presses">press counter graph</a>. The instructions are reviewed against source; the checks below are for you to perform in the running editor.</p>
+<p>This chapter follows the native editor controls reviewed for Preview 1 and unchanged in Preview 4. Use it with the <a href="first-3d-project.html">basic Third person lesson</a> or the downloadable <a href="graph-scripting.html#count-input-presses">press counter graph</a>. The instructions are reviewed against source; the checks below are for you to perform in the running editor. The two bundled starter games have their own controls, described in <a href="projects.html#choose-a-template">Projects</a>.</p>
 
 <h2 id="add-your-own-action">Add your own action<a class="heading-link" href="#add-your-own-action" aria-label="Link to Add your own action">#</a></h2>
 <ol>
@@ -154,9 +154,9 @@
 <p>DeviceSampler accepts mouse motion only while Input’s mouse mode is Captured. A fresh First person or Third person template does not add a script to capture the pointer or release it with Escape. Keyboard movement is the first check. A capture behavior should deliberately provide a route back to Visible mode; this guide does not claim a runtime-tested capture/release graph.</p>
 <p>If the problem remains, keep the exact error text and a minimal project. Include your UGN version, operating system, renderer, relevant hardware, reproduction steps, expected behavior, and observed behavior. Continue with <a href="troubleshooting.html">Troubleshooting</a> and <a href="team-workflow.html">Working with a team</a>.</p>
 <p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/settings/action_map_editor.cpp">Input Map controls</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/settings/input_event_configuration_dialog.cpp">event configuration</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/core/input/input_map.cpp">built-in actions</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/run/editor_run_bar.cpp">play controls</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/script/script_editor_plugin.cpp">script saving</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/modules/world/controllers/device_sampler.cpp">DeviceSampler requirements</a>. These links are pinned to Preview 1’s release source.</p></div>
-<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="graph-scripting.html"><span>Previous guide</span><strong>Graph scripting </strong></a><a href="exporting.html"><span>Next guide</span><strong>Exporting games →</strong></a></nav></footer>
+<footer class="article-footer"><p>Updated for UGN Engine <strong>0.1.0-preview.4</strong>. Release and export guidance follow the published package; detailed lessons retain their cited source-review and testing scope. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="graph-scripting.html"><span>Previous guide</span><strong>Graph scripting </strong></a><a href="exporting.html"><span>Next guide</span><strong>Exporting games →</strong></a></nav></footer>
 </article>
-<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/5e996dcbf3e473ec03b5c33dee3399847326ce88/LICENSE.md">License &amp; attribution</a></footer>
 </main>
 <aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#make-an-action-describe-an-intention">Make an action describe an intention</a></li><li><a href="#add-your-own-action">Add your own action</a></li><li><a href="#inspect-the-built-in-and-template-actions">Inspect the built-in and template actions</a></li><li><a href="#choose-held-or-newly-pressed-input">Choose held or newly pressed input</a></li><li><a href="#run-the-scene-you-intend-to-test">Run the scene you intend to test</a></li><li><a href="#use-a-repeatable-test-loop">Use a repeatable test loop</a></li><li><a href="#when-input-does-not-work">When input does not work</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
 </div>

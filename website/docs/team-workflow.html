@@ -15,7 +15,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="wiki.css">
 <script src="wiki.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Working as a team", "description": "Use small practice projects, consistent folders, backups, and clear reports to improve the editor together.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/team-workflow.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Working as a team", "description": "Use small practice projects, consistent folders, backups, and clear reports to improve the editor together.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/team-workflow.html", "inLanguage": "en", "version": "0.1.0-preview.4", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to guide</a>
@@ -28,7 +28,7 @@
 </header>
 <div class="wiki-layout">
 <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
-<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.4</span></div>
 <nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
 <li><a href="index.html">UGN Editor Wiki</a></li>
 <li><a href="installation.html">Download &amp; install</a></li>
@@ -65,7 +65,7 @@
 <main class="wiki-main" id="main">
 <div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Share &amp; maintain</span></div>
 <article>
-<header class="article-header"><p class="eyebrow">Share &amp; maintain</p><h1>Working as a team</h1><p class="article-description">Use small practice projects, consistent folders, backups, and clear reports to improve the editor together.</p><div class="article-meta"><span>Preview 1 guide</span><span>6 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<header class="article-header"><p class="eyebrow">Share &amp; maintain</p><h1>Working as a team</h1><p class="article-description">Use small practice projects, consistent folders, backups, and clear reports to improve the editor together.</p><div class="article-meta"><span>Preview 4 guide</span><span>6 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
 <div class="article-content"><h2 id="give-everyone-the-same-starting-point">Give everyone the same starting point<a class="heading-link" href="#give-everyone-the-same-starting-point" aria-label="Link to Give everyone the same starting point">#</a></h2>
 <p>Share the <a href="../#downloads">main download page</a> and this wiki with your staff. Ask each person to use the same preview version and keep a separate practice project. A shared editor version makes it easier to compare screenshots, reproduce problems, and improve the documentation.</p>
 <p>For your first sessions, name projects clearly: <code>UGN-Training-Dallas</code>, <code>UGN-Training-Alex</code>, or a name agreed by your team. Record the preview version and renderer in a small <code>README.txt</code> inside the project. Choose a local writable folder that your editor can access consistently.</p>
@@ -77,7 +77,7 @@
 <li><strong>Session 4: explore behavior.</strong> Read the graph guide, inspect the provided starter graphs, and change an input action or printed message. Record graph-editor limitations rather than hiding them with undocumented workarounds.</li>
 <li><strong>Session 5: exchange projects.</strong> Give another staff member a clean copy of your project. They should open and run it with the same editor version using only the README and included files.</li>
 </ol>
-<p>The first teaching milestone is that everyone can build and hand off a small editable project. Standalone exports become a separate milestone once matching UGN export templates are available.</p>
+<p>The first teaching milestone is that everyone can build and hand off a small editable project. Preview 4 includes matching Windows export runtimes, so a separate next milestone is exporting the project and having a teammate run the complete output without the editor. Record that result separately from editor play; see <a href="exporting.html">Exporting games</a>.</p>
 <h2 id="keep-projects-organized">Keep projects organized<a class="heading-link" href="#keep-projects-organized" aria-label="Link to Keep projects organized">#</a></h2>
 <p>Choose a simple folder convention that everyone follows. This is a suggested team structure, not an engine requirement:</p>
 <div class="table-scroll"><table><thead><tr><th>Folder</th><th>Keep here</th></tr></thead><tbody>
@@ -112,7 +112,7 @@
 <h2 id="report-a-problem">Report a problem<a class="heading-link" href="#report-a-problem" aria-label="Link to Report a problem">#</a></h2>
 <p>A useful report lets a second person reproduce the same behavior without guessing. Use your staff channel or the <a href="https://github.com/Universal-Gaming/UGN-Engine/issues">UGN Engine issue tracker</a>. Review screenshots and logs for private paths, account details, or unrelated desktop content before sharing.</p>
 <pre><code>Title: [Short description of the problem]
-Editor: UGN Engine 0.1.0-preview.1
+Editor: UGN Engine 0.1.0-preview.4
 Source commit: [from BUILD-INFO.json]
 Windows version:
 CPU / GPU / RAM:
@@ -146,9 +146,9 @@ Attachments: [small project, relevant log, screenshot or short clip]</code></pre
 <li>Export is tested only with matching templates, and recorded separately from editor play.</li>
 </ul>
 <p class="source-note">The training sequence and collaboration conventions are UGN workflow recommendations. Native project creation and file behavior are documented in <a href="projects.html">Projects</a> and <a href="reference.html">Files, versions &amp; reference</a>; export prerequisites are in <a href="exporting.html">Exporting games</a>.</p></div>
-<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="exporting.html"><span>Previous guide</span><strong>Exporting games </strong></a><a href="troubleshooting.html"><span>Next guide</span><strong>Troubleshooting →</strong></a></nav></footer>
+<footer class="article-footer"><p>Updated for UGN Engine <strong>0.1.0-preview.4</strong>. Release and export guidance follow the published package; detailed lessons retain their cited source-review and testing scope. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="exporting.html"><span>Previous guide</span><strong>Exporting games </strong></a><a href="troubleshooting.html"><span>Next guide</span><strong>Troubleshooting →</strong></a></nav></footer>
 </article>
-<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/5e996dcbf3e473ec03b5c33dee3399847326ce88/LICENSE.md">License &amp; attribution</a></footer>
 </main>
 <aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#give-everyone-the-same-starting-point">Give everyone the same starting point</a></li><li><a href="#a-practical-staff-learning-path">A practical staff learning path</a></li><li><a href="#keep-projects-organized">Keep projects organized</a></li><li><a href="#share-source-projects">Share source projects</a></li><li><a href="#protect-working-projects">Protect working projects</a></li><li><a href="#report-a-problem">Report a problem</a></li><li><a href="#track-improvement-with-evidence">Track improvement with evidence</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
 </div>
