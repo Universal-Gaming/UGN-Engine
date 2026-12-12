@@ -1,0 +1,9 @@
+[orb_scene load_steps=3 format=3]
+
+[ext_resource type="GraphScript" path="res://validation.ograph" id="1"]
+[ext_resource type="Prefab" path="res://main.oscn" id="2"]
+
+[node name="Validation" type="Entity"]
+script = ExtResource("1")
+
+[node name="Game" parent="." instance=ExtResource("2")]

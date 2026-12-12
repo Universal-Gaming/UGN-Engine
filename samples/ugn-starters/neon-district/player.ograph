@@ -1,0 +1,17 @@
+[orb_resource type="GraphScript" format=3]
+
+[resource]
+base_type = &"CharacterBody2D"
+variables = [{"exported": true, "name": "speed", "type": 3, "default": 260.0}]
+signals = []
+functions = [
+{"name": "_step", "steps": [
+{"id": 1, "kind": "event", "position": Vector2(40, 60), "parameters": {"arguments": [{"name": "delta", "type": 3}]}},
+{"id": 2, "kind": "singleton", "position": Vector2(400, 60), "parameters": {"name": "Input"}},
+{"id": 3, "kind": "query_method", "position": Vector2(760, 60), "parameters": {"class": "Input", "method": "get_vector", "argument_0": "move_left", "argument_1": "move_right", "argument_2": "move_forward", "argument_3": "move_back"}},
+{"id": 4, "kind": "get", "position": Vector2(1120, 60), "parameters": {"name": "speed"}},
+{"id": 5, "kind": "operator", "position": Vector2(40, 310), "parameters": {"operator": "*"}},
+{"id": 6, "kind": "call_method", "position": Vector2(400, 310), "parameters": {"class": "CharacterBody2D", "method": "set_velocity"}},
+{"id": 7, "kind": "call_method", "position": Vector2(760, 310), "parameters": {"class": "CharacterBody2D", "method": "move_and_slide"}}
+], "wires": [[2, 0, 3, 0], [3, 0, 5, 0], [4, 0, 5, 1], [5, 0, 6, 2], [1, 0, 6, 0], [6, 0, 7, 0]], "frames": []}
+]
