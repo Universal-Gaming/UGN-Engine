@@ -1,0 +1,45 @@
+name: UGN Engine website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - '.github/workflows/website.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ugn-engine-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Publish the UGN Engine website
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the static site entry point
+        run: test -s website/index.html
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload website files
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
