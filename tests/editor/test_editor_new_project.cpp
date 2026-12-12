@@ -367,10 +367,10 @@ struct StarterProjectFolder {
 	}
 };
 
-TEST_CASE("[Editor][NewProject][UGNStarter] Both complete starter games can be chosen from the template cards") {
+TEST_CASE("[Editor][NewProject][UGNStarter] All four starter games can be chosen from the template cards") {
 	ProjectForm *form = memnew(ProjectForm);
 	form->set_mode(ProjectForm::MODE_NEW);
-	for (const char *id : { ProjectTemplates::COSMIC_COLLECTOR_ID, ProjectTemplates::ORBITAL_COURSE_ID }) {
+	for (const char *id : { ProjectTemplates::COSMIC_COLLECTOR_ID, ProjectTemplates::ORBITAL_COURSE_ID, ProjectTemplates::NEON_DISTRICT_ID, ProjectTemplates::AFTERLIGHT_DISTRICT_ID }) {
 		const int index = ProjectTemplates::find_index(id);
 		REQUIRE(index >= 0);
 		form->choose_template(id);
@@ -471,10 +471,18 @@ TEST_CASE("[Editor][NewProject][UGNStarter] New Project creates a complete 3D ga
 	check_starter_project_creation(ProjectTemplates::ORBITAL_COURSE_ID, true);
 }
 
+TEST_CASE("[Editor][NewProject][UGNStarter] New Project creates the advanced 2D game with a real scene") {
+	check_starter_project_creation(ProjectTemplates::NEON_DISTRICT_ID, false);
+}
+
+TEST_CASE("[Editor][NewProject][UGNStarter] New Project creates the advanced 3D game with a real scene") {
+	check_starter_project_creation(ProjectTemplates::AFTERLIGHT_DISTRICT_ID, true);
+}
+
 TEST_CASE("[Editor][NewProject][UGNStarter] A conflicting starter file is preserved and no partial project is written") {
-	for (const char *id : { ProjectTemplates::COSMIC_COLLECTOR_ID, ProjectTemplates::ORBITAL_COURSE_ID }) {
+	for (const char *id : { ProjectTemplates::COSMIC_COLLECTOR_ID, ProjectTemplates::ORBITAL_COURSE_ID, ProjectTemplates::NEON_DISTRICT_ID, ProjectTemplates::AFTERLIGHT_DISTRICT_ID }) {
 		for (const char *name : { "project.orblit", "main.oscn", "game.ograph", "player.ograph", "signal.ograph", "export_presets.cfg", "README.md", "validation.oscn", "validation.ograph" }) {
-			if (String(id) == ProjectTemplates::ORBITAL_COURSE_ID && String(name) == "player.ograph") {
+			if ((String(id) == ProjectTemplates::ORBITAL_COURSE_ID || String(id) == ProjectTemplates::AFTERLIGHT_DISTRICT_ID) && String(name) == "player.ograph") {
 				continue;
 			}
 			StarterProjectFolder folder(String(id) + "_clash_" + String(name));
