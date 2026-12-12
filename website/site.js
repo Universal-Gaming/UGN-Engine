@@ -211,6 +211,7 @@ for (const gallery of document.querySelectorAll("[data-screenshot-gallery]")) {
   function route() {
     const match = location.hash.match(/^#wiki(?:\/([a-z0-9-]+))?(?:\/([a-z0-9-]+))?$/);
     const active = Boolean(match);
+    const leavingWiki = document.body.classList.contains("wiki-active") && !active;
     reader.hidden = !active;
     sections.forEach(section => { section.hidden = active; });
     if (footer) footer.hidden = active;
@@ -220,7 +221,14 @@ for (const gallery of document.querySelectorAll("[data-screenshot-gallery]")) {
       else link.removeAttribute("aria-current");
     }
     document.title = active ? "UGN Editor Wiki · UGN Engine" : title;
-    if (!active) return;
+    if (!active) {
+      // The anchor was hidden when the browser handled the click. Scroll after revealing it.
+      if (leavingWiki) {
+        const destination = document.getElementById(location.hash.slice(1));
+        if (destination) requestAnimationFrame(() => destination.scrollIntoView({block: "start", behavior: "instant"}));
+      }
+      return;
+    }
     const page = match[1] || "index";
     const anchor = match[2] ? `#${match[2]}` : "";
     const path = `${page}.html${anchor}`;
