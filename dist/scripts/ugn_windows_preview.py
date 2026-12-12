@@ -20,9 +20,9 @@ OUTPUT = ROOT / "out" / "ugn-preview"
 LOGS = OUTPUT / "logs"
 VERSION_FILE = ROOT / "dist" / "ugn-preview-version.txt"
 PREVIEW_VERSION = os.environ.get("UGN_PREVIEW_VERSION") or (
-    VERSION_FILE.read_text(encoding="utf-8").strip() if VERSION_FILE.exists() else "0.1.0-preview.2"
+    VERSION_FILE.read_text(encoding="utf-8").strip() if VERSION_FILE.exists() else "0.1.0-preview.3"
 )
-LEGAL_NAME = re.compile(r"license|licence|copying|copyright|notice|authors|credits|(^|[._-])ofl", re.I)
+LEGAL_NAME = re.compile(r"licen[cs]e|copying|copyright|notice|authors|credits|(^|[._-])ofl", re.I)
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 
 
@@ -169,7 +169,7 @@ def install_templates(package, commit):
     return destination
 
 
-def smoke(binary, name, args, timeout=120):
+def smoke(binary, name, args, timeout=120, cwd=None, env=None):
     """Run one real process with a deadline and retain output on every outcome."""
     started = time.monotonic()
     command = [str(binary), *args]
@@ -177,7 +177,8 @@ def smoke(binary, name, args, timeout=120):
     try:
         process = subprocess.Popen(
             command,
-            cwd=binary.parent,
+            cwd=cwd or binary.parent,
+            env=env,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
@@ -322,6 +323,30 @@ def main():
 
     source_ignore = shutil.ignore_patterns(".orblit", ".godot", "builds", "__pycache__", "*.pyc")
     shutil.copytree(starter_source, package / "Starter-Projects", ignore=source_ignore)
+
+    # These copies must come from the real New Project wizard in this packaged
+    # editor. No source fixture is copied into the validation directories.
+    wizard_projects = OUTPUT / "starter-checks"
+    require(not wizard_projects.exists(), "New Project output must start empty")
+    wizard_env = {**os.environ, "UGN_STARTER_TEST_OUTPUT_DIR": str(wizard_projects.resolve())}
+    wizard_result, wizard_log = smoke(
+        runner,
+        "native-new-project-templates",
+        ["--headless", "--test", "--test-case=*[UGNStarter]*"],
+        timeout=180,
+        cwd=ROOT,
+        env=wizard_env,
+    )
+    for starter in starters:
+        require(
+            f"UGN_WIZARD_PROJECT_CREATED:{starter['id']}" in wizard_log,
+            f"New Project test did not create {starter['id']}",
+        )
+        require(
+            (wizard_projects / starter["id"] / "project.orblit").is_file(),
+            f"New Project output is missing for {starter['id']}",
+        )
+    results.append(wizard_result)
     games_name = f"UGN-Starter-Games-{PREVIEW_VERSION}-windows-x86_64"
     games = OUTPUT / games_name
     games.mkdir()
@@ -340,8 +365,7 @@ def main():
 
     for starter in starters:
         starter_id = starter["id"]
-        working = OUTPUT / "starter-checks" / starter_id
-        shutil.copytree(starter_source / starter_id, working, ignore=source_ignore)
+        working = wizard_projects / starter_id
         record(runner, f"{starter_id}-import", ["--headless", "--import", "--path", str(working)])
         record(runner, f"{starter_id}-play-editor", ["--path", str(working), *headless_args], starter["ready_marker"])
         if starter.get("validation_scene"):
@@ -407,6 +431,7 @@ def main():
                 shutil.copy2(starter_source / starter_id / "README.md", export_directory / "README.md")
         starter_results.append({
             **starter,
+            "created_by_new_project_wizard": True,
             "headless_editor_play": True,
             "windows_debug_export": True,
             "windows_release_export": True,
@@ -452,10 +477,11 @@ def main():
         "automated_gui_render_tested": all(result["status"] == "passed" for result in gui_checks),
         "automated_gui_checks": gui_checks,
         "game_export_tested": True,
+        "new_project_templates_tested": True,
         "starter_projects": starter_results,
         "executable_version_output": version_text.strip(),
         "smoke_checks": results,
-        "validation_scope": "Windows headless editor and starter gameplay checks, debug/release exports using preinstalled runtimes, and exported game startup with project sources unavailable. Interactive graphics and hardware behavior require user testing.",
+        "validation_scope": "Native New Project wizard creation, then Windows headless editor and gameplay checks of those created projects, debug/release exports using preinstalled runtimes, and exported game startup with project sources unavailable. Interactive graphics and hardware behavior require user testing.",
     }
     (package / "BUILD-INFO.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     readme = f"""UGN Engine {PREVIEW_VERSION} — Windows editor and starter games
@@ -473,12 +499,18 @@ Native export template version: {template_version()}
 Source commit: {commit}
 
 START CREATING
-1. Copy a folder from Starter-Projects to your own Projects folder. Keep the
-   original unchanged so you can start another project from it later.
-2. Open UGN-Engine.exe, choose Open (Ctrl+I), and select that folder's project.orblit.
+1. Open UGN-Engine.exe and choose New project.
+2. Choose Cosmic Collector (2D) or Orbital Course (3D). Continue through
+   Next: Details, Next: Renderer, and Next: Create, then choose Create project.
+   Give it your own name and a new project folder. Each choice creates a fresh,
+   editable project with scenes, visual scripts, controls and an export preset.
 3. Press F5 to run the game. F8 stops it. Read the project's README for controls,
    gameplay objectives, scene structure and suggested changes.
 4. Edit the scene or visual graph, save, and press F5 to try your changes.
+
+The starter templates are embedded in the editor and work offline. You do not
+need to copy or import a starter folder. Starter-Projects also contains separate
+source examples for reference; Open (Ctrl+I) can import a copied project.orblit.
 
 BUILD A STANDALONE WINDOWS GAME
 1. Open Project > Export and select the supplied Windows Desktop preset.
@@ -491,7 +523,8 @@ BUILD A STANDALONE WINDOWS GAME
 The separate UGN-Starter-Games ZIP contains ready-exported versions of the same
 games. Extract it fully and launch each game's EXE; the editor is not needed.
 
-The Windows CI checks imported and ran both starter projects, exported debug and
+The Windows CI checks created both projects through the native New Project form,
+imported and ran the generated projects, exported debug and
 release games, then launched the exported games with their source folders hidden.
 BUILD-INFO.json records the exact checks and source revision.
 Interactive graphics and GPU behavior still need real hardware testing.
@@ -512,7 +545,7 @@ The UGN identity does not replace the authorship of upstream engine components.
         f"UGN starter games — {PREVIEW_VERSION}\n\n"
         "Extract this entire ZIP. Open a game folder and double-click its EXE.\n"
         "No editor or source project is needed. Each README explains the controls.\n"
-        "To change a game, import its source from the editor's Starter-Projects folder.\n"
+        "To change a game, choose its template in the editor's New project wizard.\n"
         "These unsigned learning examples have passed Windows headless export and\n"
         "startup checks; graphics and your PC's GPU still need testing.\n\n"
         f"Source revision: {commit}\n"
@@ -535,7 +568,9 @@ The UGN identity does not replace the authorship of upstream engine components.
         "Keep the `_sc_` marker and `editor_data/export_templates` directory. The Windows runtimes are already installed; no CI settings are shipped.\n\n"
         f"- Source revision: `{commit}`\n- Inherited engine core: `{core_version}`\n"
         f"- Native export template version: `{template_version()}`; editor and runtimes built from the same commit.\n"
-        "- Two editable starter games in `Starter-Projects`; copy one, import `project.orblit`, and press **F5**.\n"
+        "- **New project** includes **Cosmic Collector (2D)** and **Orbital Course (3D)**. Choose one, create your project, and press **F5**.\n"
+        "- Starter templates are embedded in the app and work offline; no manual folder copying is required.\n"
+        "- Native wizard checks create the actual projects used in the gameplay and export tests.\n"
         "- Windows debug and release exports checked for both starters.\n"
         "- Exported game startup checked with the original project folders unavailable.\n"
         "- Separate **UGN-Starter-Games** ZIP contains the exported games, playable without installing the editor.\n"

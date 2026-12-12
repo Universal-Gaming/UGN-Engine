@@ -130,6 +130,9 @@ def stage(target, destination):
     notices = module.copy_notices(module.dependency_directory(), destination / "sdk-licenses")
     require(notices > 0, "No SDK license notices were staged")
     manifest["target"] = target
+    test_flags = "tests=yes" if target == "editor" else "tests=no"
+    require(os.environ.get("UGN_TARGET_TEST_FLAGS") == test_flags, "Unexpected target test build flags")
+    manifest["target_test_flags"] = test_flags
     manifest["files"] = [
         {"path": path.relative_to(destination).as_posix(), "size": path.stat().st_size, "sha256": digest(path)}
         for path in sorted(destination.rglob("*"))
@@ -167,6 +170,10 @@ def merge(source):
         )
         target = manifest.get("target")
         require(target in TARGETS and target not in targets, "Missing or duplicate build target")
+        require(
+            manifest.get("target_test_flags") == ("tests=yes" if target == "editor" else "tests=no"),
+            "Editor must include the native test runner; game runtimes must exclude it",
+        )
         targets.add(target)
         entries = manifest.get("files")
         require(isinstance(entries, list) and entries, "Empty build manifest")

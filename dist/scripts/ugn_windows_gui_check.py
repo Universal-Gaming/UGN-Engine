@@ -20,6 +20,7 @@ import time
 import zlib
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 PROCESS_TIMEOUT_SECONDS = 25
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
@@ -316,7 +317,7 @@ def _run_windows(command, cwd, log_path):
     return result
 
 
-def check_game(binary: Path, output: Path, expected_marker: str) -> dict:
+def check_game(binary: Path, output: Path, expected_marker: str) -> dict[str, Any]:
     """Write log/PNGs/result.json under output and return a qualified outcome.
 
     A pass requires normal exit, the caller's game marker, and a nonuniform
@@ -328,7 +329,7 @@ def check_game(binary: Path, output: Path, expected_marker: str) -> dict:
     output.mkdir(parents=True, exist_ok=True)
     frame_directory = Path(tempfile.mkdtemp(prefix="frames-", dir=output))
     log_path = output / "renderer.log"
-    result = {
+    result: dict[str, Any] = {
         "schema_version": 1,
         "status": "inconclusive",
         "binary": str(binary),

@@ -44,4 +44,4 @@ The sample preset explicitly sets `application/export_d3d12=1` and disables the 
 
 Run `python samples/ugn-starters/generate_starters.py` from the repository root to regenerate both projects and their manifest. This deliberately overwrites the generated projects; preserve your own scene and graph edits before doing so. The generator uses only Python’s standard library and fixed random seeds for decorative stars.
 
-Source format and API references were reviewed against UGN revision `a00a19449b67e1b9934b499bae549589005a8489`, including the native template builder, graph step catalogue/runtime, text-resource loader, Stage, Input, physics bodies, and controller module. The repository’s license applies to these original examples.
+Source format and API references were reviewed against UGN revision `a00a19449b67e1b9934b499bae549589005a8489`, including the native template builder, graph step catalog/runtime, text-resource loader, Stage, Input, physics bodies, and controller module. The repository’s license applies to these original examples.

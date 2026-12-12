@@ -7,9 +7,8 @@
 #include "core/error/error_list.h"
 #include "core/string/ustring.h"
 
-// The starting points on the New project page. Each one builds a scene from
-// the engine's own nodes and saves it as `main.oscn`, the scene format every
-// project already uses.
+// The starting points on the New project page. Templates build a native scene
+// or copy a complete project embedded in the editor, ready to edit and run.
 class ProjectTemplates {
 public:
 	enum Tone {
@@ -29,13 +28,16 @@ public:
 
 	// The template that is a finished scene to explore, not a blank start.
 	static constexpr const char *SAMPLE_ID = "lantern_cove";
+	static constexpr const char *COSMIC_COLLECTOR_ID = "cosmic_collector";
+	static constexpr const char *ORBITAL_COURSE_ID = "orbital_course";
 
 	static int get_count();
 	static const Entry &get_entry(int p_index);
 	// Returns -1 for an id that no template has.
 	static int find_index(const String &p_id);
 
-	// Writes `main.oscn` into the project folder and adds the settings the
-	// template needs: the main scene, and any input actions it reads.
+	// Writes the template files into the project folder and adds required
+	// settings. Bundled projects preserve the wizard's name and renderer, and
+	// refuse to replace existing project files.
 	static Error apply(const String &p_id, const String &p_dir, ProjectSettings::CustomMap &r_settings);
 };

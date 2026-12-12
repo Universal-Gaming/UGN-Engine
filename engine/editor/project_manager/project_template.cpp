@@ -3,9 +3,13 @@
 
 #include "project_template.h"
 
+#include "core/io/config_file.h"
+#include "core/io/dir_access.h"
+#include "core/io/file_access.h"
 #include "core/io/resource_saver.h"
 #include "core/object/class_registry.h"
 #include "editor/project_manager/lantern_cove.h"
+#include "editor/project_manager/ugn_starter_templates.gen.h"
 #include "scene/planar/camera_planar.h"
 #include "scene/planar/entity_planar.h"
 #include "scene/resources/environment.h"
@@ -36,6 +40,7 @@ struct Recipe {
 	Entity *(*build)();
 	// Null when the template reads no input actions.
 	void (*add_settings)(ProjectSettings::CustomMap &r_settings);
+	const UgnStarterTemplates::Entry *starter = nullptr;
 };
 
 struct Action {
@@ -266,6 +271,74 @@ void add_movement_actions(ProjectSettings::CustomMap &r_settings) {
 	}
 }
 
+Error apply_starter(const UgnStarterTemplates::Entry &p_starter, const String &p_dir, ProjectSettings::CustomMap &r_settings) {
+	Ref<ConfigFile> config;
+	config.instantiate();
+	Error err = config->parse(String::utf8(reinterpret_cast<const char *>(p_starter.project), p_starter.project_size));
+	ERR_FAIL_COND_V_MSG(err != OK, err, "The embedded starter project settings could not be read.");
+
+	Ref<DirAccess> directory = DirAccess::open(p_dir, &err);
+	ERR_FAIL_COND_V_MSG(directory.is_null(), err, vformat("Cannot open the new project folder: %s", p_dir));
+	// ProjectForm saves project.orblit after this succeeds. Protect it as well
+	// as every copied resource, including files other than the main scene.
+	ERR_FAIL_COND_V_MSG(directory->file_exists("project.orblit") || directory->dir_exists("project.orblit") || directory->is_link("project.orblit"), ERR_ALREADY_EXISTS, "The destination already contains project.orblit.");
+	for (int i = 0; i < p_starter.file_count; i++) {
+		const String name = p_starter.files[i].name;
+		ERR_FAIL_COND_V_MSG(directory->file_exists(name) || directory->dir_exists(name) || directory->is_link(name), ERR_ALREADY_EXISTS, vformat("The starter project would replace an existing file: %s", name));
+	}
+
+	Vector<String> created_files;
+	for (int i = 0; i < p_starter.file_count; i++) {
+		const UgnStarterTemplates::File &resource = p_starter.files[i];
+		const String path = p_dir.path_join(resource.name);
+		Ref<FileAccess> file = FileAccess::open(path, FileAccess::WRITE, &err);
+		if (file.is_valid()) {
+			created_files.push_back(path);
+			const bool stored = file->store_buffer(resource.data, resource.size);
+			file->flush();
+			err = file->get_error();
+			if (!stored && err == OK) {
+				err = ERR_FILE_CANT_WRITE;
+			}
+			file.unref();
+			// Some backends cannot report a buffered flush failure. Confirm
+			// the closed file has the complete payload before accepting it.
+			if (err == OK) {
+				Ref<FileAccess> written = FileAccess::open(path, FileAccess::READ, &err);
+				if (written.is_valid() && written->get_length() != uint64_t(resource.size)) {
+					err = ERR_FILE_CANT_WRITE;
+				}
+			}
+		}
+		if (err != OK) {
+			// Remove only files this attempt created. Leave unrelated contents
+			// and the project folder intact so the user can correct permissions.
+			for (const String &created : created_files) {
+				const Error cleanup_error = DirAccess::remove_absolute(created);
+				if (cleanup_error != OK) {
+					ERR_PRINT(vformat("Could not remove an incomplete starter file: %s", created));
+				}
+			}
+			ERR_FAIL_V_MSG(err, vformat("Could not write starter project file: %s", path));
+		}
+	}
+
+	// The wizard owns the project name and renderer. Copy other starter
+	// defaults only when the caller has not already chosen a value.
+	for (const String &section : config->get_sections()) {
+		if (section.is_empty()) {
+			continue;
+		}
+		for (const String &key : config->get_section_keys(section)) {
+			const String setting = section + "/" + key;
+			if (!setting.begins_with("rendering/renderer/") && !r_settings.has(setting)) {
+				r_settings[setting] = config->get_value(section, key);
+			}
+		}
+	}
+	return OK;
+}
+
 const Recipe *get_recipes(int &r_count) {
 	static const Recipe recipes[] = {
 		{ { "empty_3d", TTRC("Empty 3D"), TTRC("An Entity3D root and a camera."), "3D", ProjectTemplates::TONE_ACCENT }, build_empty_3d, nullptr },
@@ -274,6 +347,8 @@ const Recipe *get_recipes(int &r_count) {
 		{ { "first_person", TTRC("First person"), TTRC("Walk and look around a small level."), "GuiVisibilityVisible", ProjectTemplates::TONE_INFO }, build_first_person, add_movement_actions },
 		{ { "interface_app", TTRC("Interface app"), TTRC("Menus and forms, no game."), "CanvasLayer", ProjectTemplates::TONE_SUCCESS }, build_interface_app, nullptr },
 		{ { ProjectTemplates::SAMPLE_ID, TTRC("Lantern Cove"), TTRC("A harbour at dusk to look around."), "Camera", ProjectTemplates::TONE_WARNING }, LanternCove::build, nullptr },
+		{ { ProjectTemplates::COSMIC_COLLECTOR_ID, TTRC("Cosmic Collector (2D)"), TTRC("Collect crystals, avoid walls, and build your own 2D game."), "2D", ProjectTemplates::TONE_INFO }, nullptr, nullptr, &UgnStarterTemplates::cosmic_collector },
+		{ { ProjectTemplates::ORBITAL_COURSE_ID, TTRC("Orbital Course (3D)"), TTRC("Run, jump, and collect beacons in a playable 3D course."), "3D", ProjectTemplates::TONE_ACCENT }, nullptr, nullptr, &UgnStarterTemplates::orbital_course },
 	};
 	r_count = sizeof(recipes) / sizeof(recipes[0]);
 	return recipes;
@@ -318,6 +393,9 @@ Error ProjectTemplates::apply(const String &p_id, const String &p_dir, ProjectSe
 	ERR_FAIL_COND_V_MSG(index < 0, ERR_DOES_NOT_EXIST, vformat("No project template has the id \"%s\".", p_id));
 	int count = 0;
 	const Recipe &recipe = get_recipes(count)[index];
+	if (recipe.starter != nullptr) {
+		return apply_starter(*recipe.starter, p_dir, r_settings);
+	}
 
 	Entity *scene = recipe.build();
 	adopt(scene, scene);

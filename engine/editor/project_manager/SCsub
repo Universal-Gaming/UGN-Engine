@@ -11,4 +11,10 @@ env.CommandNoCache(
     env.Run(project_manager_builders.make_launcher_art),
 )
 
+env.CommandNoCache(
+    "#engine/editor/project_manager/ugn_starter_templates.gen.h",
+    project_manager_builders.UGN_STARTER_SOURCES,
+    env.Run(project_manager_builders.make_ugn_starter_templates),
+)
+
 env.add_source_files(env.editor_sources, "*.cpp")

@@ -71,6 +71,24 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
 
+      - name: Set up Python for preview quality checks
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # Run before the existing-release shortcut, so maintenance changes remain
+      # checked even when an already published version needs no new binaries.
+      - name: Check preview scripts and starter source
+        run: |
+          python -m pip install ruff==0.17.1 mypy==2.4.0 codespell==2.4.2
+          files=(.github/actions/ugn-preview-artifacts/artifacts.py .github/actions/ugn-preview-artifacts/publish.py dist/scripts/ugn_windows_gui_check.py dist/scripts/ugn_windows_preview.py samples/ugn-starters/generate_starters.py)
+          python -m ruff check --no-fix "${files[@]}"
+          python -m ruff format --check "${files[@]}"
+          python -m mypy --ignore-missing-imports --scripts-are-modules "${files[@]}"
+          python -m codespell_lib "${files[@]}" samples/ugn-starters
+          for file in "${files[@]}"; do test -x "$file"; done
+          git diff --exit-code
+
       - name: Validate the requested version and skip existing releases
         id: version
         env:
@@ -93,16 +111,20 @@ jobs:
           # Retain the editor cache populated by Preview 1.
           - target: editor
             cache-name: ugn-windows-x64-preview
+            test-flags: tests=yes
           - target: template_debug
             cache-name: ugn-windows-x64-template-debug-preview
+            test-flags: tests=no
           - target: template_release
             cache-name: ugn-windows-x64-template-release-preview
+            test-flags: tests=no
     defaults:
       run:
         shell: bash
     env:
       UGN_PREVIEW_VERSION: ${{ needs.prepare.outputs.preview-version }}
       UGN_BUILD_TARGET: ${{ matrix.target }}
+      UGN_TARGET_TEST_FLAGS: ${{ matrix.test-flags }}
     steps:
       # Separate checkouts are required: scons-build removes editor sources when
       # building a template. No target can alter another target's source tree.
@@ -150,7 +172,9 @@ jobs:
           platform: windows
           target: ${{ matrix.target }}
           build-name: ugn-preview
-          scons-flags: ${{ env.UGN_SCONS_FLAGS }}
+          # The preview editor retains its native test runner so packaging can
+          # exercise the real New Project form before exporting its outputs.
+          scons-flags: ${{ env.UGN_SCONS_FLAGS }} ${{ matrix.test-flags }}
 
       - name: Save target build cache
         if: ${{ !cancelled() && env.CACHE_TIMESTAMP != '' }}

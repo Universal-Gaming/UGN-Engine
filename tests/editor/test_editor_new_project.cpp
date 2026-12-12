@@ -10,6 +10,11 @@ TEST_FORCE_LINK(test_editor_new_project)
 #include "core/io/config_file.h"
 #include "core/io/dir_access.h"
 #include "core/io/file_access.h"
+#include "core/io/resource_loader.h"
+#include "core/object/class_registry.h"
+#include "core/object/script_language.h"
+#include "core/os/os.h"
+#include "core/string/print_string.h"
 #include "editor/editor_string_names.h"
 #include "editor/project_manager/new_project_page.h"
 #include "editor/project_manager/project_form.h"
@@ -20,9 +25,12 @@ TEST_FORCE_LINK(test_editor_new_project)
 #include "editor/themes/editor_palette.h"
 #include "editor/themes/editor_scale.h"
 #include "editor/themes/editor_theme_manager.h"
+#include "scene/resources/prefab.h"
 #include "scene/resources/style_box_flat.h"
+#include "scene/stage/entity.h"
 #include "scene/stage/stage.h"
 #include "scene/ui/button.h"
+#include "scene/ui/check_button.h"
 #include "scene/ui/label.h"
 #include "scene/ui/line_edit.h"
 #include "scene/ui/margin_container.h"
@@ -46,6 +54,18 @@ public:
 	static void set_path(ProjectForm *p_form, const String &p_path) { p_form->project_path->set_text(p_path); }
 	static bool is_message_visible(ProjectForm *p_form) { return p_form->msg->is_visible(); }
 	static void validate(ProjectForm *p_form) { p_form->_validate_path(); }
+	static void disable_git(ProjectForm *p_form) { p_form->start_git->set_pressed(false); }
+	static bool choose_renderer(ProjectForm *p_form, const String &p_method) {
+		List<BaseButton *> buttons;
+		p_form->renderer_button_group->get_buttons(&buttons);
+		for (BaseButton *button : buttons) {
+			if (String(button->get_meta(SNAME("rendering_method"))) == p_method) {
+				button->set_pressed(true);
+				return true;
+			}
+		}
+		return false;
+	}
 
 private:
 	static void _set(ProjectForm *p_form, ProjectForm::InvalidStateFlag p_flag, bool p_on) {
@@ -312,6 +332,169 @@ TEST_CASE("[Editor][NewProject] A project made from a template holds the templat
 		DirAccess::remove_file_or_error(folder.path_join(file));
 	}
 	DirAccess::remove_absolute(folder);
+}
+
+// CI can retain the actual wizard output, then import, play and export it with the
+// packaged editor. An existing output directory is never erased or reused.
+struct StarterProjectFolder {
+	String path;
+	String old_resource_path = TestProjectSettingsInternalsAccessor::resource_path();
+	bool retain = false;
+	ProjectForm *form = nullptr;
+
+	explicit StarterProjectFolder(const String &p_suffix, bool p_allow_retention = false) {
+		const String output = OS::get_singleton()->get_environment("UGN_STARTER_TEST_OUTPUT_DIR");
+		retain = p_allow_retention && !output.is_empty();
+		path = retain ? output.path_join(p_suffix) : TestUtils::get_temp_path("ugn_starter_" + p_suffix);
+		REQUIRE(path.is_absolute_path());
+		REQUIRE_FALSE(DirAccess::dir_exists_absolute(path));
+		REQUIRE(DirAccess::make_dir_recursive_absolute(path) == OK);
+		TestProjectSettingsInternalsAccessor::resource_path() = path;
+	}
+
+	~StarterProjectFolder() {
+		if (form) {
+			memdelete(form);
+		}
+		TestProjectSettingsInternalsAccessor::resource_path() = old_resource_path;
+		if (!retain) {
+			Ref<DirAccess> dir = DirAccess::open(path);
+			if (dir.is_valid()) {
+				dir->erase_contents_recursive();
+				DirAccess::remove_absolute(path);
+			}
+		}
+	}
+};
+
+TEST_CASE("[Editor][NewProject][UGNStarter] Both complete starter games can be chosen from the template cards") {
+	ProjectForm *form = memnew(ProjectForm);
+	form->set_mode(ProjectForm::MODE_NEW);
+	for (const char *id : { ProjectTemplates::COSMIC_COLLECTOR_ID, ProjectTemplates::ORBITAL_COURSE_ID }) {
+		const int index = ProjectTemplates::find_index(id);
+		REQUIRE(index >= 0);
+		form->choose_template(id);
+		CHECK(form->get_template_id() == id);
+		TestProjectFormAccessor::show_step(form, ProjectForm::STEP_TEMPLATE);
+		CHECK(TestProjectFormAccessor::is_template_visible(form));
+		TestProjectFormAccessor::show_step(form, ProjectForm::STEP_CREATE);
+		CHECK(TestProjectFormAccessor::summary_value(form, 0) == String(ProjectTemplates::get_entry(index).title));
+	}
+	memdelete(form);
+}
+
+static void check_starter_project_creation(const char *p_id, bool p_is_3d) {
+	StarterProjectFolder folder(String(p_id).replace("_", "-"), true);
+	folder.form = memnew(ProjectForm);
+	ProjectForm *form = folder.form;
+	form->set_mode(ProjectForm::MODE_NEW);
+	form->choose_template(p_id);
+	TestProjectFormAccessor::disable_git(form);
+	TestProjectFormAccessor::set_name(form, "Staff Training Game");
+	TestProjectFormAccessor::set_path(form, folder.path);
+	// Choose a renderer different from the sample's Compatibility setting. The
+	// mock display does not render; this checks that the user's choice survives.
+	REQUIRE(TestProjectFormAccessor::choose_renderer(form, "mobile"));
+	for (int step = ProjectForm::STEP_TEMPLATE; step <= ProjectForm::STEP_CREATE; step++) {
+		REQUIRE(form->get_step() == step);
+		REQUIRE(form->is_ready());
+		form->next();
+	}
+
+	for (const char *file : { "project.orblit", "main.oscn", "game.ograph", "signal.ograph", "export_presets.cfg", "README.md", "validation.oscn", "validation.ograph", "icon.svg", ".editorconfig" }) {
+		REQUIRE_MESSAGE(FileAccess::exists(folder.path.path_join(file)), file);
+	}
+	if (!p_is_3d) {
+		REQUIRE(FileAccess::exists(folder.path.path_join("player.ograph")));
+	}
+	Ref<ConfigFile> config;
+	config.instantiate();
+	REQUIRE(config->load(folder.path.path_join("project.orblit")) == OK);
+	CHECK(String(config->get_value("application", "config/name")) == "Staff Training Game");
+	CHECK(String(config->get_value("application", "run/main_scene")) == "res://main.oscn");
+	CHECK(String(config->get_value("rendering", "renderer/rendering_method")) == "mobile");
+	if (config->has_section_key("rendering", "renderer/rendering_method.mobile")) {
+		CHECK(String(config->get_value("rendering", "renderer/rendering_method.mobile")) == "mobile");
+	}
+	CHECK(int(config->get_value("display", "window/size/viewport_width")) == 960);
+	CHECK(int(config->get_value("display", "window/size/viewport_height")) == 640);
+	for (const char *action : { "move_left", "move_right", "move_forward", "move_back", "restart", "quit_game" }) {
+		REQUIRE(config->has_section_key("input", action));
+		const Dictionary mapping = config->get_value("input", action);
+		CHECK_FALSE(Array(mapping["events"]).is_empty());
+	}
+	if (p_is_3d) {
+		for (const char *action : { "jump", "sprint", "crouch", "toggle_capture" }) {
+			CHECK(config->has_section_key("input", action));
+		}
+	}
+	REQUIRE(config->load(folder.path.path_join("export_presets.cfg")) == OK);
+	CHECK(String(config->get_value("preset.0", "name")) == "Windows Desktop");
+	CHECK(String(config->get_value("preset.0", "platform")) == "Windows Desktop");
+	CHECK(String(config->get_value("preset.0.options", "binary_format/architecture")) == "x86_64");
+	CHECK(bool(config->get_value("preset.0.options", "binary_format/embed_pck")));
+	CHECK(String(config->get_value("preset.0.options", "custom_template/debug")).is_empty());
+	CHECK(String(config->get_value("preset.0.options", "custom_template/release")).is_empty());
+
+	if (!ClassRegistry::can_instantiate("GraphScript")) {
+		MESSAGE("Scene loading requires the graph script module; the wizard's complete file output was checked.");
+		return;
+	}
+	for (const char *file : { "game.ograph", "signal.ograph", "validation.ograph" }) {
+		Ref<Script> script = ResourceLoader::load(folder.path.path_join(file), "", ResourceFormatLoader::CACHE_MODE_IGNORE_DEEP);
+		REQUIRE_MESSAGE(script.is_valid(), file);
+		CHECK(script->is_class("GraphScript"));
+	}
+	Ref<Prefab> prefab = ResourceLoader::load(folder.path.path_join("main.oscn"), "", ResourceFormatLoader::CACHE_MODE_IGNORE_DEEP);
+	REQUIRE(prefab.is_valid());
+	Entity *scene = prefab->instantiate(Prefab::GEN_EDIT_STATE_DISABLED);
+	REQUIRE(scene != nullptr);
+	CHECK(scene->is_class(p_is_3d ? "Entity3D" : "Entity2D"));
+	Entity *player = scene->get_entity_or_null("Player");
+	CHECK(player != nullptr);
+	if (player) {
+		CHECK(player->is_class(p_is_3d ? "CharacterBody3D" : "CharacterBody2D"));
+	}
+	CHECK(scene->get_entity_or_null("HUD/WinPanel") != nullptr);
+	CHECK(scene->get_entity_or_null(p_is_3d ? "Signal3" : "Signal5") != nullptr);
+	memdelete(scene);
+	if (folder.retain) {
+		print_line("UGN_WIZARD_PROJECT_CREATED:" + String(p_id).replace("_", "-"));
+	}
+}
+
+TEST_CASE("[Editor][NewProject][UGNStarter] New Project creates a complete 2D game with the chosen name and renderer") {
+	check_starter_project_creation(ProjectTemplates::COSMIC_COLLECTOR_ID, false);
+}
+
+TEST_CASE("[Editor][NewProject][UGNStarter] New Project creates a complete 3D game with the chosen name and renderer") {
+	check_starter_project_creation(ProjectTemplates::ORBITAL_COURSE_ID, true);
+}
+
+TEST_CASE("[Editor][NewProject][UGNStarter] A conflicting starter file is preserved and no partial project is written") {
+	for (const char *id : { ProjectTemplates::COSMIC_COLLECTOR_ID, ProjectTemplates::ORBITAL_COURSE_ID }) {
+		for (const char *name : { "project.orblit", "main.oscn", "game.ograph", "player.ograph", "signal.ograph", "export_presets.cfg", "README.md", "validation.oscn", "validation.ograph" }) {
+			if (String(id) == ProjectTemplates::ORBITAL_COURSE_ID && String(name) == "player.ograph") {
+				continue;
+			}
+			StarterProjectFolder folder(String(id) + "_clash_" + String(name));
+			const String sentinel = "Existing staff work must survive.\n";
+			Ref<FileAccess> file = FileAccess::open(folder.path.path_join(name), FileAccess::WRITE);
+			REQUIRE(file.is_valid());
+			REQUIRE(file->store_string(sentinel));
+			file.unref();
+			ProjectSettings::CustomMap settings;
+			settings["application/config/name"] = "Existing Game";
+			ERR_PRINT_OFF;
+			const Error err = ProjectTemplates::apply(id, folder.path, settings);
+			ERR_PRINT_ON;
+			CHECK(err != OK);
+			CHECK(settings.size() == 1);
+			CHECK(String(settings["application/config/name"]) == "Existing Game");
+			CHECK(DirAccess::get_files_at(folder.path).size() == 1);
+			CHECK(FileAccess::get_file_as_string(folder.path.path_join(name)) == sentinel);
+		}
+	}
 }
 
 TEST_CASE("[Editor][NewProject] The other modes show one page") {
