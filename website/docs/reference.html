@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d1b">
+<title>Files, versions &amp; reference · UGN Editor Wiki</title>
+<meta name="description" content="A glossary, project-file reference, release scope, and the source references behind this guide.">
+<link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/docs/reference.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Files, versions &amp; reference · UGN Editor Wiki">
+<meta property="og:description" content="A glossary, project-file reference, release scope, and the source references behind this guide.">
+<meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/docs/reference.html">
+<meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Files, versions & reference", "description": "A glossary, project-file reference, release scope, and the source references behind this guide.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/reference.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to guide</a>
+<header class="wiki-header">
+<a class="wiki-brand" href="../" aria-label="UGN Editor home"><img src="../favicon.svg" width="32" height="32" alt=""><strong>UGN<span>EDITOR</span></strong></a>
+<a class="wiki-name" href="index.html">Wiki</a>
+<button class="search-open" type="button" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search the wiki</span><kbd>Ctrl K</kbd></button>
+<nav aria-label="Website"><a class="home-link" href="../">Editor</a><a class="download-link" href="../#downloads">Download <span aria-hidden="true">↗</span></a></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">Topics <span aria-hidden="true">☰</span></button>
+</header>
+<div class="wiki-layout">
+<aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
+<li><a href="index.html">UGN Editor Wiki</a></li>
+<li><a href="installation.html">Download &amp; install</a></li>
+<li><a href="projects.html">Create &amp; manage projects</a></li>
+<li><a href="workspace.html">Meet the editor</a></li>
+</ul></section>
+<section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="first-3d-project.html">Your first 3D project</a></li>
+<li><a href="first-2d-scene.html">Your first 2D scene</a></li>
+<li><a href="scenes.html">Scenes &amp; entities</a></li>
+</ul></section>
+<section class="nav-group"><h2>Create &amp; design</h2><ul>
+<li><a href="assets.html">Import &amp; organize assets</a></li>
+<li><a href="materials-lighting.html">Materials, cameras &amp; lighting</a></li>
+<li><a href="physics.html">Physics &amp; collisions</a></li>
+<li><a href="animation-audio.html">Animation &amp; audio</a></li>
+<li><a href="user-interface.html">Build a user interface</a></li>
+</ul></section>
+<section class="nav-group"><h2>Add behavior</h2><ul>
+<li><a href="graph-scripting.html">Graph scripting</a></li>
+<li><a href="input-playtesting.html">Input &amp; playtesting</a></li>
+</ul></section>
+<section class="nav-group"><h2>Share &amp; maintain</h2><ul>
+<li><a href="exporting.html">Exporting games</a></li>
+<li><a href="team-workflow.html">Working as a team</a></li>
+</ul></section>
+<section class="nav-group"><h2>Reference</h2><ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="reference.html" aria-current="page">Files, versions &amp; reference</a></li>
+</ul></section></nav>
+<a class="sidebar-help" href="team-workflow.html#report-a-problem">Help improve the editor <span aria-hidden="true">↗</span></a>
+</aside>
+<main class="wiki-main" id="main">
+<div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Reference</span></div>
+<article>
+<header class="article-header"><p class="eyebrow">Reference</p><h1>Files, versions &amp; reference</h1><p class="article-description">A glossary, project-file reference, release scope, and the source references behind this guide.</p><div class="article-meta"><span>Preview 1 guide</span><span>5 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<div class="article-content"><h2 id="which-version-this-manual-covers">Which version this manual covers<a class="heading-link" href="#which-version-this-manual-covers" aria-label="Link to Which version this manual covers">#</a></h2>
+<p>This wiki documents <strong>UGN Engine 0.1.0-preview.1</strong>, the Windows x64 portable editor published under the tag <code>ugn-v0.1.0-preview.1</code>. Its source commit is <code>a00a19449b67e1b9934b499bae549589005a8489</code>, and the package records an inherited <code>2.0.0-stable</code> engine core.</p>
+<p>The product has two related names in these guides: <strong>UGN Engine</strong> is the project and runtime; <strong>UGN Editor</strong> is the desktop workspace you use to make games. Some underlying file formats and class names retain Orblit names. Use those names exactly where a file or tool expects them.</p>
+<h2 id="what-has-been-verified">What has been verified<a class="heading-link" href="#what-has-been-verified" aria-label="Link to What has been verified">#</a></h2>
+<div class="table-scroll"><table><thead><tr><th>Evidence</th><th>What it establishes</th><th>Limit</th></tr></thead><tbody>
+<tr><td>Windows preview build and five automated smoke checks</td><td>Version/help output, headless asset import, headless editor startup, and sample-scene execution completed in the build workflow.</td><td>These checks do not establish interactive GPU behavior, all editor tools, or successful standalone export.</td></tr>
+<tr><td>Public release download</td><td>The complete 59,502,098-byte ZIP downloaded without sign-in; its SHA-256 matched the published checksum and GitHub asset digest.</td><td>A matching checksum verifies these bytes, not compatibility with every PC.</td></tr>
+<tr><td>Supplied screenshots</td><td>The UGN project manager, template wizard, and editor with an Entity3D selected are visible on the user’s PC.</td><td>Images do not demonstrate a complete playable game or every workflow in this manual.</td></tr>
+<tr><td>Version-pinned source review</td><td>Menu names, class names, key bindings, project-template structure, import/export controls, and graph behavior described here correspond to the preview source.</td><td>Source review is not an interactive execution of every lesson.</td></tr>
+</tbody></table></div>
+<p>The instructions are designed to help staff perform the missing hands-on checks. Graph examples are explicitly identified as source-reviewed examples until a runtime test is recorded. The released package does not include matching UGN export templates.</p>
+<h2 id="project-files-and-paths">Project files and paths<a class="heading-link" href="#project-files-and-paths" aria-label="Link to Project files and paths">#</a></h2>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Meaning</th><th>How to handle it</th></tr></thead><tbody>
+<tr><td><code>project.orblit</code></td><td>Project settings and identity.</td><td>Keep at the project root; do not rename it to project.ugn.</td></tr>
+<tr><td><code>*.oscn</code></td><td>A text scene resource.</td><td>Save scenes from the editor and include them when sharing the project.</td></tr>
+<tr><td><code>*.ograph</code></td><td>A graph script resource.</td><td>Open in the graph/script editor; save script changes explicitly.</td></tr>
+<tr><td><code>*.ores</code>, <code>*.oresb</code></td><td>Text and binary resource files.</td><td>Use for saved materials, shapes, and other reusable resources.</td></tr>
+<tr><td><code>*.import</code></td><td>Import information/settings associated with source assets.</td><td>Keep relevant sidecars with the source project so collaborators reproduce import settings.</td></tr>
+<tr><td><code>*.uid</code></td><td>Persistent resource identifiers where generated.</td><td>Preserve with the corresponding resource; avoid manual recreation or deletion.</td></tr>
+<tr><td><code>.orblit/</code></td><td>Generated project data, imported caches, and editor metadata.</td><td>Usually regenerated from source assets. Back up before any diagnostic reset.</td></tr>
+<tr><td><code>res://</code></td><td>The root of the current project.</td><td><code>res://scenes/room.oscn</code> refers to a file inside that project.</td></tr>
+<tr><td><code>user://</code></td><td>Writable runtime application data.</td><td>Use <strong>Project → Open User Data Folder</strong> to find it for the current project.</td></tr>
+<tr><td><code>export_presets.cfg</code></td><td>Saved export preset configuration.</td><td>Keep appropriate nonsecret project configuration; handle signing credentials separately.</td></tr>
+</tbody></table></div>
+<h2 id="glossary">Glossary<a class="heading-link" href="#glossary" aria-label="Link to Glossary">#</a></h2>
+<div class="table-scroll"><table><thead><tr><th>Term</th><th>Meaning in practice</th></tr></thead><tbody>
+<tr><td>Project</td><td>The folder containing settings, scenes, assets, and behavior for one game or application.</td></tr>
+<tr><td>Scene</td><td>A saved hierarchy of entities. A scene can represent a level, character, prop, or interface.</td></tr>
+<tr><td>Entity / node</td><td>An object in a scene hierarchy. Some inherited menus still use “node”; class names such as Entity2D and Entity3D are used by this engine.</td></tr>
+<tr><td>Root</td><td>The top entity of a scene. Children inherit organization and, for spatial types, transformations.</td></tr>
+<tr><td>Instance</td><td>A placed copy of a reusable scene or resource. Know when edits affect only this instance or a shared resource.</td></tr>
+<tr><td>Resource</td><td>Data used by entities, such as a mesh, texture, material, collision shape, animation, or script.</td></tr>
+<tr><td>Inspector</td><td>The panel that shows editable properties of the selected entity or resource.</td></tr>
+<tr><td>Import</td><td>The conversion from an asset’s source file into data the engine can use efficiently.</td></tr>
+<tr><td>Material</td><td>Surface settings used to draw a mesh, including color, textures, roughness, and other shading properties.</td></tr>
+<tr><td>Collision shape</td><td>Physical geometry used by collision detection. A visible mesh alone does not make an object solid.</td></tr>
+<tr><td>Input action</td><td>A named control such as jump, mapped to one or more device inputs.</td></tr>
+<tr><td>Graph</td><td>A script represented by connected steps and data rather than a conventional source-code file.</td></tr>
+<tr><td>Export template</td><td>A platform runtime used to package a project as a standalone game. It must match the editor build.</td></tr>
+</tbody></table></div>
+<h2 id="source-references">Source references<a class="heading-link" href="#source-references" aria-label="Link to Source references">#</a></h2>
+<p>The manual uses the release source as its reference when the current upstream website describes a different interface. The following links are pinned to the preview commit so they remain reviewable after future changes.</p>
+<ul>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/dist/scripts/ugn_windows_preview.py">Windows package, smoke tests, and release metadata</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager">Project manager, wizard, and template implementations</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/editor_node.cpp">Editor menus, save commands, settings, and shortcuts</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/run">Play controls and game view</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/script">Native graph and script editor</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/import">Asset importers and import UI</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/export">Export UI and template management</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/scene">Scene entity and resource implementations</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/tests/editor">Editor regression tests</a>.</li>
+</ul>
+<h2 id="upstream-learning-material">Upstream learning material<a class="heading-link" href="#upstream-learning-material" aria-label="Link to Upstream learning material">#</a></h2>
+<p><a href="https://orblitengine.com/docs/">Orblit’s official documentation</a> can help explain the inherited engine. Its current website and older lessons do not always match this UGN preview’s native interface. Some older material uses C#, while this edition focuses on graph scripting and C/C++ facilities. Some current web guides also describe a different graph sidebar and export menu. Follow the exact UGN steps in this wiki for this release.</p>
+<p>If a tutorial tells you to click a menu that you cannot find, first compare the editor version and interface. Do not rename project files, install unrelated export templates, or assume that a tutorial for a different engine is interchangeable.</p>
+<h2 id="attribution">Attribution<a class="heading-link" href="#attribution" aria-label="Link to Attribution">#</a></h2>
+<p>UGN Engine builds on Orblit and its contributors’ work. The preview package includes the applicable license and third-party notices. See <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a>. Keep the notices included when redistributing the editor package.</p>
+<p class="source-note">Release evidence: <a href="https://github.com/Universal-Gaming/UGN-Engine/releases/tag/ugn-v0.1.0-preview.1">Preview 1</a> · <a href="https://github.com/Universal-Gaming/UGN-Engine/actions/runs/48964258290">Windows build and smoke checks</a>. This page describes the documented scope as of December 12, 2026.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="shortcuts.html"><span>Previous guide</span><strong>Keyboard shortcuts </strong></a></nav></footer>
+</article>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+</main>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#which-version-this-manual-covers">Which version this manual covers</a></li><li><a href="#what-has-been-verified">What has been verified</a></li><li><a href="#project-files-and-paths">Project files and paths</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#source-references">Source references</a></li><li><a href="#upstream-learning-material">Upstream learning material</a></li><li><a href="#attribution">Attribution</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+</div>
+<dialog class="search-dialog" aria-labelledby="search-title">
+<div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>
+<label class="search-label" for="wiki-search">Find a topic, tool, shortcut, or problem</label>
+<input id="wiki-search" type="search" placeholder="Try: first project, collision, F5…" autocomplete="off" spellcheck="false">
+<p id="search-status" class="search-status" role="status" aria-live="polite">Start typing to search all guides.</p>
+<ul class="search-results" id="search-results"></ul>
+<div class="search-hint">Search stays in your browser. <a href="index.html#browse-the-manual">Browse all topics</a></div>
+</dialog>
+</body>
+</html>

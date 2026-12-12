@@ -1,0 +1,24 @@
+<p>UI is built from <code>Control</code> entities. A control has a rectangle, anchors, offsets, size rules, and input behavior. Containers arrange their direct children. Use that layout system for menus that need to survive window-size changes.</p>
+<h2>Learn from Interface app</h2>
+<p>The <strong>Interface app</strong> project template creates a full-size Main Control, a CenterContainer, a VBoxContainer, a title Label, a LineEdit, and a Continue Button. Run it to inspect the layout, then change the title and button text in the Inspector. The template builds the form's appearance; a button still needs behavior connected to its signal.</p>
+<h2>Create a menu scene</h2>
+<ol>
+<li>Choose File → New Scene and select <strong>User Interface</strong> for the root. Rename it <code>Menu</code> and save it as <code>menu.oscn</code>.</li>
+<li>Select Menu and choose the <strong>Full Rect</strong> anchor preset so it fills the parent viewport.</li>
+<li>Add a <code>CenterContainer</code> under Menu. Apply Full Rect to it as well.</li>
+<li>Add a <code>VBoxContainer</code> under CenterContainer. This column will arrange its children vertically.</li>
+<li>Add a <code>Label</code> under the column and set Text to your game's title.</li>
+<li>Add a <code>Button</code> under the column and set Text to <code>Start</code>.</li>
+<li>Add another Button and set Text to <code>Quit</code> if the game needs one.</li>
+<li>Save and run the scene with F6. Resize the game window and inspect the layout.</li>
+</ol>
+<div class="callout"><span class="callout-title">Expected result</span><p>The column stays centered, with the title and buttons stacked vertically. The buttons display and accept UI input, but Start and Quit do not act until their <code>pressed</code> signals are connected to game behavior.</p></div>
+<h2>Anchors, offsets, and containers</h2>
+<p>An anchor describes where an edge follows the parent rectangle. An offset adds a distance from that anchor. The editor's anchor-preset popup includes Top Left, Center, Full Rect, and other common placements. <strong>Reposition</strong> controls whether choosing a preset also moves the control.</p>
+<p>When a Control is the direct child of a Container, the container controls its layout. Use the child's horizontal/vertical size flags—such as Fill, Shrink Center, and Expand—instead of fighting the container by repeatedly changing Position. Use <code>MarginContainer</code> for padding, <code>HBoxContainer</code> for rows, and <code>VBoxContainer</code> for columns.</p>
+<h2>HUD and input</h2>
+<p>For a HUD over a game world, use a <code>CanvasLayer</code> and put the HUD's Control layout beneath it. This lets the UI use its own canvas layer. A <code>Label</code> displays text, <code>TextureRect</code> displays an interface image, and <code>ProgressBar</code> displays a numeric range.</p>
+<p>Check <strong>Mouse Filter</strong> on large decorative controls if clicks do not reach a button below them. A full-screen Control can receive or block pointer events depending on its input settings. Use the Signals dock to connect intentional interactions such as a Button's pressed signal to the relevant graph behavior.</p>
+<p>Use themes and theme overrides for consistent fonts, colors, and styles. Do not scale every control independently as the main strategy for supporting different window sizes; use anchors, containers, size rules, and the project's viewport/stretch configuration.</p>
+<p>Connect menu behavior with <a href="graph-scripting.html">graph scripts and signals</a>. Use <a href="assets.html#import-a-font-for-your-ui">the font import workflow</a> to give the interface a consistent typeface.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/project_template.cpp">project_template.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/scene/ui/control_editor_plugin.cpp">control_editor_plugin.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/Control.xml">Control.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/CanvasLayer.xml">CanvasLayer.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/BaseButton.xml">BaseButton.xml</a>. Source references are pinned to the Windows preview. See <a href="reference.html#what-has-been-verified">verification scope</a>.</p>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d1b">
+<title>Animation &amp; audio · UGN Editor Wiki</title>
+<meta name="description" content="Animate properties on a timeline and add sound through players and audio buses.">
+<link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/docs/animation-audio.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Animation &amp; audio · UGN Editor Wiki">
+<meta property="og:description" content="Animate properties on a timeline and add sound through players and audio buses.">
+<meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/docs/animation-audio.html">
+<meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Animation & audio", "description": "Animate properties on a timeline and add sound through players and audio buses.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/animation-audio.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to guide</a>
+<header class="wiki-header">
+<a class="wiki-brand" href="../" aria-label="UGN Editor home"><img src="../favicon.svg" width="32" height="32" alt=""><strong>UGN<span>EDITOR</span></strong></a>
+<a class="wiki-name" href="index.html">Wiki</a>
+<button class="search-open" type="button" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search the wiki</span><kbd>Ctrl K</kbd></button>
+<nav aria-label="Website"><a class="home-link" href="../">Editor</a><a class="download-link" href="../#downloads">Download <span aria-hidden="true">↗</span></a></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">Topics <span aria-hidden="true">☰</span></button>
+</header>
+<div class="wiki-layout">
+<aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
+<li><a href="index.html">UGN Editor Wiki</a></li>
+<li><a href="installation.html">Download &amp; install</a></li>
+<li><a href="projects.html">Create &amp; manage projects</a></li>
+<li><a href="workspace.html">Meet the editor</a></li>
+</ul></section>
+<section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="first-3d-project.html">Your first 3D project</a></li>
+<li><a href="first-2d-scene.html">Your first 2D scene</a></li>
+<li><a href="scenes.html">Scenes &amp; entities</a></li>
+</ul></section>
+<section class="nav-group"><h2>Create &amp; design</h2><ul>
+<li><a href="assets.html">Import &amp; organize assets</a></li>
+<li><a href="materials-lighting.html">Materials, cameras &amp; lighting</a></li>
+<li><a href="physics.html">Physics &amp; collisions</a></li>
+<li><a href="animation-audio.html" aria-current="page">Animation &amp; audio</a></li>
+<li><a href="user-interface.html">Build a user interface</a></li>
+</ul></section>
+<section class="nav-group"><h2>Add behavior</h2><ul>
+<li><a href="graph-scripting.html">Graph scripting</a></li>
+<li><a href="input-playtesting.html">Input &amp; playtesting</a></li>
+</ul></section>
+<section class="nav-group"><h2>Share &amp; maintain</h2><ul>
+<li><a href="exporting.html">Exporting games</a></li>
+<li><a href="team-workflow.html">Working as a team</a></li>
+</ul></section>
+<section class="nav-group"><h2>Reference</h2><ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="reference.html">Files, versions &amp; reference</a></li>
+</ul></section></nav>
+<a class="sidebar-help" href="team-workflow.html#report-a-problem">Help improve the editor <span aria-hidden="true">↗</span></a>
+</aside>
+<main class="wiki-main" id="main">
+<div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Create &amp; design</span></div>
+<article>
+<header class="article-header"><p class="eyebrow">Create &amp; design</p><h1>Animation &amp; audio</h1><p class="article-description">Animate properties on a timeline and add sound through players and audio buses.</p><div class="article-meta"><span>Preview 1 guide</span><span>6 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<div class="article-content"><p><code>AnimationPlayer</code> plays named animations made of tracks and keys. A track identifies the property or operation to animate; a key gives its value at a particular time. <code>AnimationTree</code> is the more advanced system for blending and state-based playback. Start with AnimationPlayer to learn the timeline.</p>
+<h2 id="animate-a-sprite-moving-side-to-side">Animate a sprite moving side to side<a class="heading-link" href="#animate-a-sprite-moving-side-to-side" aria-label="Link to Animate a sprite moving side to side">#</a></h2>
+<p>Use <a href="first-2d-scene.html">the first 2D scene</a>, with the sprite named Logo.</p>
+<ol>
+<li>Add an <code>AnimationPlayer</code> as a child of Main.</li>
+<li>Select AnimationPlayer to open the animation editor.</li>
+<li>Open <strong>Animation → New…</strong>. Name the animation <code>slide</code> and confirm.</li>
+<li>Set the animation length to <code>2</code> seconds using the timeline's length control.</li>
+<li>Use <strong>Pin AnimationPlayer</strong> if needed so the animation editor stays available when you select Logo.</li>
+<li>Set the timeline position to <code>0</code>. Select Logo and set Position to <code>(-120, 0)</code>.</li>
+<li>Use the key icon beside Position in the Inspector to insert a key. If asked to create a track, choose <strong>Create</strong>. Keep the reset-track option when you want a defined rest value.</li>
+<li>Move the timeline position to <code>1</code>. Set Logo's Position to <code>(120, 0)</code> and insert another Position key.</li>
+<li>Move the timeline to <code>2</code>. Set Position back to <code>(-120, 0)</code> and insert a final key.</li>
+<li>Use <strong>Animation Looping</strong> to enable looping. Preview with the animation editor's play controls.</li>
+<li>Enable <strong>Autoplay on Load</strong> for slide if the animation should start when the scene runs.</li>
+<li>Save the scene, then run it with F6.</li>
+</ol>
+<div class="callout"><span class="callout-title">Expected result</span><p>The sprite moves between the two positions and loops. Previewing an animation in the timeline and starting it automatically in a running game are separate choices; Autoplay on Load provides the runtime start for this example.</p></div>
+<p>If a key icon is unavailable, select the AnimationPlayer and a real animation first. Make sure the animation editor is working on the same scene and that the target entity is reachable from the animation root.</p>
+<h2 id="tracks-and-the-animation-root">Tracks and the animation root<a class="heading-link" href="#tracks-and-the-animation-root" aria-label="Link to Tracks and the animation root">#</a></h2>
+<p>AnimationPlayer inherits a <strong>Root Node</strong> path from AnimationMixer, with <code>..</code> as its default. Tracks resolve paths relative to that root. Keeping AnimationPlayer under Main allows its tracks to target siblings such as Logo. Reparenting the player or the animated entity can invalidate a previously correct path; inspect tracks after reorganizing the tree.</p>
+<p>The timeline's Add Track menu includes <strong>Property Track…</strong>, <strong>3D Position Track…</strong>, <strong>3D Rotation Track…</strong>, <strong>3D Scale Track…</strong>, <strong>Blend Shape Track…</strong>, <strong>Call Method Track…</strong>, <strong>Bezier Curve Track…</strong>, <strong>Audio Playback Track…</strong>, and <strong>Animation Playback Track…</strong>. Use the track type that matches the data, especially for 3D transforms.</p>
+<h2 id="animation-resources-and-imported-clips">Animation resources and imported clips<a class="heading-link" href="#animation-resources-and-imported-clips" aria-label="Link to Animation resources and imported clips">#</a></h2>
+<p>Use <strong>Animation → Manage Animations…</strong> to manage animation libraries. Imported animation clips belong to the import pipeline; preserve repeatable import settings and make deliberate editable copies when needed. A new key animation is not a replacement for editing a rig or skin weights in the modeling application.</p>
+<h2 id="avoid-competing-animation-systems">Avoid competing animation systems<a class="heading-link" href="#avoid-competing-animation-systems" aria-label="Link to Avoid competing animation systems">#</a></h2>
+<p>Do not have a graph and an AnimationPlayer continuously overwrite the same property unless that interaction is intentional. Do not animate a freely simulated RigidBody3D's transform as if it were a decorative mesh. If the scene returns to an unexpected pose after saving, inspect the RESET animation and reset-on-save behavior before deleting tracks.</p>
+<h2 id="audio-players-and-mixing">Audio players and mixing<a class="heading-link" href="#audio-players-and-mixing" aria-label="Link to Audio players and mixing">#</a></h2>
+<p>Use <code>AudioStreamPlayer</code> for music or interface sound that should play without a world position. Use <code>AudioStreamPlayer2D</code> or <code>AudioStreamPlayer3D</code> for sound located in a scene. Each player needs a <strong>Stream</strong> resource; an empty player cannot produce sound.</p>
+<h2 id="play-a-sound-when-a-scene-starts">Play a sound when a scene starts<a class="heading-link" href="#play-a-sound-when-a-scene-starts" aria-label="Link to Play a sound when a scene starts">#</a></h2>
+<ol>
+<li>Copy a WAV, Ogg Vorbis, or MP3 file into an <code>audio</code> folder in the project.</li>
+<li>Wait for import, then select Main and add an <code>AudioStreamPlayer</code> named <code>Music</code>.</li>
+<li>Drag the imported audio asset from FileSystem onto <strong>Stream</strong> in the Inspector.</li>
+<li>Enable <strong>Autoplay</strong>.</li>
+<li>Leave <strong>Bus</strong> on Master for the first check. Use a conservative volume and lower <strong>Volume dB</strong> if needed.</li>
+<li>Save and run the scene.</li>
+</ol>
+<p>Autoplay calls play when the entity enters the scene tree. To trigger sound only on an event, leave Autoplay off and call the player's playback method from your game logic or an animation audio track.</p>
+<h2 id="make-a-loop">Make a loop<a class="heading-link" href="#make-a-loop" aria-label="Link to Make a loop">#</a></h2>
+<p>Loop behavior belongs to the audio resource/import settings, not merely to the player's Autoplay checkbox. Select the asset in FileSystem, configure its loop options in Import, and click Reimport. For WAV, the source exposes <strong>Edit → Loop Mode</strong>, Loop Begin, and Loop End; the mode includes Detect From WAV, Disabled, Forward, Ping-Pong, and Backward. Format-specific options can differ.</p>
+<h2 id="add-a-music-bus">Add a music bus<a class="heading-link" href="#add-a-music-bus" aria-label="Link to Add a music bus">#</a></h2>
+<ol>
+<li>Open the <strong>Audio</strong> dock; <strong>Alt+A</strong> is its default shortcut.</li>
+<li>Choose <strong>Add Bus</strong> and name the new bus <code>Music</code>.</li>
+<li>Keep its send path connected to the intended output, usually Master for a simple project.</li>
+<li>Select the Music player and choose the Music bus.</li>
+<li>Adjust the bus volume, mute, solo, or add effects to check the mix.</li>
+</ol>
+<p>The default layout is saved as <code>res://default_bus_layout.ores</code>. The Audio dock's layout menu includes <strong>New Layout…</strong>, <strong>Load…</strong>, <strong>Load Default Layout</strong>, and <strong>Save As…</strong>. A player's missing bus name falls back to Master at runtime, so confirm the intended bus exists in the loaded layout.</p>
+<h2 id="place-a-world-sound">Place a world sound<a class="heading-link" href="#place-a-world-sound" aria-label="Link to Place a world sound">#</a></h2>
+<p>Create an AudioStreamPlayer3D, assign a stream, position it near its source, and test it from the game's camera/listener. Its Volume dB is the base level before distance attenuation. If a sound is audible with AudioStreamPlayer but quiet with AudioStreamPlayer3D, inspect position, attenuation, and listener configuration rather than immediately increasing the file's volume.</p>
+<p>If nothing plays, check Stream, Autoplay or the triggering logic, player volume, bus routing, mute/solo state, and the operating system's audio output. Pitch Scale changes both pitch and tempo; leave it at 1 for normal playback.</p>
+<p>To start animations or sound in response to actions, continue with <a href="graph-scripting.html">graph scripting</a> and <a href="input-playtesting.html">input actions and playtesting</a>.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/animation/animation_player_editor_plugin.cpp">animation_player_editor_plugin.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/animation/animation_track_editor.cpp">animation_track_editor.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/AnimationPlayer.xml">AnimationPlayer.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/AnimationMixer.xml">AnimationMixer.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/AudioStreamPlayer.xml">AudioStreamPlayer.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/AudioStreamPlayer3D.xml">AudioStreamPlayer3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/import/resource_importer_wav.cpp">resource_importer_wav.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/audio/editor_audio_buses.cpp">editor_audio_buses.cpp</a>. Source references are pinned to the Windows preview. See <a href="reference.html#what-has-been-verified">verification scope</a>.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="physics.html"><span>Previous guide</span><strong>Physics &amp; collisions </strong></a><a href="user-interface.html"><span>Next guide</span><strong>Build a user interface →</strong></a></nav></footer>
+</article>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+</main>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#animate-a-sprite-moving-side-to-side">Animate a sprite moving side to side</a></li><li><a href="#tracks-and-the-animation-root">Tracks and the animation root</a></li><li><a href="#animation-resources-and-imported-clips">Animation resources and imported clips</a></li><li><a href="#avoid-competing-animation-systems">Avoid competing animation systems</a></li><li><a href="#audio-players-and-mixing">Audio players and mixing</a></li><li><a href="#play-a-sound-when-a-scene-starts">Play a sound when a scene starts</a></li><li><a href="#make-a-loop">Make a loop</a></li><li><a href="#add-a-music-bus">Add a music bus</a></li><li><a href="#place-a-world-sound">Place a world sound</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+</div>
+<dialog class="search-dialog" aria-labelledby="search-title">
+<div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>
+<label class="search-label" for="wiki-search">Find a topic, tool, shortcut, or problem</label>
+<input id="wiki-search" type="search" placeholder="Try: first project, collision, F5…" autocomplete="off" spellcheck="false">
+<p id="search-status" class="search-status" role="status" aria-live="polite">Start typing to search all guides.</p>
+<ul class="search-results" id="search-results"></ul>
+<div class="search-hint">Search stays in your browser. <a href="index.html#browse-the-manual">Browse all topics</a></div>
+</dialog>
+</body>
+</html>

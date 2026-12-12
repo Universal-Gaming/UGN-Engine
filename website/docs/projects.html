@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d1b">
+<title>Create &amp; manage projects · UGN Editor Wiki</title>
+<meta name="description" content="Choose a template, set up a project, save your work, and open it again.">
+<link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/docs/projects.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Create &amp; manage projects · UGN Editor Wiki">
+<meta property="og:description" content="Choose a template, set up a project, save your work, and open it again.">
+<meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/docs/projects.html">
+<meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Create & manage projects", "description": "Choose a template, set up a project, save your work, and open it again.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/projects.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to guide</a>
+<header class="wiki-header">
+<a class="wiki-brand" href="../" aria-label="UGN Editor home"><img src="../favicon.svg" width="32" height="32" alt=""><strong>UGN<span>EDITOR</span></strong></a>
+<a class="wiki-name" href="index.html">Wiki</a>
+<button class="search-open" type="button" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search the wiki</span><kbd>Ctrl K</kbd></button>
+<nav aria-label="Website"><a class="home-link" href="../">Editor</a><a class="download-link" href="../#downloads">Download <span aria-hidden="true">↗</span></a></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">Topics <span aria-hidden="true">☰</span></button>
+</header>
+<div class="wiki-layout">
+<aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
+<li><a href="index.html">UGN Editor Wiki</a></li>
+<li><a href="installation.html">Download &amp; install</a></li>
+<li><a href="projects.html" aria-current="page">Create &amp; manage projects</a></li>
+<li><a href="workspace.html">Meet the editor</a></li>
+</ul></section>
+<section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="first-3d-project.html">Your first 3D project</a></li>
+<li><a href="first-2d-scene.html">Your first 2D scene</a></li>
+<li><a href="scenes.html">Scenes &amp; entities</a></li>
+</ul></section>
+<section class="nav-group"><h2>Create &amp; design</h2><ul>
+<li><a href="assets.html">Import &amp; organize assets</a></li>
+<li><a href="materials-lighting.html">Materials, cameras &amp; lighting</a></li>
+<li><a href="physics.html">Physics &amp; collisions</a></li>
+<li><a href="animation-audio.html">Animation &amp; audio</a></li>
+<li><a href="user-interface.html">Build a user interface</a></li>
+</ul></section>
+<section class="nav-group"><h2>Add behavior</h2><ul>
+<li><a href="graph-scripting.html">Graph scripting</a></li>
+<li><a href="input-playtesting.html">Input &amp; playtesting</a></li>
+</ul></section>
+<section class="nav-group"><h2>Share &amp; maintain</h2><ul>
+<li><a href="exporting.html">Exporting games</a></li>
+<li><a href="team-workflow.html">Working as a team</a></li>
+</ul></section>
+<section class="nav-group"><h2>Reference</h2><ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="reference.html">Files, versions &amp; reference</a></li>
+</ul></section></nav>
+<a class="sidebar-help" href="team-workflow.html#report-a-problem">Help improve the editor <span aria-hidden="true">↗</span></a>
+</aside>
+<main class="wiki-main" id="main">
+<div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Start here</span></div>
+<article>
+<header class="article-header"><p class="eyebrow">Start here</p><h1>Create &amp; manage projects</h1><p class="article-description">Choose a template, set up a project, save your work, and open it again.</p><div class="article-meta"><span>Preview 1 guide</span><span>5 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<div class="article-content"><p>A project is a folder containing the project settings, scenes, source assets, resources, and game logic. UGN still uses <code>project.orblit</code> as its project descriptor. Keep that filename: the project manager searches for it when importing or opening a project.</p>
+<figure><a href="../assets/project-manager.png"><img src="../assets/project-manager.png" width="3439" height="1439" alt="UGN Engine Project Manager with New project, Open, and Clone actions and an empty project list" loading="lazy"></a><figcaption>The UGN project manager on Windows. New project starts the wizard; Open finds an existing project folder. Select the image for the full-size view.</figcaption></figure>
+<h2 id="create-a-project">Create a project<a class="heading-link" href="#create-a-project" aria-label="Link to Create a project">#</a></h2>
+<ol>
+<li>Launch <code>UGN-Engine.exe</code> from the extracted Windows preview folder.</li>
+<li>Choose <strong>New project</strong> in the project manager, or press <strong>Ctrl+N</strong>. An empty project list also offers <strong>Create your first project</strong>.</li>
+<li>At <strong>Pick a template</strong>, select a starting point from the table below. Choose <strong>Next: Details</strong>.</li>
+<li>Enter a <strong>Project name</strong> and a <strong>Location</strong>. Use a separate project folder outside the editor's executable folder. <strong>Create Folder</strong> controls whether a project subfolder is created. The form reports whether the path exists or will be created.</li>
+<li>Keep <strong>Start a Git repository</strong> enabled if you want the generated version-control metadata. Choose <strong>Next: Renderer</strong>.</li>
+<li>Select <strong>Forward+</strong>, <strong>Mobile</strong>, or <strong>Compatibility</strong>. For a first simple scene on an older or uncertain graphics setup, Compatibility is a reasonable starting point. A renderer choice is not an export-platform promise: the current UGN download is a Windows editor preview.</li>
+<li>Choose <strong>Next: Create</strong>, inspect the summary of template, name, location, renderer, and Git, then choose <strong>Create project</strong>.</li>
+<li>The template saves <code>main.oscn</code> and assigns it as the project's main scene. Open that scene if it is not already shown in the editor.</li>
+</ol>
+<p>The wizard's progress labels are <strong>Template → Details → Renderer → Create</strong>. <strong>Back</strong> returns to the previous step; Escape also steps back before leaving the wizard.</p>
+<h2 id="choose-a-template">Choose a template<a class="heading-link" href="#choose-a-template" aria-label="Link to Choose a template">#</a></h2>
+<figure><a href="../assets/project-templates.png"><img src="../assets/project-templates.png" width="3439" height="1439" alt="UGN project wizard showing Template, Details, Renderer, and Create steps and six starting templates" loading="lazy"></a><figcaption>The six starting templates in the current UGN project wizard. Empty 3D is selected in this screenshot.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th scope="col">Template</th><th scope="col">Starting content</th><th scope="col">Good first use</th></tr></thead><tbody>
+<tr><td>Empty 3D</td><td><code>Main</code> (<code>Entity3D</code>) with a <code>Camera3D</code> child named <code>Camera</code>, positioned at <code>(0, 1.5, 5)</code></td><td>Learn meshes, lights, and cameras without a controller</td></tr>
+<tr><td>Empty 2D</td><td><code>Main</code> (<code>Entity2D</code>) with a <code>Camera2D</code> child named <code>Camera</code></td><td>Sprites and 2D scenes</td></tr>
+<tr><td>Third person</td><td>A sky, sun, solid ground, two steps, a wall, a character capsule, visible capsule mesh, camera boom, camera, controller, and device input sampler</td><td>Explore the supplied character setup</td></tr>
+<tr><td>First person</td><td>The same small solid level, a character capsule, camera, controller, and device input sampler</td><td>Explore a first-person character setup</td></tr>
+<tr><td>Interface app</td><td>A full-size <code>Control</code> root, <code>CenterContainer</code>, <code>VBoxContainer</code>, title, text field, and Continue button</td><td>Menus and forms</td></tr>
+<tr><td>Lantern Cove</td><td>A built-in harbour sample</td><td>Inspect a more developed scene</td></tr>
+</tbody></table></div>
+<p><strong>Empty 3D does not include a sun or ground.</strong> The first-person and third-person templates do. Their <code>Ground</code>, steps, and wall each contain both a visible mesh and a matching collision shape under a <code>StaticBody3D</code>.</p>
+<p>The movement templates create the input actions below. Keyboard bindings use physical keys.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Action</th><th scope="col">Default keys</th></tr></thead><tbody>
+<tr><td><code>move_forward</code></td><td>W or Up Arrow</td></tr>
+<tr><td><code>move_back</code></td><td>S or Down Arrow</td></tr>
+<tr><td><code>move_left</code></td><td>A or Left Arrow</td></tr>
+<tr><td><code>move_right</code></td><td>D or Right Arrow</td></tr>
+<tr><td><code>jump</code></td><td>Space</td></tr>
+<tr><td><code>sprint</code></td><td>Shift</td></tr>
+<tr><td><code>crouch</code></td><td>C</td></tr>
+</tbody></table></div>
+<p>The device sampler reads mouse motion only while the mouse is captured. The starting scene does not capture the mouse automatically. Add mouse capture and release in your game logic before relying on mouse look. See <a href="input-playtesting.html">Input &amp; playtesting</a> for the current controller behavior. The sampler also reads the first controller's right stick for looking.</p>
+<h2 id="open-an-existing-project">Open an existing project<a class="heading-link" href="#open-an-existing-project" aria-label="Link to Open an existing project">#</a></h2>
+<p>Choose <strong>Open</strong> in the project manager, or press <strong>Ctrl+I</strong>, and select <code>project.orblit</code>, a directory containing it, or a ZIP containing it. Import registers a project for opening; it does not convert a different engine's project. A ZIP without <code>project.orblit</code> is rejected.</p>
+<p>If you move a whole project folder, open its descriptor from the new location. Keep the folder's source assets and sidecar files together. Copying only <code>main.oscn</code> is not a complete project backup.</p>
+<h2 id="choose-a-renderer">Choose a renderer<a class="heading-link" href="#choose-a-renderer" aria-label="Link to Choose a renderer">#</a></h2>
+<p><strong>Forward+</strong> is presented as the desktop quality choice. <strong>Mobile</strong> trades rendering features for a lighter rendering path. <strong>Compatibility</strong> targets a wider range of graphics hardware and has fewer effects. The form disables renderers that were excluded at build time, and warns when the current GPU cannot use RenderingDevice-based renderers.</p>
+<p>Choose the simplest renderer that supports the scene you need. Test the real scene on the target hardware before depending on an advanced visual effect. The presence of a renderer named Mobile does not mean the UGN preview includes a mobile exporter.</p>
+<h2 id="project-creation-problems">Project creation problems<a class="heading-link" href="#project-creation-problems" aria-label="Link to Project creation problems">#</a></h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Check</th></tr></thead><tbody>
+<tr><td>The Next/Create action is unavailable</td><td>Read the validation message for the project name and location</td></tr>
+<tr><td>The folder already contains <code>main.oscn</code></td><td>Use another folder; every template writes that filename and the wizard refuses to overwrite an existing one</td></tr>
+<tr><td>The folder is not empty</td><td>Prefer a new empty folder; existing contents will be imported as project resources</td></tr>
+<tr><td>UGN refuses the executable's folder</td><td>Choose a separate location; creating a project there would prevent the project manager from starting normally</td></tr>
+<tr><td>A renderer is unavailable</td><td>Choose Compatibility or use hardware supported by the desired rendering path</td></tr>
+</tbody></table></div>
+<p>Continue with <a href="first-3d-project.html">Your first 3D project</a> for a character template, or <a href="first-2d-scene.html">Your first 2D scene</a> for a sprite exercise. <a href="workspace.html">Meet the editor</a> explains the panels you will use.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/new_project_page.cpp">new_project_page.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/project_form.cpp">project_form.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/project_template.cpp">project_template.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/project_manager.cpp">project_manager.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/modules/world/controllers/device_sampler.cpp">device_sampler.cpp</a>. Source references are pinned to the Windows preview. See <a href="reference.html#what-has-been-verified">verification scope</a>.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="installation.html"><span>Previous guide</span><strong>Download &amp; install </strong></a><a href="workspace.html"><span>Next guide</span><strong>Meet the editor →</strong></a></nav></footer>
+</article>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+</main>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#create-a-project">Create a project</a></li><li><a href="#choose-a-template">Choose a template</a></li><li><a href="#open-an-existing-project">Open an existing project</a></li><li><a href="#choose-a-renderer">Choose a renderer</a></li><li><a href="#project-creation-problems">Project creation problems</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+</div>
+<dialog class="search-dialog" aria-labelledby="search-title">
+<div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>
+<label class="search-label" for="wiki-search">Find a topic, tool, shortcut, or problem</label>
+<input id="wiki-search" type="search" placeholder="Try: first project, collision, F5…" autocomplete="off" spellcheck="false">
+<p id="search-status" class="search-status" role="status" aria-live="polite">Start typing to search all guides.</p>
+<ul class="search-results" id="search-results"></ul>
+<div class="search-hint">Search stays in your browser. <a href="index.html#browse-the-manual">Browse all topics</a></div>
+</dialog>
+</body>
+</html>

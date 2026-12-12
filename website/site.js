@@ -84,6 +84,7 @@ if (sectionLinks.length) {
     let current = null;
     let nearestTop = -Infinity;
     for (const { section } of sectionLinks) {
+      if (!section.getClientRects().length) continue;
       const top = section.getBoundingClientRect().top;
       if (top <= threshold && top > nearestTop) {
         current = section;
@@ -135,3 +136,114 @@ for (const button of document.querySelectorAll("[data-copy-target]")) {
 
 const year = document.getElementById("year");
 if (year) year.textContent = String(new Date().getFullYear());
+
+// The original screenshot links and figures remain usable when JavaScript is off.
+for (const gallery of document.querySelectorAll("[data-screenshot-gallery]")) {
+  const tablist = gallery.querySelector("[data-screenshot-tabs]");
+  const tabs = Array.from(gallery.querySelectorAll("[data-screen-tab]"));
+  const panels = tabs.map((tab) => document.getElementById(tab.hash.slice(1)));
+  if (!tablist || tabs.length === 0 || panels.some((panel) => !panel || !gallery.contains(panel))) continue;
+
+  tablist.setAttribute("role", "tablist");
+  const activate = (index, moveFocus = false) => {
+    tabs.forEach((tab, current) => {
+      const selected = current === index;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[current].hidden = !selected;
+    });
+    if (moveFocus) tabs[index].focus();
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panels[index].id);
+    panels[index].setAttribute("role", "tabpanel");
+    panels[index].setAttribute("aria-labelledby", tab.id);
+    panels[index].tabIndex = 0;
+
+    tab.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      activate(index);
+    });
+    tab.addEventListener("keydown", (event) => {
+      let next = index;
+      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else if (event.key === " ") {
+        event.preventDefault();
+        activate(index);
+        return;
+      } else return;
+      event.preventDefault();
+      activate(next, true);
+    });
+  });
+
+  const requestedPanel = panels.findIndex((panel) => `#${panel.id}` === window.location.hash);
+  activate(requestedPanel === -1 ? 0 : requestedPanel);
+  gallery.dataset.enhanced = "true";
+  window.addEventListener("hashchange", () => {
+    const index = panels.findIndex((panel) => `#${panel.id}` === window.location.hash);
+    if (index !== -1) activate(index);
+  });
+}
+
+
+// Wiki is a lazy-loaded view inside the main website, with shareable hash routes.
+(() => {
+  const reader = document.getElementById("wiki");
+  const frame = document.getElementById("wiki-frame");
+  if (!reader || !frame) return;
+  const main = document.getElementById("main");
+  const sections = [...main.children].filter(element => element !== reader);
+  const footer = document.querySelector(".site-footer");
+  const header = document.querySelector(".site-header");
+  const loading = document.getElementById("wiki-loading");
+  const title = document.title;
+  let loadedPath = "";
+  const sizeHeader = () => document.documentElement.style.setProperty("--site-header-height", `${header.getBoundingClientRect().height}px`);
+  new ResizeObserver(sizeHeader).observe(header);
+  sizeHeader();
+  function route() {
+    const match = location.hash.match(/^#wiki(?:\/([a-z0-9-]+))?(?:\/([a-z0-9-]+))?$/);
+    const active = Boolean(match);
+    reader.hidden = !active;
+    sections.forEach(section => { section.hidden = active; });
+    if (footer) footer.hidden = active;
+    document.body.classList.toggle("wiki-active", active);
+    for (const link of document.querySelectorAll('.site-nav a[href="#wiki"], .mobile-wiki-tab')) {
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    document.title = active ? "UGN Editor Wiki · UGN Engine" : title;
+    if (!active) return;
+    const page = match[1] || "index";
+    const anchor = match[2] ? `#${match[2]}` : "";
+    const path = `${page}.html${anchor}`;
+    if (path !== loadedPath) {
+      loadedPath = path;
+      loading.hidden = false;
+      frame.src = `${frame.dataset.docsRoot}${path}`;
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  frame.addEventListener("load", () => {
+    loading.hidden = true;
+  });
+  window.addEventListener("message", event => {
+    if (event.origin !== location.origin || event.source !== frame.contentWindow || event.data?.type !== "ugn-wiki-route") return;
+    if (!/^([a-z0-9-]+)\.html(?:#[a-z0-9-]+)?$/.test(event.data.path)) return;
+    loadedPath = event.data.path;
+    if (!document.body.classList.contains("wiki-active")) return;
+    const [file, anchor] = loadedPath.split("#");
+    const page = file.replace(/\.html$/, "");
+    const hash = `#wiki${page === "index" ? "" : "/"+page}${anchor ? "/"+anchor : ""}`;
+    if (location.hash !== hash) history.replaceState(null, "", hash);
+  });
+  window.addEventListener("hashchange", route);
+  route();
+})();

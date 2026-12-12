@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d1b">
+<title>Troubleshooting · UGN Editor Wiki</title>
+<meta name="description" content="Work through launch, rendering, import, scene, input, and export problems with useful diagnostics.">
+<link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/docs/troubleshooting.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Troubleshooting · UGN Editor Wiki">
+<meta property="og:description" content="Work through launch, rendering, import, scene, input, and export problems with useful diagnostics.">
+<meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/docs/troubleshooting.html">
+<meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Troubleshooting", "description": "Work through launch, rendering, import, scene, input, and export problems with useful diagnostics.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/troubleshooting.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to guide</a>
+<header class="wiki-header">
+<a class="wiki-brand" href="../" aria-label="UGN Editor home"><img src="../favicon.svg" width="32" height="32" alt=""><strong>UGN<span>EDITOR</span></strong></a>
+<a class="wiki-name" href="index.html">Wiki</a>
+<button class="search-open" type="button" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search the wiki</span><kbd>Ctrl K</kbd></button>
+<nav aria-label="Website"><a class="home-link" href="../">Editor</a><a class="download-link" href="../#downloads">Download <span aria-hidden="true">↗</span></a></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">Topics <span aria-hidden="true">☰</span></button>
+</header>
+<div class="wiki-layout">
+<aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
+<li><a href="index.html">UGN Editor Wiki</a></li>
+<li><a href="installation.html">Download &amp; install</a></li>
+<li><a href="projects.html">Create &amp; manage projects</a></li>
+<li><a href="workspace.html">Meet the editor</a></li>
+</ul></section>
+<section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="first-3d-project.html">Your first 3D project</a></li>
+<li><a href="first-2d-scene.html">Your first 2D scene</a></li>
+<li><a href="scenes.html">Scenes &amp; entities</a></li>
+</ul></section>
+<section class="nav-group"><h2>Create &amp; design</h2><ul>
+<li><a href="assets.html">Import &amp; organize assets</a></li>
+<li><a href="materials-lighting.html">Materials, cameras &amp; lighting</a></li>
+<li><a href="physics.html">Physics &amp; collisions</a></li>
+<li><a href="animation-audio.html">Animation &amp; audio</a></li>
+<li><a href="user-interface.html">Build a user interface</a></li>
+</ul></section>
+<section class="nav-group"><h2>Add behavior</h2><ul>
+<li><a href="graph-scripting.html">Graph scripting</a></li>
+<li><a href="input-playtesting.html">Input &amp; playtesting</a></li>
+</ul></section>
+<section class="nav-group"><h2>Share &amp; maintain</h2><ul>
+<li><a href="exporting.html">Exporting games</a></li>
+<li><a href="team-workflow.html">Working as a team</a></li>
+</ul></section>
+<section class="nav-group"><h2>Reference</h2><ul>
+<li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li>
+<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="reference.html">Files, versions &amp; reference</a></li>
+</ul></section></nav>
+<a class="sidebar-help" href="team-workflow.html#report-a-problem">Help improve the editor <span aria-hidden="true">↗</span></a>
+</aside>
+<main class="wiki-main" id="main">
+<div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Reference</span></div>
+<article>
+<header class="article-header"><p class="eyebrow">Reference</p><h1>Troubleshooting</h1><p class="article-description">Work through launch, rendering, import, scene, input, and export problems with useful diagnostics.</p><div class="article-meta"><span>Preview 1 guide</span><span>8 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<div class="article-content"><h2 id="start-with-a-small-reproduction">Start with a small reproduction<a class="heading-link" href="#start-with-a-small-reproduction" aria-label="Link to Start with a small reproduction">#</a></h2>
+<p>When something fails, save your work and record exactly what happened before changing several settings. Note the preview version, renderer, GPU, and the scene you were running. Try the same action in a fresh project using the same template. A small reproduction tells the team whether the problem belongs to a specific project or a wider editor behavior.</p>
+<p>Use <strong>Output</strong> for messages and <strong>Debugger</strong> for runtime problems. Some graph issues are reported in the graph editor’s <strong>Problems</strong> list. Read the first relevant error before the later errors it may cause.</p>
+<h2 id="the-editor-will-not-launch">The editor will not launch<a class="heading-link" href="#the-editor-will-not-launch" aria-label="Link to The editor will not launch">#</a></h2>
+<ol>
+<li>Check that you downloaded the <strong>Windows x64 editor ZIP</strong>, not a source-code archive or an Actions log artifact.</li>
+<li>Extract the complete ZIP to a writable folder. Do not run the EXE from inside the compressed-folder view.</li>
+<li>Keep the included DLLs, main EXE, console EXE, and <code>_sc_</code> marker together. If a file is missing, extract a fresh copy of the verified package.</li>
+<li>Run the console companion from PowerShell to keep the error message visible.</li>
+<li>If your organization blocks unsigned software, provide the release information to the device administrator. Do not turn off system protection as a troubleshooting step.</li>
+</ol>
+<pre><code>.\UGN-Engine.console.exe --version
+.\UGN-Engine.console.exe --editor --verbose --log-file ".\ugn-launch.log"</code></pre>
+<p>Run the commands from the extracted editor folder. The first command identifies the build. The second asks the editor to log its launch. If the error names a missing DLL, use the DLL supplied by the release; downloading a random file with the same name can create a different problem.</p>
+<h2 id="the-editor-or-game-view-is-blank">The editor or game view is blank<a class="heading-link" href="#the-editor-or-game-view-is-blank" aria-label="Link to The editor or game view is blank">#</a></h2>
+<p>First distinguish the <strong>editor viewport</strong> from the <strong>running game</strong>. A visible editor grid proves that you are looking at the scene-editing view. A game view needs a saved scene, a camera where appropriate, visible content, and suitable lighting.</p>
+<ul>
+<li>Run the built-in Third person template in a fresh project. Empty 3D has a root and camera, but no visible level or sun.</li>
+<li>Confirm the active camera faces the object. The editor’s viewing angle is not automatically the game camera’s angle.</li>
+<li>Check the object’s visibility, position, scale, material, and camera clipping range. A mesh behind the camera will not appear.</li>
+<li>Add a real scene light when needed. A viewport preview light is an editing aid and may not exist in the saved game scene.</li>
+<li>Try Compatibility in a fresh test project. Record whether the problem changes with the renderer.</li>
+<li>Check your GPU driver using its manufacturer’s supported update method and record the driver version when reporting the issue.</li>
+</ul>
+<p>For a diagnostic launch of an existing project through the Compatibility graphics path:</p>
+<pre><code>.\UGN-Engine.console.exe --editor --path "C:\UGN\Projects\MyProject" --rendering-method gl_compatibility --rendering-driver opengl3 --verbose --log-file ".\ugn-graphics.log"</code></pre>
+<p>Replace the example project path. This is a diagnostic command supported by the source, not a guarantee that the driver can render on a particular computer. Stop and report the log if it still fails.</p>
+<h2 id="my-project-is-missing-or-will-not-open">My project is missing or will not open<a class="heading-link" href="#my-project-is-missing-or-will-not-open" aria-label="Link to My project is missing or will not open">#</a></h2>
+<p>The project manager opens a folder through <code>project.orblit</code>. Confirm that the descriptor and its source files are still together. If you moved the folder, register/open the descriptor from its new location. Do not rename it to <code>project.ugn</code> or substitute another engine’s project file.</p>
+<p>A ZIP handoff needs the descriptor and all referenced scenes and assets. If an asset path is missing, restore it from the original project rather than editing many scene references blindly. If the project came from a different editor version, use a backup copy for the first open and record any conversion warnings.</p>
+<h2 id="my-changes-did-not-save">My changes did not save<a class="heading-link" href="#my-changes-did-not-save" aria-label="Link to My changes did not save">#</a></h2>
+<ul>
+<li>Look for an asterisk on the scene tab. Save the scene from World with <kbd>Ctrl</kbd> + <kbd>S</kbd>.</li>
+<li>A graph or script is a separate file. Use the active script’s save command, <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd>, and save its scene attachment too.</li>
+<li>Stop the game and make the change in the editor. A runtime edit is not automatically a persistent scene edit.</li>
+<li>Confirm the project folder is writable and that the file was saved in the expected project.</li>
+<li>Check whether you edited a shared resource, a scene instance override, or the source scene. They have different scopes.</li>
+</ul>
+<p>Use the close-and-reopen check after important work. It catches missing saves and unresolved resource references while the recent changes are still easy to reconstruct.</p>
+<h2 id="an-asset-is-missing-or-looks-wrong">An asset is missing or looks wrong<a class="heading-link" href="#an-asset-is-missing-or-looks-wrong" aria-label="Link to An asset is missing or looks wrong">#</a></h2>
+<p>Start with the source file in the project’s <strong>FileSystem</strong>. If it is absent, copy it into the project folder and allow the editor to rescan. If it is present, select it and inspect <strong>Import</strong>. Change one setting, choose <strong>Reimport</strong>, and inspect the result.</p>
+<p>For a 3D model, check its scale, orientation, material assignments, and texture paths. A missing texture is different from a missing mesh. A model can import visually while still lacking collision. For audio, check the stream assignment, bus, volume, and playback state. For a font or image, confirm the destination UI control is using that resource.</p>
+<p>Keep original asset files and their import settings. Renaming files outside the editor can break resource paths. Reimporting should be attempted before resetting generated caches; if a cache reset is necessary, close the editor and make a project backup first.</p>
+<h2 id="movement-or-collisions-do-not-work">Movement or collisions do not work<a class="heading-link" href="#movement-or-collisions-do-not-work" aria-label="Link to Movement or collisions do not work">#</a></h2>
+<div class="table-scroll"><table><thead><tr><th>Symptom</th><th>Checks</th></tr></thead><tbody>
+<tr><td>Keys do nothing</td><td>Focus the running game. Check the action names in Input Map. A menu or text field may be receiving the keys. Confirm you ran the intended scene.</td></tr>
+<tr><td>Character falls through the floor</td><td>The floor needs a physics body with an enabled collision shape. Check the shape’s dimensions, position, and layer/mask relationship with the character.</td></tr>
+<tr><td>Picture moves through walls</td><td>A moving Sprite or Mesh does not automatically move its parent physics body. Confirm the movement behavior drives the body and uses a collision-aware movement method.</td></tr>
+<tr><td>A resized obstacle has the wrong boundary</td><td>Its visible mesh and collision shape may be different resources. Resize both intentionally, using shape dimensions rather than unequal physics scale.</td></tr>
+<tr><td>Template mouse look does nothing</td><td>The supplied controller reads mouse motion only while the mouse is captured. The template does not add a capture/release script. Test keyboard movement first.</td></tr>
+<tr><td>A controller only partly works</td><td>The template’s movement bindings are keyboard actions. Inspect Input Map and add the intended gamepad events; do not assume a complete controller layout is configured.</td></tr>
+</tbody></table></div>
+<p>Read <a href="physics.html">Physics &amp; collisions</a> and <a href="input-playtesting.html">Input &amp; playtesting</a> for the underlying setup. Enable collision visualization where available to compare physical shapes with visible geometry.</p>
+<h2 id="a-graph-will-not-run">A graph will not run<a class="heading-link" href="#a-graph-will-not-run" aria-label="Link to A graph will not run">#</a></h2>
+<p>Check the resource type and its base entity type. A graph intended for <code>CharacterBody2D</code> should be attached to that body, not its Sprite child. Open the graph, read <strong>Problems</strong>, and verify that the function has an entry event, required values, and a complete execution path.</p>
+<p>This preview’s native <strong>Add Function</strong> path creates an empty function and does not expose the same entry-event workflow shown in some upstream tutorials. The <a href="graph-scripting.html">graph guide</a> uses supplied source-reviewed starter files to make that limitation explicit. If a starter does not load, report the error and keep the file for reproduction; the guide does not claim that these examples have passed an editor runtime test.</p>
+<p>Use Output to test one small behavior before building a large graph. Save graph changes separately, and stop/restart the scene for a clean comparison. Do not rely on breakpoint controls from older tutorials: this native graph canvas does not expose all of those controls.</p>
+<h2 id="export-reports-missing-templates">Export reports missing templates<a class="heading-link" href="#export-reports-missing-templates" aria-label="Link to Export reports missing templates">#</a></h2>
+<p>The public preview contains the editor, but <strong>does not include matching UGN export templates</strong>. This message is expected until the correct template package is built and installed. Installing a similarly named upstream template is not evidence of compatibility.</p>
+<p>You can keep learning in the editor and share the complete project folder with another person using the same preview. <strong>Export PCK/ZIP</strong> is a resource package, not a complete Windows executable. Follow <a href="exporting.html">Exporting games</a> for the native menu sequence and the checks required once matching templates exist.</p>
+<h2 id="find-settings-data-and-logs">Find settings, data, and logs<a class="heading-link" href="#find-settings-data-and-logs" aria-label="Link to Find settings, data, and logs">#</a></h2>
+<ul>
+<li><strong>Project → Open User Data Folder</strong> opens the current project’s runtime data location.</li>
+<li><strong>Settings → Open Editor Data/Settings Folder</strong> opens the combined data/settings directory for this portable configuration. Other configurations may show separate data and settings commands.</li>
+<li><strong>Output</strong> collects messages from the running session.</li>
+<li><code>--log-file</code> lets you choose a known diagnostic log path, as in the commands above.</li>
+<li><code>BUILD-INFO.json</code> in the extracted editor package identifies exactly which release you are running.</li>
+</ul>
+<p>When sending a log, include the first relevant error, what you clicked immediately before it, and whether it reproduces in a new project. Review it for private information. Use the <a href="team-workflow.html#report-a-problem">staff report template</a> to make the next investigation easier.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/startup/main.cpp">launch flags</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/editor_node.cpp">editor menus</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/project_template.cpp">templates</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/dist/scripts/ugn_windows_preview.py">package scope</a>. Diagnostic steps are a troubleshooting process; their results still need to be recorded on the affected machine.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="team-workflow.html"><span>Previous guide</span><strong>Working as a team </strong></a><a href="shortcuts.html"><span>Next guide</span><strong>Keyboard shortcuts →</strong></a></nav></footer>
+</article>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+</main>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#start-with-a-small-reproduction">Start with a small reproduction</a></li><li><a href="#the-editor-will-not-launch">The editor will not launch</a></li><li><a href="#the-editor-or-game-view-is-blank">The editor or game view is blank</a></li><li><a href="#my-project-is-missing-or-will-not-open">My project is missing or will not open</a></li><li><a href="#my-changes-did-not-save">My changes did not save</a></li><li><a href="#an-asset-is-missing-or-looks-wrong">An asset is missing or looks wrong</a></li><li><a href="#movement-or-collisions-do-not-work">Movement or collisions do not work</a></li><li><a href="#a-graph-will-not-run">A graph will not run</a></li><li><a href="#export-reports-missing-templates">Export reports missing templates</a></li><li><a href="#find-settings-data-and-logs">Find settings, data, and logs</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+</div>
+<dialog class="search-dialog" aria-labelledby="search-title">
+<div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>
+<label class="search-label" for="wiki-search">Find a topic, tool, shortcut, or problem</label>
+<input id="wiki-search" type="search" placeholder="Try: first project, collision, F5…" autocomplete="off" spellcheck="false">
+<p id="search-status" class="search-status" role="status" aria-live="polite">Start typing to search all guides.</p>
+<ul class="search-results" id="search-results"></ul>
+<div class="search-hint">Search stays in your browser. <a href="index.html#browse-the-manual">Browse all topics</a></div>
+</dialog>
+</body>
+</html>

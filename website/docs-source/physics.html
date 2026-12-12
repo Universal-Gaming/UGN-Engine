@@ -1,0 +1,47 @@
+<p>Choose a body for the kind of motion you need, then give it a collision shape. A visible mesh by itself is not a physics body.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Entity</th><th scope="col">Use</th></tr></thead><tbody>
+<tr><td>StaticBody3D</td><td>A floor, wall, or obstacle that stays in place</td></tr>
+<tr><td>RigidBody3D</td><td>A prop moved by gravity and forces</td></tr>
+<tr><td>CharacterBody3D</td><td>A character moved by a controller or game logic</td></tr>
+<tr><td>Area3D</td><td>A trigger region that detects overlaps</td></tr>
+<tr><td>CollisionShape3D</td><td>Gives its direct collision-object parent a Shape3D resource</td></tr>
+<tr><td>AnimatableBody3D</td><td>A deliberately moved solid platform or similar animated body</td></tr>
+</tbody></table></div>
+<p>The same broad distinction exists in 2D, with classes such as StaticBody2D, RigidBody2D, CharacterBody2D, Area2D, and CollisionShape2D. Keep 2D and 3D body/shape types within their respective physics worlds.</p>
+<h2>Make a simple solid floor</h2>
+<p>Start with a scene containing a camera and light, such as the <a href="materials-lighting.html#build-a-static-3d-test-scene">static 3D test scene</a>. Replace its purely visual floor with this structure:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Parent</th><th scope="col">Entity name and class</th><th scope="col">Resource/settings</th></tr></thead><tbody>
+<tr><td>Main</td><td>Ground — StaticBody3D</td><td>Position <code>(0, -0.1, 0)</code></td></tr>
+<tr><td>Ground</td><td>Mesh — MeshInstance3D</td><td>BoxMesh Size <code>(8, 0.2, 8)</code></td></tr>
+<tr><td>Ground</td><td>Shape — CollisionShape3D</td><td>BoxShape3D Size <code>(8, 0.2, 8)</code></td></tr>
+</tbody></table></div>
+<p>Create each child with its intended parent selected. Keep Mesh and Shape at local Position <code>(0, 0, 0)</code> and Scale <code>(1, 1, 1)</code>. The visible mesh and collision shape now occupy the same space. Leave the collision shape enabled.</p>
+<h2>Drop a physics ball</h2>
+<ol>
+<li>Select Main and create a <code>RigidBody3D</code>. Name it <code>Ball</code> and set Position to <code>(0, 3, 0)</code>.</li>
+<li>Add a <code>MeshInstance3D</code> child. Assign a <code>SphereMesh</code> with Radius <code>0.5</code> and Height <code>1</code>.</li>
+<li>Add a <code>CollisionShape3D</code> child directly under Ball. Assign a <code>SphereShape3D</code> with Radius <code>0.5</code>.</li>
+<li>Keep the child transforms at their defaults. Keep the body unfrozen, Gravity Scale at <code>1</code>, and the default collision layer/mask for this first test.</li>
+<li>Save and run with F6.</li>
+</ol>
+<div class="callout"><span class="callout-title">Expected result</span><p>The ball drops and settles on the ground. The physics body owns the motion; the mesh and shape follow as its children. Stop the game before changing the design.</p></div>
+<p>If it falls through the floor, inspect the tree first. The floor needs a StaticBody3D; each CollisionShape3D needs an actual Shape resource and the correct collision-object parent. A shape nested under a mesh instead of under its body is a common structural error.</p>
+<h2>Generate collision from an existing mesh</h2>
+<p>Select a MeshInstance3D with an assigned mesh. Open the viewport's <strong>Mesh → Create Collision Shape…</strong> action. Choose a <strong>Collision Shape Placement</strong> and a <strong>Collision Shape Type</strong>, then choose Create.</p>
+<p><strong>Static Body Child</strong> creates a StaticBody3D child and gives it collision shapes. This is convenient for a static level mesh. <strong>Sibling</strong> creates the shape beside the mesh; use it when their parent is already the intended physics body.</p>
+<p>Available types include <strong>Trimesh</strong>, <strong>Single Convex</strong>, <strong>Simplified Convex</strong>, <strong>Multiple Convex</strong>, <strong>Bounding Box</strong>, <strong>Capsule</strong>, <strong>Cylinder</strong>, <strong>Sphere</strong>, and <strong>Primitive</strong>. Primitive uses a built-in box, capsule, cylinder, or sphere mesh when possible.</p>
+<p>Use simple primitives or convex shapes for moving bodies. Trimesh/concave collision is intended for static level geometry and is more expensive to test. A complex concave moving prop usually needs several convex shapes rather than a static-style triangle mesh.</p>
+<h2>Layers and masks</h2>
+<p><strong>Collision Layer</strong> says which of the 32 physics layers an object belongs to. <strong>Collision Mask</strong> says which layers it scans. To detect object B, object A's mask must include a layer that B belongs to. Decide on a small layer plan before adding many specialized triggers and bodies.</p>
+<p>For a trigger, create an Area3D with a CollisionShape3D child, set its mask to the relevant body layers, and keep <strong>Monitoring</strong> enabled. React to its body/area signals with game logic. A trigger's shape does not turn it into a solid wall.</p>
+<h2>Physics troubleshooting</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Problem</th><th scope="col">Likely check</th></tr></thead><tbody>
+<tr><td>A mesh is visible but has no collision</td><td>Add a body and an enabled Shape resource</td></tr>
+<tr><td>A body never moves</td><td>Check Freeze, Gravity Scale, controller setup, or whether it is actually a StaticBody3D</td></tr>
+<tr><td>Two objects ignore each other</td><td>Compare layers and masks; check the shape is enabled</td></tr>
+<tr><td>Shape behaves strangely after resizing</td><td>Keep uniform transform scale and edit shape dimensions</td></tr>
+<tr><td>Animation and physics fight over a prop</td><td>Give one system responsibility for motion; use an appropriate body for animated solids</td></tr>
+<tr><td>A character capsule does not walk</td><td>CharacterBody3D needs controller/game logic; its name alone does not create movement</td></tr>
+</tbody></table></div>
+<p>For the built-in character setup, see <a href="first-3d-project.html">Your first 3D project</a>. Use <a href="graph-scripting.html">graph scripting</a> to react to trigger signals and <a href="input-playtesting.html">playtesting</a> to verify behavior.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/CollisionShape3D.xml">CollisionShape3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/CollisionObject3D.xml">CollisionObject3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/RigidBody3D.xml">RigidBody3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/ConcavePolygonShape3D.xml">ConcavePolygonShape3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/scene/spatial/mesh_instance_spatial_editor_plugin.cpp">mesh_instance_spatial_editor_plugin.cpp</a>. Source references are pinned to the Windows preview. See <a href="reference.html#what-has-been-verified">verification scope</a>.</p>

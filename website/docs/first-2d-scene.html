@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d1b">
+<title>Your first 2D scene · UGN Editor Wiki</title>
+<meta name="description" content="Create a small 2D scene with a visible sprite and learn the save-and-run loop.">
+<link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/docs/first-2d-scene.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Your first 2D scene · UGN Editor Wiki">
+<meta property="og:description" content="Create a small 2D scene with a visible sprite and learn the save-and-run loop.">
+<meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/docs/first-2d-scene.html">
+<meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Your first 2D scene", "description": "Create a small 2D scene with a visible sprite and learn the save-and-run loop.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/first-2d-scene.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to guide</a>
+<header class="wiki-header">
+<a class="wiki-brand" href="../" aria-label="UGN Editor home"><img src="../favicon.svg" width="32" height="32" alt=""><strong>UGN<span>EDITOR</span></strong></a>
+<a class="wiki-name" href="index.html">Wiki</a>
+<button class="search-open" type="button" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search the wiki</span><kbd>Ctrl K</kbd></button>
+<nav aria-label="Website"><a class="home-link" href="../">Editor</a><a class="download-link" href="../#downloads">Download <span aria-hidden="true">↗</span></a></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">Topics <span aria-hidden="true">☰</span></button>
+</header>
+<div class="wiki-layout">
+<aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
+<li><a href="index.html">UGN Editor Wiki</a></li>
+<li><a href="installation.html">Download &amp; install</a></li>
+<li><a href="projects.html">Create &amp; manage projects</a></li>
+<li><a href="workspace.html">Meet the editor</a></li>
+</ul></section>
+<section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="first-3d-project.html">Your first 3D project</a></li>
+<li><a href="first-2d-scene.html" aria-current="page">Your first 2D scene</a></li>
+<li><a href="scenes.html">Scenes &amp; entities</a></li>
+</ul></section>
+<section class="nav-group"><h2>Create &amp; design</h2><ul>
+<li><a href="assets.html">Import &amp; organize assets</a></li>
+<li><a href="materials-lighting.html">Materials, cameras &amp; lighting</a></li>
+<li><a href="physics.html">Physics &amp; collisions</a></li>
+<li><a href="animation-audio.html">Animation &amp; audio</a></li>
+<li><a href="user-interface.html">Build a user interface</a></li>
+</ul></section>
+<section class="nav-group"><h2>Add behavior</h2><ul>
+<li><a href="graph-scripting.html">Graph scripting</a></li>
+<li><a href="input-playtesting.html">Input &amp; playtesting</a></li>
+</ul></section>
+<section class="nav-group"><h2>Share &amp; maintain</h2><ul>
+<li><a href="exporting.html">Exporting games</a></li>
+<li><a href="team-workflow.html">Working as a team</a></li>
+</ul></section>
+<section class="nav-group"><h2>Reference</h2><ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="reference.html">Files, versions &amp; reference</a></li>
+</ul></section></nav>
+<a class="sidebar-help" href="team-workflow.html#report-a-problem">Help improve the editor <span aria-hidden="true">↗</span></a>
+</aside>
+<main class="wiki-main" id="main">
+<div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Build your first game</span></div>
+<article>
+<header class="article-header"><p class="eyebrow">Build your first game</p><h1>Your first 2D scene</h1><p class="article-description">Create a small 2D scene with a visible sprite and learn the save-and-run loop.</p><div class="article-meta"><span>Preview 1 guide</span><span>2 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<div class="article-content"><p>This exercise displays two sprites and verifies that the scene runs. It needs no script and uses the <code>icon.svg</code> that project creation writes into the project folder.</p>
+<p>If the Scene dock displays <strong>Create Root Node</strong> rather than Main, choose <strong>2D Scene</strong>, rename the root Main, and add a <code>Camera2D</code> child named Camera. Keep the camera at <code>(0, 0)</code>. The rest of this exercise then follows the same structure.</p>
+<h2 id="build-the-scene">Build the scene<a class="heading-link" href="#build-the-scene" aria-label="Link to Build the scene">#</a></h2>
+<ol>
+<li>Create an <strong>Empty 2D</strong> project. Open <code>main.oscn</code>.</li>
+<li>Choose <strong>World</strong>, then its <strong>2D</strong> view.</li>
+<li>Select <code>Main</code> in the Scene tree. Press Ctrl+A, search for <code>Sprite2D</code>, and choose Create.</li>
+<li>Rename the new sprite <code>Logo</code>.</li>
+<li>Drag <code>icon.svg</code> from FileSystem onto the sprite's <strong>Texture</strong> property in the Inspector. Alternatively, use that property's resource menu to load the image.</li>
+<li>Set the sprite's <strong>Position</strong> to <code>(0, 0)</code> and <strong>Scale</strong> to <code>(1, 1)</code>.</li>
+<li>Select the template's <code>Camera</code>. Keep its position at <code>(0, 0)</code> and its <strong>Enabled</strong> property on.</li>
+<li>Save with Ctrl+S, then press F6.</li>
+</ol>
+<div class="callout"><span class="callout-title">Expected result</span><p>The project icon is visible around the center of the game view because the active Camera2D is centered at the origin.</p></div>
+<p>Stop with F8. Select <code>Logo</code>, press Ctrl+D, rename the copy <code>LogoRight</code>, and set its Position to <code>(180, 0)</code>. Save and run again. Both sprites use the same image resource, but each has its own transform.</p>
+<h2 id="understand-the-result">Understand the result<a class="heading-link" href="#understand-the-result" aria-label="Link to Understand the result">#</a></h2>
+<p><code>Sprite2D</code> draws the image. <code>Camera2D</code> chooses which part of the 2D world appears in the viewport. Moving the editor view does not move the game camera. A scene containing only a sprite can still draw, but the camera makes the origin-centered workflow explicit and is a useful starting point for a scrolling game.</p>
+<p>This exercise establishes the visual scene. Add input actions and a controller or graph when you are ready to make the sprite interactive.</p>
+<h2 id="if-the-picture-is-missing">If the picture is missing<a class="heading-link" href="#if-the-picture-is-missing" aria-label="Link to If the picture is missing">#</a></h2>
+<p>Check that <code>Texture</code> contains <code>icon.svg</code>, the sprite is visible, and Scale is nonzero. Check the camera's Enabled state and position. Confirm that F6 is running the scene you just edited; F5 may run a different main scene. If the icon does not appear in FileSystem yet, wait for import to complete and check Output for import errors.</p>
+<h2 id="continue-building">Continue building<a class="heading-link" href="#continue-building" aria-label="Link to Continue building">#</a></h2><p>Give Logo a simple repeating motion with <a href="animation-audio.html#animate-a-sprite-moving-side-to-side">the animation timeline exercise</a>. To make a controllable character, continue with <a href="input-playtesting.html">input actions and playtesting</a> and <a href="graph-scripting.html">graph scripting</a>.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/project_template.cpp">project_template.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/project_form.cpp">project_form.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/Sprite2D.xml">Sprite2D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/Camera2D.xml">Camera2D.xml</a>. Source references are pinned to the Windows preview. See <a href="reference.html#what-has-been-verified">verification scope</a>.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="first-3d-project.html"><span>Previous guide</span><strong>Your first 3D project </strong></a><a href="scenes.html"><span>Next guide</span><strong>Scenes &amp; entities →</strong></a></nav></footer>
+</article>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+</main>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#build-the-scene">Build the scene</a></li><li><a href="#understand-the-result">Understand the result</a></li><li><a href="#if-the-picture-is-missing">If the picture is missing</a></li><li><a href="#continue-building">Continue building</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+</div>
+<dialog class="search-dialog" aria-labelledby="search-title">
+<div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>
+<label class="search-label" for="wiki-search">Find a topic, tool, shortcut, or problem</label>
+<input id="wiki-search" type="search" placeholder="Try: first project, collision, F5…" autocomplete="off" spellcheck="false">
+<p id="search-status" class="search-status" role="status" aria-live="polite">Start typing to search all guides.</p>
+<ul class="search-results" id="search-results"></ul>
+<div class="search-hint">Search stays in your browser. <a href="index.html#browse-the-manual">Browse all topics</a></div>
+</dialog>
+</body>
+</html>

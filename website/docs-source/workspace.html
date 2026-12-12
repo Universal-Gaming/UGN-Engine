@@ -1,0 +1,37 @@
+<p>The main menu contains <strong>File</strong>, <strong>Edit</strong>, <strong>Project</strong>, <strong>Debug</strong>, <strong>Settings</strong>, and <strong>Help</strong>. The mode switcher changes the middle of the editor between <strong>World</strong>, <strong>Logic</strong>, and <strong>Game</strong>.</p>
+<figure><a href="../assets/editor-workspace.png"><img src="../assets/editor-workspace.png" width="3439" height="1439" alt="UGN World 3D workspace with the Scene and Import tabs at left, FileSystem below, Inspector at right, and a blank 3D viewport" loading="lazy"></a><figcaption>The actual UGN workspace before a root is created. The left panel offers Create Root Node; this is a workspace reference, not the finished result of a tutorial.</figcaption></figure>
+<h2>The main working areas</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Area</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><td>World</td><td>Arrange a scene in 2D or 3D; the switcher also supports viewing both</td></tr>
+<tr><td>Logic → Visual</td><td>Build and inspect graph scripts</td></tr>
+<tr><td>Logic → Code</td><td>Edit supported code files and shaders</td></tr>
+<tr><td>Game</td><td>View and control a running game when the selected run configuration supports it</td></tr>
+<tr><td>Scene</td><td>Select entities and organize the scene hierarchy</td></tr>
+<tr><td>FileSystem</td><td>Browse project folders, assets, scenes, and resources under <code>res://</code></td></tr>
+<tr><td>Inspector</td><td>Edit properties of the selected entity or resource</td></tr>
+<tr><td>Import</td><td>Change how an imported source asset becomes an engine resource</td></tr>
+<tr><td>Signals</td><td>Inspect and connect events emitted by an entity</td></tr>
+<tr><td>History</td><td>Inspect the editor's undo history</td></tr>
+<tr><td>Output / Debugger</td><td>Read messages and investigate runtime problems</td></tr>
+<tr><td>Animation / Audio</td><td>Work with animation tracks or the audio bus layout</td></tr>
+</tbody></table></div>
+<p>The Search control in the header opens the editor command palette with <strong>Ctrl+Shift+P</strong>. This is different from this website’s Ctrl+K wiki search.</p>
+<p>Panel placement can change with layouts. Identify a dock by its label rather than assuming a fixed position on every machine. The project browser is named <strong>FileSystem</strong>. It shows files under <code>res://</code>, the project root.</p>
+<h2>Select and inspect</h2>
+<p>Click an entity in the Scene tree, or click its visible geometry in World. Its properties appear in the Inspector. Selecting a resource, such as the mesh inside a <code>MeshInstance3D</code>, changes what the Inspector is editing; the mesh's size and the entity's position are different properties on different objects.</p>
+<p>If an expected setting is missing, check what is selected before searching further. For example, a <code>CollisionShape3D</code> entity has a <strong>Shape</strong> resource slot; its <code>BoxShape3D</code> resource has <strong>Size</strong>. A <code>MeshInstance3D</code> entity has <strong>Mesh</strong>; its <code>BoxMesh</code> resource has its own <strong>Size</strong>.</p>
+<h2>Add an entity</h2>
+<ol>
+<li>Select its intended parent in the Scene tree.</li>
+<li>Press <strong>Ctrl+A</strong>, or use the Scene panel's plus button.</li>
+<li>In <strong>Create New Entity</strong>, search for the exact class name, such as <code>Sprite2D</code>, <code>MeshInstance3D</code>, or <code>CollisionShape3D</code>.</li>
+<li>Select the class and choose <strong>Create</strong>.</li>
+<li>Rename the new entity with <strong>F2</strong> when a meaningful name will make the scene easier to read.</li>
+</ol>
+<p>Class names are the most reliable search terms. The Scene tree can also show friendly descriptions: <code>MeshInstance3D</code> is “Shape you can see,” <code>DirectionalLight3D</code> is “Sun light,” and <code>CSGBox3D</code> is “Block-out box.” Those descriptions do not change the engine class. Use exact class names in the Create dialog when following this wiki.</p>
+<h2>Save and run</h2>
+<p>Use <strong>File → Save Scene</strong> or <strong>Ctrl+S</strong> while working in World. The first save asks for a filename. Use <code>.oscn</code> for an editable scene. <strong>File → Save Scene As…</strong> saves a separate scene file.</p>
+<p><strong>F5</strong> runs the project's main scene. <strong>F6</strong> runs the scene currently being edited. <strong>F8</strong> stops a running game. Use F6 while building a small test scene; use F5 to check the actual project entry point. These are the Windows shortcuts from the UGN source. The upstream <code>Cmd+B</code> and <code>Cmd+.</code> shortcuts are macOS overrides.</p>
+<p>While Logic is active, save commands are routed to the file being edited there. Return to World when you intend to save scene edits, or use the relevant save-all command. Scene and script changes are related, but they are not the same file.</p>
+<p>Use <a href="scenes.html">Scenes &amp; entities</a> to practice organizing the tree and editing transforms. Keep the <a href="shortcuts.html">keyboard shortcut reference</a> nearby while learning.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/widgets/editor_switcher.cpp">editor_switcher.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/editor_node.cpp">editor_node.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/docks/stage_dock.cpp">stage_dock.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/widgets/create_dialog.cpp">create_dialog.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/scene/stage_kind_names.cpp">stage_kind_names.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/run/editor_run_bar.cpp">editor_run_bar.cpp</a>. Source references are pinned to the Windows preview. See <a href="reference.html#what-has-been-verified">verification scope</a>.</p>

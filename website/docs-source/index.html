@@ -1,0 +1,33 @@
+<div class="callout"><span class="callout-title">Welcome to the workshop</span><p>Start with a small project, make one visible change, and run it. This wiki is the user manual for the <strong>UGN Windows editor preview</strong>, with a learning path for beginners and topic guides you can return to while building.</p></div>
+<div class="guide-cards">
+<a class="guide-card" href="installation.html"><span>01 / Get set up</span><strong>Download the editor</strong><p>Install the portable Windows package and launch your workspace.</p><span class="card-arrow" aria-hidden="true">→</span></a>
+<a class="guide-card" href="first-3d-project.html"><span>02 / Make something</span><strong>Start a 3D project</strong><p>Use a built-in character template and change a small playable level.</p><span class="card-arrow" aria-hidden="true">→</span></a>
+<a class="guide-card" href="workspace.html"><span>03 / Find your tools</span><strong>Tour the workspace</strong><p>Learn the scene tree, viewport, Inspector, FileSystem, and play controls.</p><span class="card-arrow" aria-hidden="true">→</span></a>
+<a class="guide-card" href="team-workflow.html"><span>04 / Build together</span><strong>Train with your team</strong><p>Follow shared exercises and turn observations into useful improvements.</p><span class="card-arrow" aria-hidden="true">→</span></a>
+</div>
+<h2>A good first session</h2>
+<ol class="learning-path">
+<li><strong>Install and open the editor.</strong> Extract the entire preview ZIP into a writable folder, then open <code>UGN-Engine.exe</code>. Keep your practice projects in a separate folder.</li>
+<li><strong>Create a Third person project.</strong> The template supplies a character, camera, floor, and a small level. Follow <a href="projects.html">the four project-creation steps</a>.</li>
+<li><strong>Run the starting scene.</strong> Press <kbd>F5</kbd>, focus the game window, and try the keyboard controls. Stop with <kbd>F8</kbd> from the editor.</li>
+<li><strong>Change one thing.</strong> Move a block or change a material. Save, play again, close the project, and reopen it to confirm that the change persists.</li>
+<li><strong>Record what you learned.</strong> Note your editor version, renderer, and any problem that another team member should try to reproduce.</li>
+</ol>
+<p>Your first goal is a reliable edit–save–play loop. A small scene that you understand is a useful starting point for a larger game.</p>
+<figure><a href="../assets/editor-scene.png"><img src="../assets/editor-scene.png" width="3439" height="1439" alt="UGN Editor with an Entity3D selected, scene tree at left, 3D viewport in the center, and Inspector at right" loading="lazy"></a><figcaption>The actual UGN editor supplied by the team. Select the image to inspect the full-resolution workspace.</figcaption></figure>
+<h2>Browse the manual</h2>
+<div class="table-scroll"><table><thead><tr><th>What you want to do</th><th>Guides</th></tr></thead><tbody>
+<tr><td>Get started</td><td><a href="installation.html">Download &amp; install</a> · <a href="projects.html">Projects</a> · <a href="workspace.html">Editor workspace</a></td></tr>
+<tr><td>Create a first scene</td><td><a href="first-3d-project.html">First 3D project</a> · <a href="first-2d-scene.html">First 2D scene</a> · <a href="scenes.html">Scenes &amp; entities</a></td></tr>
+<tr><td>Build a world</td><td><a href="assets.html">Assets</a> · <a href="materials-lighting.html">Materials, cameras &amp; lighting</a> · <a href="physics.html">Physics &amp; collisions</a></td></tr>
+<tr><td>Make it feel alive</td><td><a href="animation-audio.html">Animation &amp; audio</a> · <a href="user-interface.html">User interfaces</a> · <a href="graph-scripting.html">Graph scripting</a></td></tr>
+<tr><td>Run and share work</td><td><a href="input-playtesting.html">Input &amp; playtesting</a> · <a href="exporting.html">Exporting games</a> · <a href="team-workflow.html">Team workflow</a></td></tr>
+<tr><td>Find an answer</td><td><a href="troubleshooting.html">Troubleshooting</a> · <a href="shortcuts.html">Shortcuts</a> · <a href="reference.html">Files, versions &amp; reference</a></td></tr>
+</tbody></table></div>
+<h2>Using this wiki</h2>
+<p>The topics menu stays beside the guide on a desktop. On a phone, use <strong>Topics</strong> at the top. Open <strong>Search the wiki</strong> or press <kbd>Ctrl</kbd> + <kbd>K</kbd> while viewing these pages to find a tool, problem, or shortcut. Search covers the text of all guides and does not send your query to a service.</p>
+<p>Each article has an <strong>On this page</strong> outline on wide screens and previous/next links at the bottom. Use <strong>Print / save PDF</strong> to print an individual guide or keep a local copy with your browser’s PDF option. The manual itself remains readable with JavaScript disabled.</p>
+<h2>About this edition</h2>
+<p>This edition follows <strong>UGN Engine 0.1.0-preview.1 for Windows x64</strong>. It uses UGN’s native editor labels and the supplied project-manager and editor screenshots. Where a feature needs additional setup or remains incomplete in this preview, its guide explains the requirement.</p>
+<p>The editor is ready for team evaluation. Standalone game packaging needs matching UGN export templates, which are not included in this release. See <a href="exporting.html">Exporting games</a> before planning an executable build.</p>
+<p class="source-note">Guide basis: <a href="https://github.com/Universal-Gaming/UGN-Engine/releases/tag/ugn-v0.1.0-preview.1">Preview 1 release</a> and <a href="reference.html#source-references">the version-pinned editor source</a>. These guides describe the shipped source; a complete interactive hardware test of every lesson has not been performed.</p>

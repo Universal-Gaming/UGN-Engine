@@ -1,0 +1,80 @@
+<h2>Give everyone the same starting point</h2>
+<p>Share the <a href="../#downloads">main download page</a> and this wiki with your staff. Ask each person to use the same preview version and keep a separate practice project. A shared editor version makes it easier to compare screenshots, reproduce problems, and improve the documentation.</p>
+<p>For your first sessions, name projects clearly: <code>UGN-Training-Dallas</code>, <code>UGN-Training-Alex</code>, or a name agreed by your team. Record the preview version and renderer in a small <code>README.txt</code> inside the project. Choose a local writable folder that your editor can access consistently.</p>
+<h2>A practical staff learning path</h2>
+<ol class="learning-path">
+<li><strong>Session 1: launch and save.</strong> Download the editor, create a Third person project, play it, move a level block, save, close, and reopen. Completion means the changed scene survives the full cycle.</li>
+<li><strong>Session 2: build a small room.</strong> Add a floor, two walls, a visible prop, a camera, and a light. Add collision to the solid objects. Each person should explain which entity handles visuals and which handles physics.</li>
+<li><strong>Session 3: add presentation.</strong> Import a texture, adjust a material, make a short animation, add one sound, and place a UI label. Keep these experiments in a small project that loads quickly.</li>
+<li><strong>Session 4: explore behavior.</strong> Read the graph guide, inspect the provided starter graphs, and change an input action or printed message. Record graph-editor limitations rather than hiding them with undocumented workarounds.</li>
+<li><strong>Session 5: exchange projects.</strong> Give another staff member a clean copy of your project. They should open and run it with the same editor version using only the README and included files.</li>
+</ol>
+<p>The first teaching milestone is that everyone can build and hand off a small editable project. Standalone exports become a separate milestone once matching UGN export templates are available.</p>
+<h2>Keep projects organized</h2>
+<p>Choose a simple folder convention that everyone follows. This is a suggested team structure, not an engine requirement:</p>
+<div class="table-scroll"><table><thead><tr><th>Folder</th><th>Keep here</th></tr></thead><tbody>
+<tr><td><code>scenes/</code></td><td>Levels, reusable scene pieces, characters, and menus.</td></tr>
+<tr><td><code>assets/models/</code></td><td>Original imported model files.</td></tr>
+<tr><td><code>assets/textures/</code></td><td>Images and texture files used by materials and sprites.</td></tr>
+<tr><td><code>assets/audio/</code></td><td>Music and sound-effect sources.</td></tr>
+<tr><td><code>materials/</code></td><td>Saved reusable material resources.</td></tr>
+<tr><td><code>scripts/</code></td><td>Graph resources and other project behavior files.</td></tr>
+<tr><td><code>ui/</code></td><td>Interface scenes, themes, and fonts.</td></tr>
+<tr><td><code>docs/</code></td><td>Project setup notes, task decisions, and asset credits.</td></tr>
+</tbody></table></div>
+<p>Name files after their role: <code>warehouse_level.oscn</code>, <code>player.ograph</code>, or <code>concrete_wall.ores</code>. Move or rename project assets through the editor’s FileSystem so the editor can update references. Save and reopen after major reorganizations.</p>
+<h2>Share source projects</h2>
+<ol>
+<li>Stop the running game and save all scenes and scripts. Close the editor before making a release ZIP of the project.</li>
+<li>Include <code>project.orblit</code>, all source assets, scene files, graph files, reusable resources, and relevant import sidecar files.</li>
+<li>Exclude the editor executable, editor settings folder, local logs, and generated project caches from the project handoff unless a developer specifically needs a diagnostic copy.</li>
+<li>Preserve original resource paths and <code>.uid</code> files where generated. Avoid manually editing scene references.</li>
+<li>Extract the handoff into a separate directory and test opening it before sharing it with the team.</li>
+</ol>
+<p>Git can track project work if your staff is comfortable using it. The project wizard’s <strong>Start a Git repository</strong> option creates the local starting repository; it does not publish your project or configure a remote team repository. Share through your approved repository or file-storage process.</p>
+<p>Agree on one person editing a particular scene at a time until your team is comfortable with scene-file merges. Reusable scenes let different people work on separate pieces. For a merge conflict, preserve both versions and compare them deliberately; choosing one side without reviewing it can silently discard someone’s work.</p>
+<h2>Protect working projects</h2>
+<ul>
+<li><strong>Keep backups outside the active folder.</strong> A dated ZIP or version-control commit should let you return to a known working scene.</li>
+<li><strong>Separate experiments from the main project.</strong> Test renderer changes, imported model settings, and graph experiments on a copy first.</li>
+<li><strong>Save before testing.</strong> A running game and the editor are different states. In-game changes are not automatically a saved scene edit.</li>
+<li><strong>Keep third-party credits.</strong> Record the source and usage terms of textures, models, fonts, and sounds that enter the project.</li>
+<li><strong>Use a version note.</strong> Store the editor preview, source revision, renderer, and any required setup with the project.</li>
+</ul>
+<h2>Report a problem</h2>
+<p>A useful report lets a second person reproduce the same behavior without guessing. Use your staff channel or the <a href="https://github.com/Universal-Gaming/UGN-Engine/issues">UGN Engine issue tracker</a>. Review screenshots and logs for private paths, account details, or unrelated desktop content before sharing.</p>
+<pre><code>Title: [Short description of the problem]
+Editor: UGN Engine 0.1.0-preview.1
+Source commit: [from BUILD-INFO.json]
+Windows version:
+CPU / GPU / RAM:
+Graphics driver:
+Renderer: [Compatibility or the selected renderer]
+Project template:
+
+Steps to reproduce:
+1.
+2.
+3.
+
+Expected result:
+Actual result:
+Does it happen in a new project?
+Does it happen after restarting the editor?
+Attachments: [small project, relevant log, screenshot or short clip]</code></pre>
+<p>Report one reproducible issue per ticket. A black view, broken import, and lost keyboard focus may have different causes. If an issue needs a particular asset, include a small asset you are allowed to share and the import settings that reproduce it.</p>
+<h2>Track improvement with evidence</h2>
+<p>For each editor update, use a shared checklist. A successful result should name the machine, renderer, project, and editor version. Mark an item as untested when it has not been attempted.</p>
+<ul class="checklist">
+<li>Portable package extracts and the editor launches.</li>
+<li>New project creation completes for the selected template.</li>
+<li>A 2D sprite and a lit 3D scene are visible.</li>
+<li>Scene edits save, close, and reopen correctly.</li>
+<li>Assets import and remain linked after the project reopens.</li>
+<li>Keyboard movement and collisions behave as expected.</li>
+<li>Graph examples load; changes save and produce the expected output.</li>
+<li>Audio, animation, and UI exercise results are recorded.</li>
+<li>A second staff member can open the handed-off project.</li>
+<li>Export is tested only with matching templates, and recorded separately from editor play.</li>
+</ul>
+<p class="source-note">The training sequence and collaboration conventions are UGN workflow recommendations. Native project creation and file behavior are documented in <a href="projects.html">Projects</a> and <a href="reference.html">Files, versions &amp; reference</a>; export prerequisites are in <a href="exporting.html">Exporting games</a>.</p>

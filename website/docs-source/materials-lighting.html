@@ -1,0 +1,82 @@
+<h2>Separate shape from surface</h2>
+<p><code>MeshInstance3D</code> places visible geometry in a scene. Its <strong>Mesh</strong> resource describes that geometry. A <strong>Material</strong> describes how its surface responds to light. A material does not create collision, and a collision shape does not create visible geometry.</p>
+<p>For blockouts, use primitive meshes such as <code>BoxMesh</code>, <code>SphereMesh</code>, <code>CylinderMesh</code>, <code>CapsuleMesh</code>, and <code>PlaneMesh</code>. Edit their dimensions through the resource. A <code>CSGBox3D</code> is another convenient blockout entity; it has its own Size and can enable Use Collision, but a detailed final model should follow an intentional asset workflow.</p>
+<h2>Create a material</h2>
+<ol>
+<li>Select a <code>MeshInstance3D</code>.</li>
+<li>In <strong>Geometry → Material Override</strong>, open the resource dropdown and choose <code>StandardMaterial3D</code> from the New section.</li>
+<li>Click the material resource to edit its properties.</li>
+<li>Set its Albedo color. To add a picture, assign an imported texture to the Albedo texture slot.</li>
+<li>Adjust Roughness and Metallic, then inspect the result under the scene's real lighting.</li>
+<li>Save the scene. Save the material as a separate <code>.ores</code> resource if other objects should share it.</li>
+</ol>
+<div class="table-scroll"><table><thead><tr><th scope="col">Material setting</th><th scope="col">Practical effect</th></tr></thead><tbody>
+<tr><td>Albedo color</td><td>Base surface color; multiplies the albedo texture</td></tr>
+<tr><td>Albedo texture</td><td>Image applied using the mesh's UV coordinates</td></tr>
+<tr><td>Roughness</td><td>Low values create sharper reflections; high values spread them</td></tr>
+<tr><td>Metallic</td><td>Use near 0 for ordinary nonmetal surfaces and near 1 for exposed metal</td></tr>
+<tr><td>Emission</td><td>Makes a surface appear self-lit; it is not a substitute for setting up scene illumination</td></tr>
+<tr><td>Transparency</td><td>Controls whether material alpha becomes visible transparency</td></tr>
+</tbody></table></div>
+<p><strong>Material Override replaces the materials on the whole geometry.</strong> Do not assign it casually to a multi-surface imported model if you want to preserve that model's individual surface materials. Use surface-level material assignment where that is your intent.</p>
+<p>If duplicated objects unexpectedly change together, use <strong>Make Unique</strong> on the material that should differ. If a texture looks stretched, inspect the mesh's UVs and texture settings; changing a material color cannot repair UV layout.</p>
+<h2>Add the right light</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Entity</th><th scope="col">Typical use</th><th scope="col">Property to adjust</th></tr></thead><tbody>
+<tr><td>DirectionalLight3D</td><td>Sun or moon</td><td>Rotation, color, energy, and shadows</td></tr>
+<tr><td>OmniLight3D</td><td>Lamp or local bulb</td><td>Position, color, energy, and Omni Range</td></tr>
+<tr><td>SpotLight3D</td><td>Directed spotlight</td><td>Position, rotation, angle, and Spot Range</td></tr>
+<tr><td>WorldEnvironment</td><td>Scene background and environmental appearance</td><td>Environment resource</td></tr>
+</tbody></table></div>
+<p>For a directional light, rotate it to change its direction; moving it does not work like moving a point lamp. For omni and spot lights, adjust their range property instead of scaling the entity. Enable shadows only where they contribute to the scene and test their performance.</p>
+<p>To preserve the editor's preview look, open the preview sun/environment settings and choose <strong>Add Sun to Scene</strong> or <strong>Add Environment to Scene</strong>. The editor creates actual scene entities. After that, edit the saved light or environment rather than assuming the preview remains the source of truth.</p>
+<h2>Use a game camera</h2>
+<p>Add a <code>Camera3D</code>, position and rotate it to see your subject, and enable Current when choosing between cameras. FOV changes the perspective field of view. Near and Far determine clipping boundaries. An object can be present and lit but disappear if it lies behind the camera or outside its clipping range.</p>
+<p>Use the actual running scene as the final check. The World editor view is a separate camera used for construction.</p>
+<h2>Build a static 3D test scene</h2>
+<p>This exercise creates a visible box, a floor, a real light, and a camera. It demonstrates a complete static scene without a script. Later chapters add materials and collision.</p>
+<p>If the Scene dock shows <strong>Create Root Node</strong>, choose <strong>3D Scene</strong> and rename the root Main. Add a <code>Camera3D</code> child named Camera if the scene has no camera. You can then follow the box, floor, light, and camera steps below.</p>
+<h2>Add the box</h2>
+<ol>
+<li>Create an <strong>Empty 3D</strong> project and open <code>main.oscn</code>.</li>
+<li>Select <code>Main</code>. Press Ctrl+A, create a <code>MeshInstance3D</code>, and rename it <code>Box</code>.</li>
+<li>In the Inspector, open the dropdown beside <strong>Mesh</strong>. Under <strong>New</strong>, choose <strong>BoxMesh</strong>.</li>
+<li>Click the assigned BoxMesh resource to edit it. Set its <strong>Size</strong> to <code>(1, 1, 1)</code>.</li>
+<li>Select the <code>Box</code> entity again and set <strong>Position</strong> to <code>(0, 0.5, 0)</code>.</li>
+</ol>
+<p>The resource dropdown presents concrete resource class names under a New section. It also supports <strong>Load…</strong> and <strong>Quick Load…</strong>. An editable resource has <strong>Edit</strong> in its menu; an imported resource that is read-only uses <strong>Inspect</strong> instead.</p>
+<h2>Add the floor</h2>
+<ol>
+<li>Select <code>Main</code> and create another <code>MeshInstance3D</code>. Rename it <code>Floor</code>.</li>
+<li>Assign a new <code>BoxMesh</code> to its Mesh property.</li>
+<li>Set that BoxMesh's Size to <code>(8, 0.2, 8)</code>.</li>
+<li>Set the <code>Floor</code> entity's Position to <code>(0, -0.1, 0)</code>.</li>
+</ol>
+<p>The top of the floor is now at Y = 0. The box's bottom also rests at Y = 0. These meshes are visible geometry; no physics is being simulated yet.</p>
+<h2>Add runtime lighting</h2>
+<ol>
+<li>Select <code>Main</code>, create a <code>DirectionalLight3D</code>, and rename it <code>Sun</code>.</li>
+<li>Set the Sun's Rotation to <code>(-45, -30, 0)</code> in the Inspector.</li>
+<li>Enable its shadow setting if you want a visible contact shadow and the chosen renderer supports the scene's configuration.</li>
+</ol>
+<p>The 3D editor has preview sun and environment tools. They help you see while editing, but are not automatically part of the saved game scene. This tutorial adds a real <code>DirectionalLight3D</code> so the running scene is lit too. The preview settings popup can also create real entities with <strong>Add Sun to Scene</strong> and <strong>Add Environment to Scene</strong>.</p>
+<h2>Frame the game camera</h2>
+<ol>
+<li>Select the template's <code>Camera</code> (<code>Camera3D</code>).</li>
+<li>Set Position to <code>(0, 2, 6)</code>.</li>
+<li>Set Rotation to <code>(-12, 0, 0)</code>.</li>
+<li>Enable <strong>Current</strong>. Leave the default perspective FOV unless you want to experiment.</li>
+<li>Save with Ctrl+S and press F6.</li>
+</ol>
+<div class="callout"><span class="callout-title">Expected result</span><p>A lit box rests on a broad floor, seen slightly from above. Moving the editor view does not change this camera. Edit the camera entity to change the view in the running game.</p></div>
+<h2>Give the box a color</h2>
+<p>Select Box. Under its <strong>Geometry</strong> properties, open <strong>Material Override</strong> and choose <code>StandardMaterial3D</code> under New. Click the resource to edit it, choose a color under <strong>Albedo</strong>, and set <strong>Roughness</strong> around <code>0.7</code>. Save and run again.</p>
+<h2>Diagnose a blank or dark game</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">What you see</th><th scope="col">What to check</th></tr></thead><tbody>
+<tr><td>Objects visible in World, missing in Game</td><td>Camera position, rotation, Current, Near/Far clipping, and which scene is running</td></tr>
+<tr><td>Lit editor, dark game</td><td>A real light/environment must exist in the scene; preview lighting is an editor aid</td></tr>
+<tr><td>No box in either view</td><td>Box must have a Mesh resource; <code>MeshInstance3D</code> alone draws nothing</td></tr>
+<tr><td>Box appears huge or stretched</td><td>Inspect the BoxMesh Size and the entity's Scale separately</td></tr>
+<tr><td>Floor does not stop a falling body later</td><td>Add a physics body and collision shape as described in the physics chapter</td></tr>
+</tbody></table></div>
+<p>Add physical behavior to this scene with <a href="physics.html#make-a-simple-solid-floor">a solid floor and falling body</a>. For a ready-made character and level, follow <a href="first-3d-project.html">Your first 3D project</a>.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/GeometryInstance3D.xml">GeometryInstance3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/BaseMaterial3D.xml">BaseMaterial3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/Camera3D.xml">Camera3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/OmniLight3D.xml">OmniLight3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/SpotLight3D.xml">SpotLight3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/scene/spatial/entity_spatial_editor_plugin.cpp">entity_spatial_editor_plugin.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/project_template.cpp">project_template.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/inspector/editor_resource_picker.cpp">editor_resource_picker.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/MeshInstance3D.xml">MeshInstance3D.xml</a>. Source references are pinned to the Windows preview. See <a href="reference.html#what-has-been-verified">verification scope</a>.</p>

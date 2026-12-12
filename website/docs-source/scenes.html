@@ -1,0 +1,52 @@
+<p>A scene contains a tree of entities and references to resources. Its root owns the scene's identity. Children belong under parents so that their lifetime and transforms have a useful relationship. For example, a player's collision shape, visible mesh, and controller can be children of the player body.</p>
+<h2>Create another scene</h2>
+<p>Choose <strong>File → New Scene</strong> or press <strong>Ctrl+N</strong> in the editor. The Scene panel offers <strong>Create Root Node:</strong> with <strong>2D Scene</strong>, <strong>3D Scene</strong>, <strong>User Interface</strong>, and <strong>Other Node</strong>. These create an <code>Entity2D</code>, an <code>Entity3D</code>, a <code>Control</code>, or a root class you choose.</p>
+<p>Choose the root for the scene's job, then save it with Ctrl+S. A UI root is useful for a menu. An <code>Entity3D</code> root is useful for a level. A reusable physics prop may instead have a <code>RigidBody3D</code> root, with its mesh and shape beneath it.</p>
+<h2>Organize the tree</h2>
+<p>Use clear names such as <code>Player</code>, <code>Ground</code>, <code>Pickup</code>, and <code>HUD</code>. Duplicate selected entities with <strong>Ctrl+D</strong>. Use the entity context menu's <strong>Reparent…</strong> when changing ownership in the hierarchy. Remember that an entity's Position is relative to its parent: changing parents can affect how its transform is interpreted.</p>
+<p>Use <strong>Save Branch as Scene…</strong> on a selected branch to turn a reusable part into its own <code>.oscn</code> file. The branch should have a meaningful root and include the children needed to work. For example, save a prop's <code>RigidBody3D</code> with both its mesh and collision shape.</p>
+<h2>Place a saved scene inside another scene</h2>
+<ol>
+<li>Open the destination scene.</li>
+<li>Select the intended parent.</li>
+<li>Use <strong>Instantiate Child Scene…</strong> or <strong>Ctrl+Shift+A</strong>.</li>
+<li>Choose the saved <code>.oscn</code> scene.</li>
+<li>Position the instance and save the destination scene.</li>
+</ol>
+<p>An instance keeps a relationship to its source scene. Edit the source to change the common design. Instance overrides are useful for placement and deliberate local differences. Enabling <strong>Editable Children</strong> is a more advanced operation; avoid doing it simply to work around an unclear hierarchy.</p>
+<h2>Imported scenes</h2>
+<p>Models imported as scenes are generated from their source asset. UGN refuses to edit an imported scene directly and offers an inherited scene instead. Use <strong>File → New Inherited Scene…</strong>, choose the imported scene, and save the editable result as <code>.oscn</code>. Keep changes that belong in the source model—such as topology, UVs, and rig design—in the modeling file, then reimport.</p>
+<h2>Shared resources</h2>
+<p>Duplicating an entity does not necessarily create an independent copy of every resource it uses. Two mesh instances can share one material, and two collision entities can share one shape. If changing one resource changes several objects, that is often the reason.</p>
+<p>Use the resource slot's menu and choose <strong>Make Unique</strong> when an instance needs its own material, mesh, or shape. <strong>Make Unique (Recursive)</strong> also duplicates nested resources and should be used deliberately. Conversely, sharing one saved material is useful when many objects should remain visually consistent.</p>
+<h2>Transforms and the 3D viewport</h2>
+<figure><a href="../assets/editor-scene.png"><img src="../assets/editor-scene.png" width="3439" height="1439" alt="UGN scene with an Entity3D selected, a transform gizmo in the viewport, and Transform and Visibility in the Inspector" loading="lazy"></a><figcaption>Selecting an Entity3D exposes its transform in the Inspector and its handles in World. This screenshot shows a scene root, not a completed game level.</figcaption></figure>
+<p><strong>Position</strong> moves an entity relative to its parent. <strong>Rotation</strong> changes its orientation. <strong>Scale</strong> changes its size relative to its own axes. UGN's 3D Inspector displays rotation in degrees even though the engine's underlying <code>rotation</code> property uses radians. Enter the tutorial's degree values directly into the Inspector.</p>
+<p>For precise layout, enter numeric values. For visual placement, select an entity and use the viewport's transform tools. These shortcuts apply while the 3D viewport has focus, not while a text field is being edited.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Tool/action</th><th scope="col">Windows key</th></tr></thead><tbody>
+<tr><td>Transform mode</td><td>Q</td></tr>
+<tr><td>Move</td><td>W</td></tr>
+<tr><td>Rotate</td><td>E</td></tr>
+<tr><td>Scale</td><td>R</td></tr>
+<tr><td>Select</td><td>V</td></tr>
+<tr><td>Use Local Space</td><td>T</td></tr>
+<tr><td>Use Snap</td><td>Y</td></tr>
+<tr><td>Focus and Frame Selection</td><td>F</td></tr>
+<tr><td>Focus Selection</td><td>Ctrl+F</td></tr>
+<tr><td>Focus Origin</td><td>O</td></tr>
+<tr><td>Ruler</td><td>M</td></tr>
+<tr><td>Snap Object to Floor</td><td>Page Down</td></tr>
+<tr><td>Toggle Freelook</td><td>Shift+F</td></tr>
+<tr><td>Perspective / Orthogonal</td><td>Numpad 5</td></tr>
+<tr><td>Front / Right / Top view</td><td>Numpad 1 / 3 / 7</td></tr>
+</tbody></table></div>
+<h2>Local and global directions</h2>
+<p>Use global axes when aligning several objects to the level. Use <strong>Use Local Space</strong> when moving along an already rotated object's own axes. For example, a ramp's local directions follow the ramp; the level's global up direction stays unchanged.</p>
+<h2>Snap deliberately</h2>
+<p>Enable <strong>Use Snap</strong>, then open <strong>Configure Snap…</strong> from the snap menu. <strong>Snap Settings</strong> has separate <strong>Translate Snap</strong>, <strong>Rotate Snap</strong>, and <strong>Scale Snap</strong> values. Pick increments appropriate to the scene before placing a repeated grid of pieces.</p>
+<p>The editor also provides vertex snapping and <strong>Snap Object to Floor</strong>. Floor snapping is a convenience for placement, not proof that a mesh has runtime collision. Check the actual physics body and collision shape separately.</p>
+<h2>Avoid transform problems</h2>
+<p>Do not use zero scale. Prefer positive scale values, particularly for physics. A collision shape with unequal scale values can behave unexpectedly; change the shape resource's dimensions instead. Resize a <code>BoxShape3D</code> through its Size property and a <code>SphereShape3D</code> through its Radius.</p>
+<p>Camera, light, and audio ranges do not behave like a box mesh's dimensions. For example, scaling an <code>OmniLight3D</code> does not change its Range. Edit the relevant range property.</p>
+<p>Next, use <a href="assets.html">Import &amp; organize assets</a> to bring source files into the project, or build <a href="materials-lighting.html#build-a-static-3d-test-scene">a static 3D test scene</a> from primitive meshes.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/docks/stage_dock.cpp">stage_dock.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/editor_node.cpp">editor_node.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/inspector/editor_resource_picker.cpp">editor_resource_picker.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/Prefab.xml">Prefab.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/Resource.xml">Resource.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/scene/spatial/entity_spatial_editor_plugin.cpp">entity_spatial_editor_plugin.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/scene/spatial/entity_spatial.cpp">entity_spatial.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/Entity3D.xml">Entity3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/CollisionShape3D.xml">CollisionShape3D.xml</a>. Source references are pinned to the Windows preview. See <a href="reference.html#what-has-been-verified">verification scope</a>.</p>

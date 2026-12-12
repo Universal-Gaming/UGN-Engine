@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d1b">
+<title>Scenes &amp; entities · UGN Editor Wiki</title>
+<meta name="description" content="Organize a world into entities and reusable scenes, with predictable transforms and saved resources.">
+<link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/docs/scenes.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Scenes &amp; entities · UGN Editor Wiki">
+<meta property="og:description" content="Organize a world into entities and reusable scenes, with predictable transforms and saved resources.">
+<meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/docs/scenes.html">
+<meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Scenes & entities", "description": "Organize a world into entities and reusable scenes, with predictable transforms and saved resources.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/scenes.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to guide</a>
+<header class="wiki-header">
+<a class="wiki-brand" href="../" aria-label="UGN Editor home"><img src="../favicon.svg" width="32" height="32" alt=""><strong>UGN<span>EDITOR</span></strong></a>
+<a class="wiki-name" href="index.html">Wiki</a>
+<button class="search-open" type="button" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search the wiki</span><kbd>Ctrl K</kbd></button>
+<nav aria-label="Website"><a class="home-link" href="../">Editor</a><a class="download-link" href="../#downloads">Download <span aria-hidden="true">↗</span></a></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">Topics <span aria-hidden="true">☰</span></button>
+</header>
+<div class="wiki-layout">
+<aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
+<li><a href="index.html">UGN Editor Wiki</a></li>
+<li><a href="installation.html">Download &amp; install</a></li>
+<li><a href="projects.html">Create &amp; manage projects</a></li>
+<li><a href="workspace.html">Meet the editor</a></li>
+</ul></section>
+<section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="first-3d-project.html">Your first 3D project</a></li>
+<li><a href="first-2d-scene.html">Your first 2D scene</a></li>
+<li><a href="scenes.html" aria-current="page">Scenes &amp; entities</a></li>
+</ul></section>
+<section class="nav-group"><h2>Create &amp; design</h2><ul>
+<li><a href="assets.html">Import &amp; organize assets</a></li>
+<li><a href="materials-lighting.html">Materials, cameras &amp; lighting</a></li>
+<li><a href="physics.html">Physics &amp; collisions</a></li>
+<li><a href="animation-audio.html">Animation &amp; audio</a></li>
+<li><a href="user-interface.html">Build a user interface</a></li>
+</ul></section>
+<section class="nav-group"><h2>Add behavior</h2><ul>
+<li><a href="graph-scripting.html">Graph scripting</a></li>
+<li><a href="input-playtesting.html">Input &amp; playtesting</a></li>
+</ul></section>
+<section class="nav-group"><h2>Share &amp; maintain</h2><ul>
+<li><a href="exporting.html">Exporting games</a></li>
+<li><a href="team-workflow.html">Working as a team</a></li>
+</ul></section>
+<section class="nav-group"><h2>Reference</h2><ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="reference.html">Files, versions &amp; reference</a></li>
+</ul></section></nav>
+<a class="sidebar-help" href="team-workflow.html#report-a-problem">Help improve the editor <span aria-hidden="true">↗</span></a>
+</aside>
+<main class="wiki-main" id="main">
+<div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Build your first game</span></div>
+<article>
+<header class="article-header"><p class="eyebrow">Build your first game</p><h1>Scenes &amp; entities</h1><p class="article-description">Organize a world into entities and reusable scenes, with predictable transforms and saved resources.</p><div class="article-meta"><span>Preview 1 guide</span><span>5 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<div class="article-content"><p>A scene contains a tree of entities and references to resources. Its root owns the scene's identity. Children belong under parents so that their lifetime and transforms have a useful relationship. For example, a player's collision shape, visible mesh, and controller can be children of the player body.</p>
+<h2 id="create-another-scene">Create another scene<a class="heading-link" href="#create-another-scene" aria-label="Link to Create another scene">#</a></h2>
+<p>Choose <strong>File → New Scene</strong> or press <strong>Ctrl+N</strong> in the editor. The Scene panel offers <strong>Create Root Node:</strong> with <strong>2D Scene</strong>, <strong>3D Scene</strong>, <strong>User Interface</strong>, and <strong>Other Node</strong>. These create an <code>Entity2D</code>, an <code>Entity3D</code>, a <code>Control</code>, or a root class you choose.</p>
+<p>Choose the root for the scene's job, then save it with Ctrl+S. A UI root is useful for a menu. An <code>Entity3D</code> root is useful for a level. A reusable physics prop may instead have a <code>RigidBody3D</code> root, with its mesh and shape beneath it.</p>
+<h2 id="organize-the-tree">Organize the tree<a class="heading-link" href="#organize-the-tree" aria-label="Link to Organize the tree">#</a></h2>
+<p>Use clear names such as <code>Player</code>, <code>Ground</code>, <code>Pickup</code>, and <code>HUD</code>. Duplicate selected entities with <strong>Ctrl+D</strong>. Use the entity context menu's <strong>Reparent…</strong> when changing ownership in the hierarchy. Remember that an entity's Position is relative to its parent: changing parents can affect how its transform is interpreted.</p>
+<p>Use <strong>Save Branch as Scene…</strong> on a selected branch to turn a reusable part into its own <code>.oscn</code> file. The branch should have a meaningful root and include the children needed to work. For example, save a prop's <code>RigidBody3D</code> with both its mesh and collision shape.</p>
+<h2 id="place-a-saved-scene-inside-another-scene">Place a saved scene inside another scene<a class="heading-link" href="#place-a-saved-scene-inside-another-scene" aria-label="Link to Place a saved scene inside another scene">#</a></h2>
+<ol>
+<li>Open the destination scene.</li>
+<li>Select the intended parent.</li>
+<li>Use <strong>Instantiate Child Scene…</strong> or <strong>Ctrl+Shift+A</strong>.</li>
+<li>Choose the saved <code>.oscn</code> scene.</li>
+<li>Position the instance and save the destination scene.</li>
+</ol>
+<p>An instance keeps a relationship to its source scene. Edit the source to change the common design. Instance overrides are useful for placement and deliberate local differences. Enabling <strong>Editable Children</strong> is a more advanced operation; avoid doing it simply to work around an unclear hierarchy.</p>
+<h2 id="imported-scenes">Imported scenes<a class="heading-link" href="#imported-scenes" aria-label="Link to Imported scenes">#</a></h2>
+<p>Models imported as scenes are generated from their source asset. UGN refuses to edit an imported scene directly and offers an inherited scene instead. Use <strong>File → New Inherited Scene…</strong>, choose the imported scene, and save the editable result as <code>.oscn</code>. Keep changes that belong in the source model—such as topology, UVs, and rig design—in the modeling file, then reimport.</p>
+<h2 id="shared-resources">Shared resources<a class="heading-link" href="#shared-resources" aria-label="Link to Shared resources">#</a></h2>
+<p>Duplicating an entity does not necessarily create an independent copy of every resource it uses. Two mesh instances can share one material, and two collision entities can share one shape. If changing one resource changes several objects, that is often the reason.</p>
+<p>Use the resource slot's menu and choose <strong>Make Unique</strong> when an instance needs its own material, mesh, or shape. <strong>Make Unique (Recursive)</strong> also duplicates nested resources and should be used deliberately. Conversely, sharing one saved material is useful when many objects should remain visually consistent.</p>
+<h2 id="transforms-and-the-3d-viewport">Transforms and the 3D viewport<a class="heading-link" href="#transforms-and-the-3d-viewport" aria-label="Link to Transforms and the 3D viewport">#</a></h2>
+<figure><a href="../assets/editor-scene.png"><img src="../assets/editor-scene.png" width="3439" height="1439" alt="UGN scene with an Entity3D selected, a transform gizmo in the viewport, and Transform and Visibility in the Inspector" loading="lazy"></a><figcaption>Selecting an Entity3D exposes its transform in the Inspector and its handles in World. This screenshot shows a scene root, not a completed game level.</figcaption></figure>
+<p><strong>Position</strong> moves an entity relative to its parent. <strong>Rotation</strong> changes its orientation. <strong>Scale</strong> changes its size relative to its own axes. UGN's 3D Inspector displays rotation in degrees even though the engine's underlying <code>rotation</code> property uses radians. Enter the tutorial's degree values directly into the Inspector.</p>
+<p>For precise layout, enter numeric values. For visual placement, select an entity and use the viewport's transform tools. These shortcuts apply while the 3D viewport has focus, not while a text field is being edited.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Tool/action</th><th scope="col">Windows key</th></tr></thead><tbody>
+<tr><td>Transform mode</td><td>Q</td></tr>
+<tr><td>Move</td><td>W</td></tr>
+<tr><td>Rotate</td><td>E</td></tr>
+<tr><td>Scale</td><td>R</td></tr>
+<tr><td>Select</td><td>V</td></tr>
+<tr><td>Use Local Space</td><td>T</td></tr>
+<tr><td>Use Snap</td><td>Y</td></tr>
+<tr><td>Focus and Frame Selection</td><td>F</td></tr>
+<tr><td>Focus Selection</td><td>Ctrl+F</td></tr>
+<tr><td>Focus Origin</td><td>O</td></tr>
+<tr><td>Ruler</td><td>M</td></tr>
+<tr><td>Snap Object to Floor</td><td>Page Down</td></tr>
+<tr><td>Toggle Freelook</td><td>Shift+F</td></tr>
+<tr><td>Perspective / Orthogonal</td><td>Numpad 5</td></tr>
+<tr><td>Front / Right / Top view</td><td>Numpad 1 / 3 / 7</td></tr>
+</tbody></table></div>
+<h2 id="local-and-global-directions">Local and global directions<a class="heading-link" href="#local-and-global-directions" aria-label="Link to Local and global directions">#</a></h2>
+<p>Use global axes when aligning several objects to the level. Use <strong>Use Local Space</strong> when moving along an already rotated object's own axes. For example, a ramp's local directions follow the ramp; the level's global up direction stays unchanged.</p>
+<h2 id="snap-deliberately">Snap deliberately<a class="heading-link" href="#snap-deliberately" aria-label="Link to Snap deliberately">#</a></h2>
+<p>Enable <strong>Use Snap</strong>, then open <strong>Configure Snap…</strong> from the snap menu. <strong>Snap Settings</strong> has separate <strong>Translate Snap</strong>, <strong>Rotate Snap</strong>, and <strong>Scale Snap</strong> values. Pick increments appropriate to the scene before placing a repeated grid of pieces.</p>
+<p>The editor also provides vertex snapping and <strong>Snap Object to Floor</strong>. Floor snapping is a convenience for placement, not proof that a mesh has runtime collision. Check the actual physics body and collision shape separately.</p>
+<h2 id="avoid-transform-problems">Avoid transform problems<a class="heading-link" href="#avoid-transform-problems" aria-label="Link to Avoid transform problems">#</a></h2>
+<p>Do not use zero scale. Prefer positive scale values, particularly for physics. A collision shape with unequal scale values can behave unexpectedly; change the shape resource's dimensions instead. Resize a <code>BoxShape3D</code> through its Size property and a <code>SphereShape3D</code> through its Radius.</p>
+<p>Camera, light, and audio ranges do not behave like a box mesh's dimensions. For example, scaling an <code>OmniLight3D</code> does not change its Range. Edit the relevant range property.</p>
+<p>Next, use <a href="assets.html">Import &amp; organize assets</a> to bring source files into the project, or build <a href="materials-lighting.html#build-a-static-3d-test-scene">a static 3D test scene</a> from primitive meshes.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/docks/stage_dock.cpp">stage_dock.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/editor_node.cpp">editor_node.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/inspector/editor_resource_picker.cpp">editor_resource_picker.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/Prefab.xml">Prefab.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/Resource.xml">Resource.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/scene/spatial/entity_spatial_editor_plugin.cpp">entity_spatial_editor_plugin.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/scene/spatial/entity_spatial.cpp">entity_spatial.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/Entity3D.xml">Entity3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/CollisionShape3D.xml">CollisionShape3D.xml</a>. Source references are pinned to the Windows preview. See <a href="reference.html#what-has-been-verified">verification scope</a>.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="first-2d-scene.html"><span>Previous guide</span><strong>Your first 2D scene </strong></a><a href="assets.html"><span>Next guide</span><strong>Import &amp; organize assets →</strong></a></nav></footer>
+</article>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+</main>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#create-another-scene">Create another scene</a></li><li><a href="#organize-the-tree">Organize the tree</a></li><li><a href="#place-a-saved-scene-inside-another-scene">Place a saved scene inside another scene</a></li><li><a href="#imported-scenes">Imported scenes</a></li><li><a href="#shared-resources">Shared resources</a></li><li><a href="#transforms-and-the-3d-viewport">Transforms and the 3D viewport</a></li><li><a href="#local-and-global-directions">Local and global directions</a></li><li><a href="#snap-deliberately">Snap deliberately</a></li><li><a href="#avoid-transform-problems">Avoid transform problems</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+</div>
+<dialog class="search-dialog" aria-labelledby="search-title">
+<div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>
+<label class="search-label" for="wiki-search">Find a topic, tool, shortcut, or problem</label>
+<input id="wiki-search" type="search" placeholder="Try: first project, collision, F5…" autocomplete="off" spellcheck="false">
+<p id="search-status" class="search-status" role="status" aria-live="polite">Start typing to search all guides.</p>
+<ul class="search-results" id="search-results"></ul>
+<div class="search-hint">Search stays in your browser. <a href="index.html#browse-the-manual">Browse all topics</a></div>
+</dialog>
+</body>
+</html>

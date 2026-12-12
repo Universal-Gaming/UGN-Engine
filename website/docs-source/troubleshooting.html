@@ -1,0 +1,70 @@
+<h2>Start with a small reproduction</h2>
+<p>When something fails, save your work and record exactly what happened before changing several settings. Note the preview version, renderer, GPU, and the scene you were running. Try the same action in a fresh project using the same template. A small reproduction tells the team whether the problem belongs to a specific project or a wider editor behavior.</p>
+<p>Use <strong>Output</strong> for messages and <strong>Debugger</strong> for runtime problems. Some graph issues are reported in the graph editor’s <strong>Problems</strong> list. Read the first relevant error before the later errors it may cause.</p>
+<h2>The editor will not launch</h2>
+<ol>
+<li>Check that you downloaded the <strong>Windows x64 editor ZIP</strong>, not a source-code archive or an Actions log artifact.</li>
+<li>Extract the complete ZIP to a writable folder. Do not run the EXE from inside the compressed-folder view.</li>
+<li>Keep the included DLLs, main EXE, console EXE, and <code>_sc_</code> marker together. If a file is missing, extract a fresh copy of the verified package.</li>
+<li>Run the console companion from PowerShell to keep the error message visible.</li>
+<li>If your organization blocks unsigned software, provide the release information to the device administrator. Do not turn off system protection as a troubleshooting step.</li>
+</ol>
+<pre><code>.\UGN-Engine.console.exe --version
+.\UGN-Engine.console.exe --editor --verbose --log-file ".\ugn-launch.log"</code></pre>
+<p>Run the commands from the extracted editor folder. The first command identifies the build. The second asks the editor to log its launch. If the error names a missing DLL, use the DLL supplied by the release; downloading a random file with the same name can create a different problem.</p>
+<h2>The editor or game view is blank</h2>
+<p>First distinguish the <strong>editor viewport</strong> from the <strong>running game</strong>. A visible editor grid proves that you are looking at the scene-editing view. A game view needs a saved scene, a camera where appropriate, visible content, and suitable lighting.</p>
+<ul>
+<li>Run the built-in Third person template in a fresh project. Empty 3D has a root and camera, but no visible level or sun.</li>
+<li>Confirm the active camera faces the object. The editor’s viewing angle is not automatically the game camera’s angle.</li>
+<li>Check the object’s visibility, position, scale, material, and camera clipping range. A mesh behind the camera will not appear.</li>
+<li>Add a real scene light when needed. A viewport preview light is an editing aid and may not exist in the saved game scene.</li>
+<li>Try Compatibility in a fresh test project. Record whether the problem changes with the renderer.</li>
+<li>Check your GPU driver using its manufacturer’s supported update method and record the driver version when reporting the issue.</li>
+</ul>
+<p>For a diagnostic launch of an existing project through the Compatibility graphics path:</p>
+<pre><code>.\UGN-Engine.console.exe --editor --path "C:\UGN\Projects\MyProject" --rendering-method gl_compatibility --rendering-driver opengl3 --verbose --log-file ".\ugn-graphics.log"</code></pre>
+<p>Replace the example project path. This is a diagnostic command supported by the source, not a guarantee that the driver can render on a particular computer. Stop and report the log if it still fails.</p>
+<h2>My project is missing or will not open</h2>
+<p>The project manager opens a folder through <code>project.orblit</code>. Confirm that the descriptor and its source files are still together. If you moved the folder, register/open the descriptor from its new location. Do not rename it to <code>project.ugn</code> or substitute another engine’s project file.</p>
+<p>A ZIP handoff needs the descriptor and all referenced scenes and assets. If an asset path is missing, restore it from the original project rather than editing many scene references blindly. If the project came from a different editor version, use a backup copy for the first open and record any conversion warnings.</p>
+<h2>My changes did not save</h2>
+<ul>
+<li>Look for an asterisk on the scene tab. Save the scene from World with <kbd>Ctrl</kbd> + <kbd>S</kbd>.</li>
+<li>A graph or script is a separate file. Use the active script’s save command, <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd>, and save its scene attachment too.</li>
+<li>Stop the game and make the change in the editor. A runtime edit is not automatically a persistent scene edit.</li>
+<li>Confirm the project folder is writable and that the file was saved in the expected project.</li>
+<li>Check whether you edited a shared resource, a scene instance override, or the source scene. They have different scopes.</li>
+</ul>
+<p>Use the close-and-reopen check after important work. It catches missing saves and unresolved resource references while the recent changes are still easy to reconstruct.</p>
+<h2>An asset is missing or looks wrong</h2>
+<p>Start with the source file in the project’s <strong>FileSystem</strong>. If it is absent, copy it into the project folder and allow the editor to rescan. If it is present, select it and inspect <strong>Import</strong>. Change one setting, choose <strong>Reimport</strong>, and inspect the result.</p>
+<p>For a 3D model, check its scale, orientation, material assignments, and texture paths. A missing texture is different from a missing mesh. A model can import visually while still lacking collision. For audio, check the stream assignment, bus, volume, and playback state. For a font or image, confirm the destination UI control is using that resource.</p>
+<p>Keep original asset files and their import settings. Renaming files outside the editor can break resource paths. Reimporting should be attempted before resetting generated caches; if a cache reset is necessary, close the editor and make a project backup first.</p>
+<h2>Movement or collisions do not work</h2>
+<div class="table-scroll"><table><thead><tr><th>Symptom</th><th>Checks</th></tr></thead><tbody>
+<tr><td>Keys do nothing</td><td>Focus the running game. Check the action names in Input Map. A menu or text field may be receiving the keys. Confirm you ran the intended scene.</td></tr>
+<tr><td>Character falls through the floor</td><td>The floor needs a physics body with an enabled collision shape. Check the shape’s dimensions, position, and layer/mask relationship with the character.</td></tr>
+<tr><td>Picture moves through walls</td><td>A moving Sprite or Mesh does not automatically move its parent physics body. Confirm the movement behavior drives the body and uses a collision-aware movement method.</td></tr>
+<tr><td>A resized obstacle has the wrong boundary</td><td>Its visible mesh and collision shape may be different resources. Resize both intentionally, using shape dimensions rather than unequal physics scale.</td></tr>
+<tr><td>Template mouse look does nothing</td><td>The supplied controller reads mouse motion only while the mouse is captured. The template does not add a capture/release script. Test keyboard movement first.</td></tr>
+<tr><td>A controller only partly works</td><td>The template’s movement bindings are keyboard actions. Inspect Input Map and add the intended gamepad events; do not assume a complete controller layout is configured.</td></tr>
+</tbody></table></div>
+<p>Read <a href="physics.html">Physics &amp; collisions</a> and <a href="input-playtesting.html">Input &amp; playtesting</a> for the underlying setup. Enable collision visualization where available to compare physical shapes with visible geometry.</p>
+<h2>A graph will not run</h2>
+<p>Check the resource type and its base entity type. A graph intended for <code>CharacterBody2D</code> should be attached to that body, not its Sprite child. Open the graph, read <strong>Problems</strong>, and verify that the function has an entry event, required values, and a complete execution path.</p>
+<p>This preview’s native <strong>Add Function</strong> path creates an empty function and does not expose the same entry-event workflow shown in some upstream tutorials. The <a href="graph-scripting.html">graph guide</a> uses supplied source-reviewed starter files to make that limitation explicit. If a starter does not load, report the error and keep the file for reproduction; the guide does not claim that these examples have passed an editor runtime test.</p>
+<p>Use Output to test one small behavior before building a large graph. Save graph changes separately, and stop/restart the scene for a clean comparison. Do not rely on breakpoint controls from older tutorials: this native graph canvas does not expose all of those controls.</p>
+<h2>Export reports missing templates</h2>
+<p>The public preview contains the editor, but <strong>does not include matching UGN export templates</strong>. This message is expected until the correct template package is built and installed. Installing a similarly named upstream template is not evidence of compatibility.</p>
+<p>You can keep learning in the editor and share the complete project folder with another person using the same preview. <strong>Export PCK/ZIP</strong> is a resource package, not a complete Windows executable. Follow <a href="exporting.html">Exporting games</a> for the native menu sequence and the checks required once matching templates exist.</p>
+<h2>Find settings, data, and logs</h2>
+<ul>
+<li><strong>Project → Open User Data Folder</strong> opens the current project’s runtime data location.</li>
+<li><strong>Settings → Open Editor Data/Settings Folder</strong> opens the combined data/settings directory for this portable configuration. Other configurations may show separate data and settings commands.</li>
+<li><strong>Output</strong> collects messages from the running session.</li>
+<li><code>--log-file</code> lets you choose a known diagnostic log path, as in the commands above.</li>
+<li><code>BUILD-INFO.json</code> in the extracted editor package identifies exactly which release you are running.</li>
+</ul>
+<p>When sending a log, include the first relevant error, what you clicked immediately before it, and whether it reproduces in a new project. Review it for private information. Use the <a href="team-workflow.html#report-a-problem">staff report template</a> to make the next investigation easier.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/startup/main.cpp">launch flags</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/editor_node.cpp">editor menus</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/project_template.cpp">templates</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/dist/scripts/ugn_windows_preview.py">package scope</a>. Diagnostic steps are a troubleshooting process; their results still need to be recorded on the affected machine.</p>

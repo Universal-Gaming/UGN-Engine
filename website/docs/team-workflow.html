@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d1b">
+<title>Working as a team · UGN Editor Wiki</title>
+<meta name="description" content="Use small practice projects, consistent folders, backups, and clear reports to improve the editor together.">
+<link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/docs/team-workflow.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Working as a team · UGN Editor Wiki">
+<meta property="og:description" content="Use small practice projects, consistent folders, backups, and clear reports to improve the editor together.">
+<meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/docs/team-workflow.html">
+<meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Working as a team", "description": "Use small practice projects, consistent folders, backups, and clear reports to improve the editor together.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/team-workflow.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to guide</a>
+<header class="wiki-header">
+<a class="wiki-brand" href="../" aria-label="UGN Editor home"><img src="../favicon.svg" width="32" height="32" alt=""><strong>UGN<span>EDITOR</span></strong></a>
+<a class="wiki-name" href="index.html">Wiki</a>
+<button class="search-open" type="button" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search the wiki</span><kbd>Ctrl K</kbd></button>
+<nav aria-label="Website"><a class="home-link" href="../">Editor</a><a class="download-link" href="../#downloads">Download <span aria-hidden="true">↗</span></a></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">Topics <span aria-hidden="true">☰</span></button>
+</header>
+<div class="wiki-layout">
+<aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
+<li><a href="index.html">UGN Editor Wiki</a></li>
+<li><a href="installation.html">Download &amp; install</a></li>
+<li><a href="projects.html">Create &amp; manage projects</a></li>
+<li><a href="workspace.html">Meet the editor</a></li>
+</ul></section>
+<section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="first-3d-project.html">Your first 3D project</a></li>
+<li><a href="first-2d-scene.html">Your first 2D scene</a></li>
+<li><a href="scenes.html">Scenes &amp; entities</a></li>
+</ul></section>
+<section class="nav-group"><h2>Create &amp; design</h2><ul>
+<li><a href="assets.html">Import &amp; organize assets</a></li>
+<li><a href="materials-lighting.html">Materials, cameras &amp; lighting</a></li>
+<li><a href="physics.html">Physics &amp; collisions</a></li>
+<li><a href="animation-audio.html">Animation &amp; audio</a></li>
+<li><a href="user-interface.html">Build a user interface</a></li>
+</ul></section>
+<section class="nav-group"><h2>Add behavior</h2><ul>
+<li><a href="graph-scripting.html">Graph scripting</a></li>
+<li><a href="input-playtesting.html">Input &amp; playtesting</a></li>
+</ul></section>
+<section class="nav-group"><h2>Share &amp; maintain</h2><ul>
+<li><a href="exporting.html">Exporting games</a></li>
+<li><a href="team-workflow.html" aria-current="page">Working as a team</a></li>
+</ul></section>
+<section class="nav-group"><h2>Reference</h2><ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="reference.html">Files, versions &amp; reference</a></li>
+</ul></section></nav>
+<a class="sidebar-help" href="team-workflow.html#report-a-problem">Help improve the editor <span aria-hidden="true">↗</span></a>
+</aside>
+<main class="wiki-main" id="main">
+<div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Share &amp; maintain</span></div>
+<article>
+<header class="article-header"><p class="eyebrow">Share &amp; maintain</p><h1>Working as a team</h1><p class="article-description">Use small practice projects, consistent folders, backups, and clear reports to improve the editor together.</p><div class="article-meta"><span>Preview 1 guide</span><span>6 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<div class="article-content"><h2 id="give-everyone-the-same-starting-point">Give everyone the same starting point<a class="heading-link" href="#give-everyone-the-same-starting-point" aria-label="Link to Give everyone the same starting point">#</a></h2>
+<p>Share the <a href="../#downloads">main download page</a> and this wiki with your staff. Ask each person to use the same preview version and keep a separate practice project. A shared editor version makes it easier to compare screenshots, reproduce problems, and improve the documentation.</p>
+<p>For your first sessions, name projects clearly: <code>UGN-Training-Dallas</code>, <code>UGN-Training-Alex</code>, or a name agreed by your team. Record the preview version and renderer in a small <code>README.txt</code> inside the project. Choose a local writable folder that your editor can access consistently.</p>
+<h2 id="a-practical-staff-learning-path">A practical staff learning path<a class="heading-link" href="#a-practical-staff-learning-path" aria-label="Link to A practical staff learning path">#</a></h2>
+<ol class="learning-path">
+<li><strong>Session 1: launch and save.</strong> Download the editor, create a Third person project, play it, move a level block, save, close, and reopen. Completion means the changed scene survives the full cycle.</li>
+<li><strong>Session 2: build a small room.</strong> Add a floor, two walls, a visible prop, a camera, and a light. Add collision to the solid objects. Each person should explain which entity handles visuals and which handles physics.</li>
+<li><strong>Session 3: add presentation.</strong> Import a texture, adjust a material, make a short animation, add one sound, and place a UI label. Keep these experiments in a small project that loads quickly.</li>
+<li><strong>Session 4: explore behavior.</strong> Read the graph guide, inspect the provided starter graphs, and change an input action or printed message. Record graph-editor limitations rather than hiding them with undocumented workarounds.</li>
+<li><strong>Session 5: exchange projects.</strong> Give another staff member a clean copy of your project. They should open and run it with the same editor version using only the README and included files.</li>
+</ol>
+<p>The first teaching milestone is that everyone can build and hand off a small editable project. Standalone exports become a separate milestone once matching UGN export templates are available.</p>
+<h2 id="keep-projects-organized">Keep projects organized<a class="heading-link" href="#keep-projects-organized" aria-label="Link to Keep projects organized">#</a></h2>
+<p>Choose a simple folder convention that everyone follows. This is a suggested team structure, not an engine requirement:</p>
+<div class="table-scroll"><table><thead><tr><th>Folder</th><th>Keep here</th></tr></thead><tbody>
+<tr><td><code>scenes/</code></td><td>Levels, reusable scene pieces, characters, and menus.</td></tr>
+<tr><td><code>assets/models/</code></td><td>Original imported model files.</td></tr>
+<tr><td><code>assets/textures/</code></td><td>Images and texture files used by materials and sprites.</td></tr>
+<tr><td><code>assets/audio/</code></td><td>Music and sound-effect sources.</td></tr>
+<tr><td><code>materials/</code></td><td>Saved reusable material resources.</td></tr>
+<tr><td><code>scripts/</code></td><td>Graph resources and other project behavior files.</td></tr>
+<tr><td><code>ui/</code></td><td>Interface scenes, themes, and fonts.</td></tr>
+<tr><td><code>docs/</code></td><td>Project setup notes, task decisions, and asset credits.</td></tr>
+</tbody></table></div>
+<p>Name files after their role: <code>warehouse_level.oscn</code>, <code>player.ograph</code>, or <code>concrete_wall.ores</code>. Move or rename project assets through the editor’s FileSystem so the editor can update references. Save and reopen after major reorganizations.</p>
+<h2 id="share-source-projects">Share source projects<a class="heading-link" href="#share-source-projects" aria-label="Link to Share source projects">#</a></h2>
+<ol>
+<li>Stop the running game and save all scenes and scripts. Close the editor before making a release ZIP of the project.</li>
+<li>Include <code>project.orblit</code>, all source assets, scene files, graph files, reusable resources, and relevant import sidecar files.</li>
+<li>Exclude the editor executable, editor settings folder, local logs, and generated project caches from the project handoff unless a developer specifically needs a diagnostic copy.</li>
+<li>Preserve original resource paths and <code>.uid</code> files where generated. Avoid manually editing scene references.</li>
+<li>Extract the handoff into a separate directory and test opening it before sharing it with the team.</li>
+</ol>
+<p>Git can track project work if your staff is comfortable using it. The project wizard’s <strong>Start a Git repository</strong> option creates the local starting repository; it does not publish your project or configure a remote team repository. Share through your approved repository or file-storage process.</p>
+<p>Agree on one person editing a particular scene at a time until your team is comfortable with scene-file merges. Reusable scenes let different people work on separate pieces. For a merge conflict, preserve both versions and compare them deliberately; choosing one side without reviewing it can silently discard someone’s work.</p>
+<h2 id="protect-working-projects">Protect working projects<a class="heading-link" href="#protect-working-projects" aria-label="Link to Protect working projects">#</a></h2>
+<ul>
+<li><strong>Keep backups outside the active folder.</strong> A dated ZIP or version-control commit should let you return to a known working scene.</li>
+<li><strong>Separate experiments from the main project.</strong> Test renderer changes, imported model settings, and graph experiments on a copy first.</li>
+<li><strong>Save before testing.</strong> A running game and the editor are different states. In-game changes are not automatically a saved scene edit.</li>
+<li><strong>Keep third-party credits.</strong> Record the source and usage terms of textures, models, fonts, and sounds that enter the project.</li>
+<li><strong>Use a version note.</strong> Store the editor preview, source revision, renderer, and any required setup with the project.</li>
+</ul>
+<h2 id="report-a-problem">Report a problem<a class="heading-link" href="#report-a-problem" aria-label="Link to Report a problem">#</a></h2>
+<p>A useful report lets a second person reproduce the same behavior without guessing. Use your staff channel or the <a href="https://github.com/Universal-Gaming/UGN-Engine/issues">UGN Engine issue tracker</a>. Review screenshots and logs for private paths, account details, or unrelated desktop content before sharing.</p>
+<pre><code>Title: [Short description of the problem]
+Editor: UGN Engine 0.1.0-preview.1
+Source commit: [from BUILD-INFO.json]
+Windows version:
+CPU / GPU / RAM:
+Graphics driver:
+Renderer: [Compatibility or the selected renderer]
+Project template:
+
+Steps to reproduce:
+1.
+2.
+3.
+
+Expected result:
+Actual result:
+Does it happen in a new project?
+Does it happen after restarting the editor?
+Attachments: [small project, relevant log, screenshot or short clip]</code></pre>
+<p>Report one reproducible issue per ticket. A black view, broken import, and lost keyboard focus may have different causes. If an issue needs a particular asset, include a small asset you are allowed to share and the import settings that reproduce it.</p>
+<h2 id="track-improvement-with-evidence">Track improvement with evidence<a class="heading-link" href="#track-improvement-with-evidence" aria-label="Link to Track improvement with evidence">#</a></h2>
+<p>For each editor update, use a shared checklist. A successful result should name the machine, renderer, project, and editor version. Mark an item as untested when it has not been attempted.</p>
+<ul class="checklist">
+<li>Portable package extracts and the editor launches.</li>
+<li>New project creation completes for the selected template.</li>
+<li>A 2D sprite and a lit 3D scene are visible.</li>
+<li>Scene edits save, close, and reopen correctly.</li>
+<li>Assets import and remain linked after the project reopens.</li>
+<li>Keyboard movement and collisions behave as expected.</li>
+<li>Graph examples load; changes save and produce the expected output.</li>
+<li>Audio, animation, and UI exercise results are recorded.</li>
+<li>A second staff member can open the handed-off project.</li>
+<li>Export is tested only with matching templates, and recorded separately from editor play.</li>
+</ul>
+<p class="source-note">The training sequence and collaboration conventions are UGN workflow recommendations. Native project creation and file behavior are documented in <a href="projects.html">Projects</a> and <a href="reference.html">Files, versions &amp; reference</a>; export prerequisites are in <a href="exporting.html">Exporting games</a>.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="exporting.html"><span>Previous guide</span><strong>Exporting games </strong></a><a href="troubleshooting.html"><span>Next guide</span><strong>Troubleshooting →</strong></a></nav></footer>
+</article>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+</main>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#give-everyone-the-same-starting-point">Give everyone the same starting point</a></li><li><a href="#a-practical-staff-learning-path">A practical staff learning path</a></li><li><a href="#keep-projects-organized">Keep projects organized</a></li><li><a href="#share-source-projects">Share source projects</a></li><li><a href="#protect-working-projects">Protect working projects</a></li><li><a href="#report-a-problem">Report a problem</a></li><li><a href="#track-improvement-with-evidence">Track improvement with evidence</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+</div>
+<dialog class="search-dialog" aria-labelledby="search-title">
+<div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>
+<label class="search-label" for="wiki-search">Find a topic, tool, shortcut, or problem</label>
+<input id="wiki-search" type="search" placeholder="Try: first project, collision, F5…" autocomplete="off" spellcheck="false">
+<p id="search-status" class="search-status" role="status" aria-live="polite">Start typing to search all guides.</p>
+<ul class="search-results" id="search-results"></ul>
+<div class="search-hint">Search stays in your browser. <a href="index.html#browse-the-manual">Browse all topics</a></div>
+</dialog>
+</body>
+</html>

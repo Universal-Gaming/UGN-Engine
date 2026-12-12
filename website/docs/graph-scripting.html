@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d1b">
+<title>Graph scripting · UGN Editor Wiki</title>
+<meta name="description" content="Understand the native graph editor, work with graph resources, and learn the current preview limits.">
+<link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/docs/graph-scripting.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Graph scripting · UGN Editor Wiki">
+<meta property="og:description" content="Understand the native graph editor, work with graph resources, and learn the current preview limits.">
+<meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/docs/graph-scripting.html">
+<meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Graph scripting", "description": "Understand the native graph editor, work with graph resources, and learn the current preview limits.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/graph-scripting.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to guide</a>
+<header class="wiki-header">
+<a class="wiki-brand" href="../" aria-label="UGN Editor home"><img src="../favicon.svg" width="32" height="32" alt=""><strong>UGN<span>EDITOR</span></strong></a>
+<a class="wiki-name" href="index.html">Wiki</a>
+<button class="search-open" type="button" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search the wiki</span><kbd>Ctrl K</kbd></button>
+<nav aria-label="Website"><a class="home-link" href="../">Editor</a><a class="download-link" href="../#downloads">Download <span aria-hidden="true">↗</span></a></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">Topics <span aria-hidden="true">☰</span></button>
+</header>
+<div class="wiki-layout">
+<aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
+<li><a href="index.html">UGN Editor Wiki</a></li>
+<li><a href="installation.html">Download &amp; install</a></li>
+<li><a href="projects.html">Create &amp; manage projects</a></li>
+<li><a href="workspace.html">Meet the editor</a></li>
+</ul></section>
+<section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="first-3d-project.html">Your first 3D project</a></li>
+<li><a href="first-2d-scene.html">Your first 2D scene</a></li>
+<li><a href="scenes.html">Scenes &amp; entities</a></li>
+</ul></section>
+<section class="nav-group"><h2>Create &amp; design</h2><ul>
+<li><a href="assets.html">Import &amp; organize assets</a></li>
+<li><a href="materials-lighting.html">Materials, cameras &amp; lighting</a></li>
+<li><a href="physics.html">Physics &amp; collisions</a></li>
+<li><a href="animation-audio.html">Animation &amp; audio</a></li>
+<li><a href="user-interface.html">Build a user interface</a></li>
+</ul></section>
+<section class="nav-group"><h2>Add behavior</h2><ul>
+<li><a href="graph-scripting.html" aria-current="page">Graph scripting</a></li>
+<li><a href="input-playtesting.html">Input &amp; playtesting</a></li>
+</ul></section>
+<section class="nav-group"><h2>Share &amp; maintain</h2><ul>
+<li><a href="exporting.html">Exporting games</a></li>
+<li><a href="team-workflow.html">Working as a team</a></li>
+</ul></section>
+<section class="nav-group"><h2>Reference</h2><ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="reference.html">Files, versions &amp; reference</a></li>
+</ul></section></nav>
+<a class="sidebar-help" href="team-workflow.html#report-a-problem">Help improve the editor <span aria-hidden="true">↗</span></a>
+</aside>
+<main class="wiki-main" id="main">
+<div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Add behavior</span></div>
+<article>
+<header class="article-header"><p class="eyebrow">Add behavior</p><h1>Graph scripting</h1><p class="article-description">Understand the native graph editor, work with graph resources, and learn the current preview limits.</p><div class="article-meta"><span>Preview 1 guide</span><span>12 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<div class="article-content"><h2 id="what-a-graph-script-does">What a graph script does<a class="heading-link" href="#what-a-graph-script-does" aria-label="Link to What a graph script does">#</a></h2>
+<p>A graph supplies behavior to an entity: it can respond when the scene starts, read input, change a value, call an engine method, or send a signal. UGN stores graph scripts as <code>.ograph</code> resources and opens them in the native <strong>Logic / Visual</strong> workspace.</p>
+<p>Each graph has functions, variables, and signals. A function contains steps joined by wires. A <strong>flow wire</strong> determines which step runs next. A <strong>data wire</strong> supplies a value to another step. Connecting a value to Print’s text input does not make Print run; its run input also needs an executed flow.</p>
+<div class="callout preview"><span class="callout-title">Source-reviewed examples</span><p>The examples below were reviewed against Preview 1’s resource loader, graph runtime, method definitions, and editor source. They have <strong>not been runtime-tested in this UGN preview</strong>. Use a practice project, perform the checks in the lesson, and report the result. See <a href="reference.html#what-has-been-verified">the verification scope</a>.</p></div>
+
+<h2 id="download-the-starter-graphs">Download the starter graphs<a class="heading-link" href="#download-the-starter-graphs" aria-label="Link to Download the starter graphs">#</a></h2>
+<p>Download a file and copy it into the same project folder that contains <code>project.orblit</code>. Keep the <code>.ograph</code> extension. In that location, the editor refers to <code>hello-start.ograph</code> as <code>res://hello-start.ograph</code>. These files are graph resources to attach to entities, not complete projects.</p>
+<div class="table-scroll"><table><thead><tr><th>Example</th><th>Attach to</th><th>Intended behavior</th></tr></thead><tbody>
+<tr><td><a href="examples/hello-start.ograph" download>Download hello-start.ograph</a></td><td>An Entity or compatible scene entity</td><td>Print a message from the <code>_start</code> callback.</td></tr>
+<tr><td><a href="examples/press-counter.ograph" download>Download press-counter.ograph</a></td><td>An Entity or compatible scene entity</td><td>Count new presses of <code>ui_accept</code> and print the count.</td></tr>
+<tr><td><a href="examples/move-2d.ograph" download>Download move-2d.ograph</a></td><td>CharacterBody2D</td><td>Read the arrow actions and move a 2D character through physics.</td></tr>
+</tbody></table></div>
+<p><a href="examples/README.txt" download>Download the example notes</a> for the source revision, attachment requirements, and unexecuted-test status. If the browser displays the file as text, save it with the exact filename and extension shown above.</p>
+
+<h2 id="why-the-lesson-begins-with-a-starter">Why the lesson begins with a starter<a class="heading-link" href="#why-the-lesson-begins-with-a-starter" aria-label="Link to Why the lesson begins with a starter">#</a></h2>
+<p>Preview 1’s native <strong>Add Function</strong> button creates an empty function. The native step palette does not offer the start kinds <code>entry</code>, <code>event</code>, or <code>signal_received</code>. The engine supports those steps, but this interface does not expose a complete create-from-empty workflow for them.</p>
+<p>The supplied graphs already contain their required Event steps and callback signatures. Open and modify those graphs while learning. Preserve the Event step; removing it leaves the function without its execution entry point.</p>
+<p>Some upstream screenshots use “Remembers,” “Starts when,” and “Print text.” This native editor uses <strong>Variables</strong>, <strong>Functions</strong>, and <strong>Print</strong>. Its member panels are available from the graph’s icon rail. Follow the labels here when an older tutorial shows a different editor.</p>
+
+<h2 id="attach-and-open-your-first-graph">Attach and open your first graph<a class="heading-link" href="#attach-and-open-your-first-graph" aria-label="Link to Attach and open your first graph">#</a></h2>
+<ol>
+<li>Open a saved practice project. An <a href="first-2d-scene.html">Empty 2D project</a> or the <a href="first-3d-project.html">Third person project</a> is suitable.</li>
+<li>Copy <code>hello-start.ograph</code> into the project folder. Return to the editor and allow its FileSystem to recognize the file.</li>
+<li>Select <strong>Main</strong>, or another entity without an existing behavior script, in the Scene dock.</li>
+<li>Right-click the entity and choose <strong>Attach Script…</strong>, or use the Scene dock’s attach-script button. Its tooltip describes attaching a new or existing script.</li>
+<li>In <strong>Attach Node Script</strong>, select <strong>GraphScript</strong>. Leave <strong>Built-in Script</strong> off, then set <strong>Path</strong> to <code>res://hello-start.ograph</code> or browse to it.</li>
+<li>For a recognized existing file, the confirmation button becomes <strong>Load</strong>. Choose it and save the scene with <kbd>Ctrl</kbd> + <kbd>S</kbd>.</li>
+<li>Open the graph from the FileSystem dock. It should appear in Logic’s Visual workspace with the <code>_start</code> function visible.</li>
+</ol>
+<p>The graph’s base type controls which entities can use it. <code>hello-start.ograph</code> extends <code>Entity</code>, which is compatible with Entity2D and Entity3D. The movement example extends <code>CharacterBody2D</code> and must be attached to that body. Attaching a different graph to an entity replaces its existing script reference; use a separate entity when you want to keep the original behavior.</p>
+
+<h2 id="print-a-message-and-add-another-step">Print a message and add another step<a class="heading-link" href="#print-a-message-and-add-another-step" aria-label="Link to Print a message and add another step">#</a></h2>
+<p>The first graph contains an <strong>Event</strong> step and a <strong>Print</strong> step. Event’s <code>then</code> output connects to Print’s <code>run</code> input. The text field contains <code>&quot;Hello from UGN Engine&quot;</code>.</p>
+<ol>
+<li>Change the text to a short message of your own, keeping quotation marks around it.</li>
+<li>Use the Logic document’s <strong>File &gt; Save</strong>, or <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd>, to save the graph.</li>
+<li>Press <kbd>F5</kbd> to run the main scene. Open <strong>Output</strong> with <kbd>Alt</kbd> + <kbd>O</kbd> if necessary. The expected check is one copy of your message when the entity starts.</li>
+<li>Stop with <kbd>F8</kbd>. In the graph, choose <strong>Add step</strong> at the foot of the canvas. Right-clicking blank canvas also opens the search.</li>
+<li>Search for <code>print</code> and choose <strong>Print</strong> in the <strong>Debug</strong> group. Place it to the right of the first Print by dragging its title.</li>
+<li>Enter <code>&quot;The second step ran&quot;</code> in its text field. Connect the first Print’s <code>then</code> output to the second Print’s <code>run</code> input.</li>
+<li>Save and run again. Check that the two messages appear in that order.</li>
+</ol>
+<p>You can drag a wire from a pin onto empty canvas to open a filtered list of compatible steps. If an expected step is absent from that list, use Add step without a dragged wire and inspect the pin types before connecting it.</p>
+<p>Graph value fields use Variant notation. Text needs quotes, while numbers and Boolean values do not:</p>
+<pre><code>&quot;Hello&quot;
+3
+3.0
+true
+Vector2(20, 40)</code></pre>
+<p>Save the graph and scene separately after changing both. In this native editor, the active script’s Save shortcut is Ctrl+Alt+S; the scene Save shortcut is Ctrl+S.</p>
+
+<h2 id="use-functions-variables-and-the-canvas-tools">Use functions, variables, and the canvas tools<a class="heading-link" href="#use-functions-variables-and-the-canvas-tools" aria-label="Link to Use functions, variables, and the canvas tools">#</a></h2>
+<p>Hover the graph’s icon rail to find <strong>Open Scripts</strong>, <strong>Functions</strong>, <strong>Variables</strong>, <strong>Signals</strong>, and <strong>Problems</strong>. Function tabs sit above the canvas. The bottom toolbar provides Add step, Undo, Redo, Find, zoom controls, Show Grid, and Snap to Grid.</p>
+<p>In Variables, the Add button creates an integer variable. Edit its row to rename it. Expand the row to change <strong>Default</strong>, click the type icon to choose another Variant type, and use the eye icon to control whether the variable appears in an attached entity’s Inspector. The icon tooltip says <strong>Shown in the Inspector</strong> or <strong>Hidden from the Inspector</strong>.</p>
+<p>A graph variable holds state for a particular script instance. A Get step reads that state, and a Set step changes it. Set can also combine with the previous value: the palette includes <strong>Set +=</strong>, <strong>Set -=</strong>, <strong>Set *=</strong>, and <strong>Set /=</strong>. Give the step the intended variable name and connect its flow as well as its value.</p>
+<div class="table-scroll"><table><thead><tr><th>Callback</th><th>When it runs</th><th>Typical use</th></tr></thead><tbody>
+<tr><td><code>_start</code></td><td>When the entity becomes ready</td><td>Initialization and a startup message</td></tr>
+<tr><td><code>_frame(delta)</code></td><td>Every enabled rendered frame</td><td>Simple polling and nonphysics behavior</td></tr>
+<tr><td><code>_step(delta)</code></td><td>Every enabled physics step</td><td>Character movement and physics-related behavior</td></tr>
+</tbody></table></div>
+<p>The engine enables frame and physics callbacks when the script overrides them. The supplied frame and physics examples already declare the required <code>delta</code> argument. Preserve that signature even when the particular graph does not use the value.</p>
+<p>Use <kbd>Ctrl</kbd> + <kbd>F</kbd> to find a step, <kbd>F3</kbd> or <kbd>Shift</kbd> + <kbd>F3</kbd> to move through results, and <kbd>Ctrl</kbd> + <kbd>G</kbd> to go to a step number. <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd> bookmarks selected steps. Bookmarks are navigation markers.</p>
+
+<h2 id="count-input-presses">Count input presses<a class="heading-link" href="#count-input-presses" aria-label="Link to Count input presses">#</a></h2>
+<p>Attach <code>press-counter.ograph</code> to an entity using the same Load workflow. It contains an integer variable named <code>count</code>, with an initial value of zero, and a <code>_frame(delta)</code> callback.</p>
+<p>The flow follows Event → Branch → Set → Print. An <strong>Input Action</strong> step supplies the Branch condition. Its Action is <code>&quot;ui_accept&quot;</code> and its State is <code>&quot;just_pressed&quot;</code>. Set names <code>&quot;count&quot;</code>, combines with the <code>&quot;+&quot;</code> operator, and receives <code>1</code>. A Get step reads count for Print.</p>
+<div class="table-scroll"><table><thead><tr><th>Connection</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Event then → Branch run</td><td>Check the condition once each frame.</td></tr>
+<tr><td>Input Action value → Branch condition</td><td>Ask whether the action began during this frame.</td></tr>
+<tr><td>Branch then → Set run</td><td>Change the count only when the condition is true.</td></tr>
+<tr><td>Set then → Print run</td><td>Print after the update.</td></tr>
+<tr><td>Get value → Print text</td><td>Supply the updated count.</td></tr>
+</tbody></table></div>
+<ol>
+<li>Save, run, and focus the game view or window.</li>
+<li>Press Space several times. Check for <code>1</code>, <code>2</code>, and <code>3</code> in Output. Enter and keypad Enter also trigger <code>ui_accept</code>.</li>
+<li>Hold Space. With <code>just_pressed</code>, the intended result is one increment for that press.</li>
+<li>Stop and change State to <code>&quot;pressed&quot;</code>. Run again and hold Space briefly; the count should increase on successive frames.</li>
+<li>Stop and restore <code>&quot;just_pressed&quot;</code>. Save the graph.</li>
+</ol>
+<p>To give this behavior its own key, <a href="input-playtesting.html#add-your-own-action">create an interact action</a> and bind E. Choose <code>interact</code> through the Input Action step’s <code>...</code> name picker. The action must exist in Input Map before the graph can read it at runtime.</p>
+<p>The starter already contains a State parameter. The native node editor displays non-pin parameters that a step already holds; a newly added Input Action starts with its Action field and the runtime’s default state of <code>pressed</code>. Do not expect a separate State dropdown on every newly added step in this revision.</p>
+
+<h2 id="use-the-2d-movement-example">Use the 2D movement example<a class="heading-link" href="#use-the-2d-movement-example" aria-label="Link to Use the 2D movement example">#</a></h2>
+<p><code>move-2d.ograph</code> is a movement exercise for a <strong>CharacterBody2D</strong>. Begin with <a href="first-2d-scene.html">Your first 2D scene</a>, then add a CharacterBody2D named Player under Main. Give it a visible Sprite2D child and a CollisionShape2D child with a shape resource. Set its <strong>Motion Mode</strong> to <strong>Floating</strong> for a flat view with movement in every direction.</p>
+<ol>
+<li>Copy the graph into the project and attach it to <strong>Player</strong>. Its base type is CharacterBody2D; Main or the Sprite is not the intended attachment target.</li>
+<li>Keep Player near the template camera’s origin so it starts in view.</li>
+<li>Add a StaticBody2D obstacle with its own collision shape and visible representation. Leave the default collision layers and masks enabled for this exercise.</li>
+<li>Save the graph and scene, then run and focus the game.</li>
+<li>Use the arrow keys to move. Check that the character stops at the obstacle and can move around it.</li>
+<li>Stop, change the exported Speed from <code>260</code> to <code>130</code> in Player’s Inspector, save, and compare the result.</li>
+</ol>
+<p>The graph reads the Input singleton’s <code>get_vector</code> method using <code>ui_left</code>, <code>ui_right</code>, <code>ui_up</code>, and <code>ui_down</code>. It multiplies that vector by Speed, calls <code>CharacterBody2D.set_velocity</code>, then calls <code>CharacterBody2D.move_and_slide</code>.</p>
+<p><code>get_vector</code> limits the direction’s length to one, preventing a diagonal speed increase. Velocity is in pixels per second. <code>move_and_slide</code> applies the physics-step duration itself, so this graph does not multiply velocity by delta a second time. An unwired method target acts on the graph’s owner; the Input query explicitly receives the Input singleton.</p>
+<p>This example supplies movement only. It does not add gravity, jumping, scoring, or a win condition. Use the <a href="physics.html">physics guide</a> to check shape placement and collision behavior before expanding it.</p>
+
+<h2 id="read-problems-and-inspect-values">Read problems and inspect values<a class="heading-link" href="#read-problems-and-inspect-values" aria-label="Link to Read problems and inspect values">#</a></h2>
+<p>Choose <strong>Problems</strong> in the graph’s icon rail. Errors appear before warnings. Selecting a problem opens its function and reveals the relevant step. A function with a compile error does not execute; warnings can point to unused values, unreachable steps, unknown action names, or names that shadow inherited members.</p>
+<p>Put a Print at the beginning of a flow to confirm that the callback is reached. Put another after the operation being investigated, and use a data wire to print the value you want to inspect. Remove excessive per-frame prints after diagnosis so useful messages remain easy to find.</p>
+<div class="callout preview"><span class="callout-title">Native graph debugging scope</span><p>The native graph canvas in Preview 1 does not expose the breakpoint margin, F9 toggle, or paused-step navigation shown in the older upstream tutorial. General debugger controls and graph-runtime debugging infrastructure exist, but the canvas integration is incomplete. Use Problems and Output for these lessons.</p></div>
+<p>If a graph opens but does nothing, check the correct entity attachment, the selected main/current scene, the preserved Event step, connected flow inputs, and the Problems panel. If a value is refused, check its type and quotation marks. Continue with <a href="input-playtesting.html">Input &amp; playtesting</a> or <a href="troubleshooting.html">Troubleshooting</a>.</p>
+
+<h2 id="file-format-and-other-scripting-paths">File format and other scripting paths<a class="heading-link" href="#file-format-and-other-scripting-paths" aria-label="Link to File format and other scripting paths">#</a></h2>
+<p>The downloadable graphs use UGN’s native text-resource format, beginning with <code>[orb_resource type=&quot;GraphScript&quot; format=3]</code> and <code>[resource]</code>. The graph’s functions, variables, signals, and base type are saved resource properties. The editor can show a JSON description internally, but that description is not the saved file format. Edit the graph visually for this lesson and retain an original download for comparison.</p>
+<p>This preview’s learning path is graph scripting, with C/C++ for engine and native-extension work. Older Orblit C# tutorials describe a different workflow. GDScript is not the scripting language used by these lessons. Native extensions require a compiler, compatible bindings, and their own version-specific build setup; treat them as an advanced integration topic.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/script/graph_script_editor.cpp">native graph UI and function creation</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/script/graph_script_sidebar.cpp">member panels</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/script/script_create_dialog.cpp">attachment dialog</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/modules/scripting/graph_script/graph_step_kinds.cpp">step kinds and pin definitions</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/modules/scripting/graph_script/graph_step_reflect.cpp">engine-method calls</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/modules/scripting/graph_script/graph_step_scene.cpp">input and Print behavior</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/scene/resources/resource_format_text.cpp">resource loader/saver</a>. The examples are source-reviewed and have not been executed in the preview.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="user-interface.html"><span>Previous guide</span><strong>Build a user interface </strong></a><a href="input-playtesting.html"><span>Next guide</span><strong>Input &amp; playtesting →</strong></a></nav></footer>
+</article>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+</main>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-a-graph-script-does">What a graph script does</a></li><li><a href="#download-the-starter-graphs">Download the starter graphs</a></li><li><a href="#why-the-lesson-begins-with-a-starter">Why the lesson begins with a starter</a></li><li><a href="#attach-and-open-your-first-graph">Attach and open your first graph</a></li><li><a href="#print-a-message-and-add-another-step">Print a message and add another step</a></li><li><a href="#use-functions-variables-and-the-canvas-tools">Use functions, variables, and the canvas tools</a></li><li><a href="#count-input-presses">Count input presses</a></li><li><a href="#use-the-2d-movement-example">Use the 2D movement example</a></li><li><a href="#read-problems-and-inspect-values">Read problems and inspect values</a></li><li><a href="#file-format-and-other-scripting-paths">File format and other scripting paths</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+</div>
+<dialog class="search-dialog" aria-labelledby="search-title">
+<div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>
+<label class="search-label" for="wiki-search">Find a topic, tool, shortcut, or problem</label>
+<input id="wiki-search" type="search" placeholder="Try: first project, collision, F5…" autocomplete="off" spellcheck="false">
+<p id="search-status" class="search-status" role="status" aria-live="polite">Start typing to search all guides.</p>
+<ul class="search-results" id="search-results"></ul>
+<div class="search-hint">Search stays in your browser. <a href="index.html#browse-the-manual">Browse all topics</a></div>
+</dialog>
+</body>
+</html>

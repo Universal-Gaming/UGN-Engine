@@ -52,8 +52,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify the static site entry point
-        run: test -s website/index.html
+      - name: Verify the static website and generated wiki
+        run: |
+          test -s website/index.html
+          python3 website/tools/build_docs.py --check
+          python3 website/tools/check_site.py
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload website files

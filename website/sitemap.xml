@@ -2,4 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://universal-gaming.github.io/UGN-Engine/</loc></url>
   <url><loc>https://universal-gaming.github.io/UGN-Engine/getting-started.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/installation.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/projects.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/workspace.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/first-3d-project.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/first-2d-scene.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/scenes.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/assets.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/materials-lighting.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/physics.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/animation-audio.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/user-interface.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/graph-scripting.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/input-playtesting.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/exporting.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/team-workflow.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/troubleshooting.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/shortcuts.html</loc></url>
+  <url><loc>https://universal-gaming.github.io/UGN-Engine/docs/reference.html</loc></url>
 </urlset>

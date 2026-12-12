@@ -1,0 +1,59 @@
+<h2>Which version this manual covers</h2>
+<p>This wiki documents <strong>UGN Engine 0.1.0-preview.1</strong>, the Windows x64 portable editor published under the tag <code>ugn-v0.1.0-preview.1</code>. Its source commit is <code>a00a19449b67e1b9934b499bae549589005a8489</code>, and the package records an inherited <code>2.0.0-stable</code> engine core.</p>
+<p>The product has two related names in these guides: <strong>UGN Engine</strong> is the project and runtime; <strong>UGN Editor</strong> is the desktop workspace you use to make games. Some underlying file formats and class names retain Orblit names. Use those names exactly where a file or tool expects them.</p>
+<h2>What has been verified</h2>
+<div class="table-scroll"><table><thead><tr><th>Evidence</th><th>What it establishes</th><th>Limit</th></tr></thead><tbody>
+<tr><td>Windows preview build and five automated smoke checks</td><td>Version/help output, headless asset import, headless editor startup, and sample-scene execution completed in the build workflow.</td><td>These checks do not establish interactive GPU behavior, all editor tools, or successful standalone export.</td></tr>
+<tr><td>Public release download</td><td>The complete 59,502,098-byte ZIP downloaded without sign-in; its SHA-256 matched the published checksum and GitHub asset digest.</td><td>A matching checksum verifies these bytes, not compatibility with every PC.</td></tr>
+<tr><td>Supplied screenshots</td><td>The UGN project manager, template wizard, and editor with an Entity3D selected are visible on the user’s PC.</td><td>Images do not demonstrate a complete playable game or every workflow in this manual.</td></tr>
+<tr><td>Version-pinned source review</td><td>Menu names, class names, key bindings, project-template structure, import/export controls, and graph behavior described here correspond to the preview source.</td><td>Source review is not an interactive execution of every lesson.</td></tr>
+</tbody></table></div>
+<p>The instructions are designed to help staff perform the missing hands-on checks. Graph examples are explicitly identified as source-reviewed examples until a runtime test is recorded. The released package does not include matching UGN export templates.</p>
+<h2>Project files and paths</h2>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Meaning</th><th>How to handle it</th></tr></thead><tbody>
+<tr><td><code>project.orblit</code></td><td>Project settings and identity.</td><td>Keep at the project root; do not rename it to project.ugn.</td></tr>
+<tr><td><code>*.oscn</code></td><td>A text scene resource.</td><td>Save scenes from the editor and include them when sharing the project.</td></tr>
+<tr><td><code>*.ograph</code></td><td>A graph script resource.</td><td>Open in the graph/script editor; save script changes explicitly.</td></tr>
+<tr><td><code>*.ores</code>, <code>*.oresb</code></td><td>Text and binary resource files.</td><td>Use for saved materials, shapes, and other reusable resources.</td></tr>
+<tr><td><code>*.import</code></td><td>Import information/settings associated with source assets.</td><td>Keep relevant sidecars with the source project so collaborators reproduce import settings.</td></tr>
+<tr><td><code>*.uid</code></td><td>Persistent resource identifiers where generated.</td><td>Preserve with the corresponding resource; avoid manual recreation or deletion.</td></tr>
+<tr><td><code>.orblit/</code></td><td>Generated project data, imported caches, and editor metadata.</td><td>Usually regenerated from source assets. Back up before any diagnostic reset.</td></tr>
+<tr><td><code>res://</code></td><td>The root of the current project.</td><td><code>res://scenes/room.oscn</code> refers to a file inside that project.</td></tr>
+<tr><td><code>user://</code></td><td>Writable runtime application data.</td><td>Use <strong>Project → Open User Data Folder</strong> to find it for the current project.</td></tr>
+<tr><td><code>export_presets.cfg</code></td><td>Saved export preset configuration.</td><td>Keep appropriate nonsecret project configuration; handle signing credentials separately.</td></tr>
+</tbody></table></div>
+<h2>Glossary</h2>
+<div class="table-scroll"><table><thead><tr><th>Term</th><th>Meaning in practice</th></tr></thead><tbody>
+<tr><td>Project</td><td>The folder containing settings, scenes, assets, and behavior for one game or application.</td></tr>
+<tr><td>Scene</td><td>A saved hierarchy of entities. A scene can represent a level, character, prop, or interface.</td></tr>
+<tr><td>Entity / node</td><td>An object in a scene hierarchy. Some inherited menus still use “node”; class names such as Entity2D and Entity3D are used by this engine.</td></tr>
+<tr><td>Root</td><td>The top entity of a scene. Children inherit organization and, for spatial types, transformations.</td></tr>
+<tr><td>Instance</td><td>A placed copy of a reusable scene or resource. Know when edits affect only this instance or a shared resource.</td></tr>
+<tr><td>Resource</td><td>Data used by entities, such as a mesh, texture, material, collision shape, animation, or script.</td></tr>
+<tr><td>Inspector</td><td>The panel that shows editable properties of the selected entity or resource.</td></tr>
+<tr><td>Import</td><td>The conversion from an asset’s source file into data the engine can use efficiently.</td></tr>
+<tr><td>Material</td><td>Surface settings used to draw a mesh, including color, textures, roughness, and other shading properties.</td></tr>
+<tr><td>Collision shape</td><td>Physical geometry used by collision detection. A visible mesh alone does not make an object solid.</td></tr>
+<tr><td>Input action</td><td>A named control such as jump, mapped to one or more device inputs.</td></tr>
+<tr><td>Graph</td><td>A script represented by connected steps and data rather than a conventional source-code file.</td></tr>
+<tr><td>Export template</td><td>A platform runtime used to package a project as a standalone game. It must match the editor build.</td></tr>
+</tbody></table></div>
+<h2>Source references</h2>
+<p>The manual uses the release source as its reference when the current upstream website describes a different interface. The following links are pinned to the preview commit so they remain reviewable after future changes.</p>
+<ul>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/dist/scripts/ugn_windows_preview.py">Windows package, smoke tests, and release metadata</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager">Project manager, wizard, and template implementations</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/editor_node.cpp">Editor menus, save commands, settings, and shortcuts</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/run">Play controls and game view</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/script">Native graph and script editor</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/import">Asset importers and import UI</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/export">Export UI and template management</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/scene">Scene entity and resource implementations</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/tests/editor">Editor regression tests</a>.</li>
+</ul>
+<h2>Upstream learning material</h2>
+<p><a href="https://orblitengine.com/docs/">Orblit’s official documentation</a> can help explain the inherited engine. Its current website and older lessons do not always match this UGN preview’s native interface. Some older material uses C#, while this edition focuses on graph scripting and C/C++ facilities. Some current web guides also describe a different graph sidebar and export menu. Follow the exact UGN steps in this wiki for this release.</p>
+<p>If a tutorial tells you to click a menu that you cannot find, first compare the editor version and interface. Do not rename project files, install unrelated export templates, or assume that a tutorial for a different engine is interchangeable.</p>
+<h2>Attribution</h2>
+<p>UGN Engine builds on Orblit and its contributors’ work. The preview package includes the applicable license and third-party notices. See <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a>. Keep the notices included when redistributing the editor package.</p>
+<p class="source-note">Release evidence: <a href="https://github.com/Universal-Gaming/UGN-Engine/releases/tag/ugn-v0.1.0-preview.1">Preview 1</a> · <a href="https://github.com/Universal-Gaming/UGN-Engine/actions/runs/48964258290">Windows build and smoke checks</a>. This page describes the documented scope as of December 12, 2026.</p>

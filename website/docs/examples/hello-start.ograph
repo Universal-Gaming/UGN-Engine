@@ -1,0 +1,22 @@
+[orb_resource type="GraphScript" format=3]
+
+[resource]
+base_type = &"Entity"
+functions = [{
+"name": "_start",
+"steps": [{
+"id": 1,
+"kind": "event",
+"position": Vector2(40, 80),
+"parameters": {}
+}, {
+"id": 2,
+"kind": "print",
+"position": Vector2(360, 80),
+"parameters": {"text": "Hello from UGN Engine"}
+}],
+"wires": [[1, 0, 2, 0]],
+"frames": []
+}]
+variables = []
+signals = []

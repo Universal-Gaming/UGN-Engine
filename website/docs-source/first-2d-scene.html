@@ -1,0 +1,22 @@
+<p>This exercise displays two sprites and verifies that the scene runs. It needs no script and uses the <code>icon.svg</code> that project creation writes into the project folder.</p>
+<p>If the Scene dock displays <strong>Create Root Node</strong> rather than Main, choose <strong>2D Scene</strong>, rename the root Main, and add a <code>Camera2D</code> child named Camera. Keep the camera at <code>(0, 0)</code>. The rest of this exercise then follows the same structure.</p>
+<h2>Build the scene</h2>
+<ol>
+<li>Create an <strong>Empty 2D</strong> project. Open <code>main.oscn</code>.</li>
+<li>Choose <strong>World</strong>, then its <strong>2D</strong> view.</li>
+<li>Select <code>Main</code> in the Scene tree. Press Ctrl+A, search for <code>Sprite2D</code>, and choose Create.</li>
+<li>Rename the new sprite <code>Logo</code>.</li>
+<li>Drag <code>icon.svg</code> from FileSystem onto the sprite's <strong>Texture</strong> property in the Inspector. Alternatively, use that property's resource menu to load the image.</li>
+<li>Set the sprite's <strong>Position</strong> to <code>(0, 0)</code> and <strong>Scale</strong> to <code>(1, 1)</code>.</li>
+<li>Select the template's <code>Camera</code>. Keep its position at <code>(0, 0)</code> and its <strong>Enabled</strong> property on.</li>
+<li>Save with Ctrl+S, then press F6.</li>
+</ol>
+<div class="callout"><span class="callout-title">Expected result</span><p>The project icon is visible around the center of the game view because the active Camera2D is centered at the origin.</p></div>
+<p>Stop with F8. Select <code>Logo</code>, press Ctrl+D, rename the copy <code>LogoRight</code>, and set its Position to <code>(180, 0)</code>. Save and run again. Both sprites use the same image resource, but each has its own transform.</p>
+<h2>Understand the result</h2>
+<p><code>Sprite2D</code> draws the image. <code>Camera2D</code> chooses which part of the 2D world appears in the viewport. Moving the editor view does not move the game camera. A scene containing only a sprite can still draw, but the camera makes the origin-centered workflow explicit and is a useful starting point for a scrolling game.</p>
+<p>This exercise establishes the visual scene. Add input actions and a controller or graph when you are ready to make the sprite interactive.</p>
+<h2>If the picture is missing</h2>
+<p>Check that <code>Texture</code> contains <code>icon.svg</code>, the sprite is visible, and Scale is nonzero. Check the camera's Enabled state and position. Confirm that F6 is running the scene you just edited; F5 may run a different main scene. If the icon does not appear in FileSystem yet, wait for import to complete and check Output for import errors.</p>
+<h2>Continue building</h2><p>Give Logo a simple repeating motion with <a href="animation-audio.html#animate-a-sprite-moving-side-to-side">the animation timeline exercise</a>. To make a controllable character, continue with <a href="input-playtesting.html">input actions and playtesting</a> and <a href="graph-scripting.html">graph scripting</a>.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/project_template.cpp">project_template.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/project_form.cpp">project_form.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/Sprite2D.xml">Sprite2D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/Camera2D.xml">Camera2D.xml</a>. Source references are pinned to the Windows preview. See <a href="reference.html#what-has-been-verified">verification scope</a>.</p>

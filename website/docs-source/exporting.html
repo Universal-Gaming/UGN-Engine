@@ -1,0 +1,81 @@
+<h2>Understand the preview’s export status</h2>
+<div class="callout preview"><span class="callout-title">Matching templates are still required</span><p><strong>The Windows Preview 1 package does not include matching export templates, and a complete standalone-game export has not been validated for this release.</strong> The native editor has an export interface. This chapter explains how to prepare a project and preset, and how to identify the remaining prerequisite. It does not promise a supported standalone executable from the preview download.</p></div>
+<p>A standalone export combines the project’s scenes, resources, and scripts with a platform runtime called an <strong>export template</strong>. The editor executable and an export template serve different roles. A template must match the engine version and the selected platform and architecture.</p>
+<p>Use a template package explicitly supplied or validated for the relevant UGN version. An upstream Orblit package, an unrelated Godot template, or a directory renamed to look like the current version does not establish compatibility. See <a href="reference.html#what-has-been-verified">the verification scope</a> before treating a preparation step as a completed export test.</p>
+
+<h2>Prepare the project for an export preset</h2>
+<ol>
+<li>Save the scenes, graph scripts, input mappings, and resources. Keep a separate copy or version-control checkpoint of the project.</li>
+<li>Run with <kbd>F5</kbd> and confirm the intended starting scene opens. A successful F6 test of another scene does not check the project’s main-scene setting.</li>
+<li>Check the main path through the project: visible assets, input, collisions, audio, menus, and scene changes that your game actually uses.</li>
+<li>Check that required content is inside the project and referenced correctly. Pay particular attention to resources that your behavior loads by a path assembled at runtime.</li>
+<li>Create a separate output folder for exported builds. Keep generated game files distinct from the editable project.</li>
+</ol>
+<p>For a small exercise, exporting all project resources is the clearest initial inclusion policy. Larger projects can export selected scenes or resources with their dependencies. When you narrow inclusion, verify resources loaded dynamically as well as those linked directly from a scene.</p>
+
+<h2>Create a Windows preset</h2>
+<ol>
+<li>Open <strong>Project &gt; Export…</strong>. The native dialog is titled <strong>Export</strong>.</li>
+<li>Under <strong>Presets</strong>, choose <strong>Add…</strong>, then <strong>Windows Desktop</strong> if that target is offered by the build.</li>
+<li>Select the preset and give it a clear <strong>Name</strong>, such as <code>Windows Desktop</code>.</li>
+<li>Set <strong>Export Path</strong> to the intended output location, for example a separate <code>build/windows/MyGame.exe</code> location. Create the output folder first if needed.</li>
+<li>Review <strong>Options</strong>. Confirm the architecture matches your intended runtime; the Windows exporter’s default is <code>x86_64</code>. Use <strong>Advanced Options</strong> only when you need the additional settings.</li>
+<li>Review <strong>Resources</strong> and its <strong>Export Mode</strong>. For a first small project, start with <strong>Export all resources in the project</strong>.</li>
+<li>Read the errors and warnings shown in the dialog. If templates are missing, finish the template prerequisite before expecting Export Project to succeed.</li>
+</ol>
+<p>The Resources section also supports exporting selected scenes and dependencies, selected resources and dependencies, or all resources except those excluded. Its include and exclude filters handle additional files and folders. Include only files the game needs; project notes and local build output do not need to become game data.</p>
+<p>The editor saves preset configuration to <code>export_presets.cfg</code>. Export credentials, when configured, are stored separately in <code>.orblit/export_credentials.cfg</code>. Share the preset with the project when appropriate and keep credentials out of a public example or bug-report archive. See <a href="team-workflow.html">team workflow</a> for project sharing.</p>
+
+<h2>Install a compatible template package</h2>
+<p>When templates are missing, the export dialog offers <strong>Manage Export Templates</strong>. The native manager includes a button whose tooltip reads <strong>Install from a TPZ file.</strong> It opens <strong>Select Template File</strong> for a <code>.tpz</code> package.</p>
+<ol>
+<li>Obtain a template package explicitly matching the UGN editor version and intended target. Preview 1 does not bundle such a validated package.</li>
+<li>Open Manage Export Templates and use the TPZ installation control.</li>
+<li>Select the matching package and allow the manager to install it.</li>
+<li>Return to the preset and read its validation messages again. Resolve any remaining platform, architecture, or configuration errors.</li>
+</ol>
+<p>The manager has online download controls in source, but this documentation does not establish a successful matching online download for Preview 1. If the service has no templates for the editor version, the native error directs you to install a TPZ through Manage Export Templates. Preserve that complete message and the editor version when reporting the missing package.</p>
+<p>Building templates from source is a separate developer task that requires the platform compiler/toolchain and matching build options. Until that UGN workflow is published and validated, treat it as experimental. Record the source revision, build arguments, template files, and external launch result before describing it as supported.</p>
+
+<h2>Choose the export operation</h2>
+<div class="table-scroll"><table><thead><tr><th>Control</th><th>Result and prerequisite</th></tr></thead><tbody>
+<tr><td><strong>Export Project…</strong></td><td>Creates a platform executable and project data for the selected preset, subject to valid templates and settings.</td></tr>
+<tr><td><strong>Export PCK/ZIP…</strong></td><td>Packages project resources. It does not produce a standalone playable executable. The native file picker offers ZIP and the engine’s <code>.opack</code> project-pack format.</td></tr>
+<tr><td><strong>Export All…</strong></td><td>Runs configured presets using the chosen Debug or Release mode. Every preset needs an export path for the combined operation.</td></tr>
+<tr><td><strong>Export With Debug</strong></td><td>Selects a debug export in the save dialog. Use it for diagnosis when the required templates are available.</td></tr>
+</tbody></table></div>
+<p>A data pack is useful to a runtime that knows how to load it. Choosing the pack button does not bypass the need for a runtime when you want to share a playable game.</p>
+<p>The exact output depends on the platform and preset. Project data can be separate or embedded, and native components may require additional files. Keep and distribute the complete verified output. Do not assume that copying only the <code>.exe</code> is sufficient.</p>
+
+<h2>Validate an exported game</h2>
+<p>Once matching templates are available, the export test begins after the files have been generated. A successful dialog alone does not establish that another person can play the game.</p>
+<ol>
+<li>Export into an empty output folder, using a known preset and Debug or Release setting.</li>
+<li>Record the engine version, template version, target architecture, renderer, preset name, and output file list.</li>
+<li>Close the editor and start the exported game directly from its output folder.</li>
+<li>Check the starting scene, keyboard and any configured gamepad input, assets, audio, menus, collisions, scene changes, and saved settings used by the project.</li>
+<li>Move or copy the complete output folder to another location and launch it again, checking that it does not depend on the editor project’s location.</li>
+<li>If you intend to distribute it, test on another suitable Windows machine with the intended graphics requirements.</li>
+<li>Keep the export log, observed results, and checksums with the release candidate. Package the complete output and required credits after these checks pass.</li>
+</ol>
+<p>Check the terms for any third-party assets or code included in the game and provide the required credits or notices. Exporting a resource does not change the permission under which you received it.</p>
+
+<h2>Command-line export prerequisites</h2>
+<p>The engine’s command-line interface includes <code>--headless</code>, <code>--path</code>, <code>--export-release</code>, and <code>--export-debug</code>. Command-line export still needs a saved preset and matching templates. It is a way to repeat a working configuration, not a replacement for those prerequisites.</p>
+<p>After a compatible setup has been validated, a PowerShell command using the preview package’s console executable would have this form. Replace the paths and keep the preset name identical to the name saved in the editor:</p>
+<pre><code>.\UGN-Engine.console.exe --headless --path &quot;C:\UGN\Projects\MyGame&quot; --export-release &quot;Windows Desktop&quot; &quot;C:\UGN\Builds\MyGame.exe&quot;</code></pre>
+<p>Use <code>--export-debug</code> for the corresponding debug operation. This command is shown as syntax for a future compatible setup; it has not been run as a successful Preview 1 standalone export.</p>
+
+<h2>Resolve an export problem</h2>
+<div class="table-scroll"><table><thead><tr><th>Symptom</th><th>Next check</th></tr></thead><tbody>
+<tr><td>Missing export templates</td><td>Confirm an explicitly compatible UGN template package exists and is installed for the editor version.</td></tr>
+<tr><td>No templates online for this version</td><td>Preserve the full error. The TPZ installation path still requires a compatible package.</td></tr>
+<tr><td>Architecture mismatch</td><td>Compare the preset architecture and the selected template/custom executable.</td></tr>
+<tr><td>Only a pack or ZIP appears</td><td>Check whether you chose Export PCK/ZIP rather than Export Project.</td></tr>
+<tr><td>A dynamically loaded scene or asset is missing</td><td>Review Resources, inclusion filters, path spelling, and the export mode.</td></tr>
+<tr><td>The game starts in the wrong scene</td><td>Check the project’s main scene and repeat the F5 test before exporting again.</td></tr>
+<tr><td>The output runs only beside the project</td><td>Check for external file dependencies and copy the complete output, including required companion files.</td></tr>
+<tr><td>Export All is unavailable</td><td>Give every configured preset an export path and resolve its validation errors.</td></tr>
+</tbody></table></div>
+<p>Include the preset’s relevant settings, version information, full error text, and reproduction steps in a report. Separate a missing prerequisite from a runtime failure after export so the next person can reproduce the same stage. Continue with <a href="troubleshooting.html">Troubleshooting</a> for editor and renderer failures.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/export/project_export.cpp">export UI, resource modes, and button tooltips</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/export/export_template_manager.cpp">template installation and download errors</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/export/editor_export.cpp">preset persistence</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/platform/windows/export/export_plugin.cpp">Windows template checks</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/startup/main.cpp">command-line export options</a>. These links are pinned to Preview 1’s release source; standalone export remains unvalidated.</p>

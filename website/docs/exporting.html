@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d1b">
+<title>Exporting games · UGN Editor Wiki</title>
+<meta name="description" content="Understand the export workflow and the matching templates needed for standalone builds.">
+<link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/docs/exporting.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exporting games · UGN Editor Wiki">
+<meta property="og:description" content="Understand the export workflow and the matching templates needed for standalone builds.">
+<meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/docs/exporting.html">
+<meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Exporting games", "description": "Understand the export workflow and the matching templates needed for standalone builds.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/exporting.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to guide</a>
+<header class="wiki-header">
+<a class="wiki-brand" href="../" aria-label="UGN Editor home"><img src="../favicon.svg" width="32" height="32" alt=""><strong>UGN<span>EDITOR</span></strong></a>
+<a class="wiki-name" href="index.html">Wiki</a>
+<button class="search-open" type="button" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search the wiki</span><kbd>Ctrl K</kbd></button>
+<nav aria-label="Website"><a class="home-link" href="../">Editor</a><a class="download-link" href="../#downloads">Download <span aria-hidden="true">↗</span></a></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">Topics <span aria-hidden="true">☰</span></button>
+</header>
+<div class="wiki-layout">
+<aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
+<li><a href="index.html">UGN Editor Wiki</a></li>
+<li><a href="installation.html">Download &amp; install</a></li>
+<li><a href="projects.html">Create &amp; manage projects</a></li>
+<li><a href="workspace.html">Meet the editor</a></li>
+</ul></section>
+<section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="first-3d-project.html">Your first 3D project</a></li>
+<li><a href="first-2d-scene.html">Your first 2D scene</a></li>
+<li><a href="scenes.html">Scenes &amp; entities</a></li>
+</ul></section>
+<section class="nav-group"><h2>Create &amp; design</h2><ul>
+<li><a href="assets.html">Import &amp; organize assets</a></li>
+<li><a href="materials-lighting.html">Materials, cameras &amp; lighting</a></li>
+<li><a href="physics.html">Physics &amp; collisions</a></li>
+<li><a href="animation-audio.html">Animation &amp; audio</a></li>
+<li><a href="user-interface.html">Build a user interface</a></li>
+</ul></section>
+<section class="nav-group"><h2>Add behavior</h2><ul>
+<li><a href="graph-scripting.html">Graph scripting</a></li>
+<li><a href="input-playtesting.html">Input &amp; playtesting</a></li>
+</ul></section>
+<section class="nav-group"><h2>Share &amp; maintain</h2><ul>
+<li><a href="exporting.html" aria-current="page">Exporting games</a></li>
+<li><a href="team-workflow.html">Working as a team</a></li>
+</ul></section>
+<section class="nav-group"><h2>Reference</h2><ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="reference.html">Files, versions &amp; reference</a></li>
+</ul></section></nav>
+<a class="sidebar-help" href="team-workflow.html#report-a-problem">Help improve the editor <span aria-hidden="true">↗</span></a>
+</aside>
+<main class="wiki-main" id="main">
+<div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Share &amp; maintain</span></div>
+<article>
+<header class="article-header"><p class="eyebrow">Share &amp; maintain</p><h1>Exporting games</h1><p class="article-description">Understand the export workflow and the matching templates needed for standalone builds.</p><div class="article-meta"><span>Preview 1 guide</span><span>8 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<div class="article-content"><h2 id="understand-the-preview-s-export-status">Understand the preview’s export status<a class="heading-link" href="#understand-the-preview-s-export-status" aria-label="Link to Understand the preview’s export status">#</a></h2>
+<div class="callout preview"><span class="callout-title">Matching templates are still required</span><p><strong>The Windows Preview 1 package does not include matching export templates, and a complete standalone-game export has not been validated for this release.</strong> The native editor has an export interface. This chapter explains how to prepare a project and preset, and how to identify the remaining prerequisite. It does not promise a supported standalone executable from the preview download.</p></div>
+<p>A standalone export combines the project’s scenes, resources, and scripts with a platform runtime called an <strong>export template</strong>. The editor executable and an export template serve different roles. A template must match the engine version and the selected platform and architecture.</p>
+<p>Use a template package explicitly supplied or validated for the relevant UGN version. An upstream Orblit package, an unrelated Godot template, or a directory renamed to look like the current version does not establish compatibility. See <a href="reference.html#what-has-been-verified">the verification scope</a> before treating a preparation step as a completed export test.</p>
+
+<h2 id="prepare-the-project-for-an-export-preset">Prepare the project for an export preset<a class="heading-link" href="#prepare-the-project-for-an-export-preset" aria-label="Link to Prepare the project for an export preset">#</a></h2>
+<ol>
+<li>Save the scenes, graph scripts, input mappings, and resources. Keep a separate copy or version-control checkpoint of the project.</li>
+<li>Run with <kbd>F5</kbd> and confirm the intended starting scene opens. A successful F6 test of another scene does not check the project’s main-scene setting.</li>
+<li>Check the main path through the project: visible assets, input, collisions, audio, menus, and scene changes that your game actually uses.</li>
+<li>Check that required content is inside the project and referenced correctly. Pay particular attention to resources that your behavior loads by a path assembled at runtime.</li>
+<li>Create a separate output folder for exported builds. Keep generated game files distinct from the editable project.</li>
+</ol>
+<p>For a small exercise, exporting all project resources is the clearest initial inclusion policy. Larger projects can export selected scenes or resources with their dependencies. When you narrow inclusion, verify resources loaded dynamically as well as those linked directly from a scene.</p>
+
+<h2 id="create-a-windows-preset">Create a Windows preset<a class="heading-link" href="#create-a-windows-preset" aria-label="Link to Create a Windows preset">#</a></h2>
+<ol>
+<li>Open <strong>Project &gt; Export…</strong>. The native dialog is titled <strong>Export</strong>.</li>
+<li>Under <strong>Presets</strong>, choose <strong>Add…</strong>, then <strong>Windows Desktop</strong> if that target is offered by the build.</li>
+<li>Select the preset and give it a clear <strong>Name</strong>, such as <code>Windows Desktop</code>.</li>
+<li>Set <strong>Export Path</strong> to the intended output location, for example a separate <code>build/windows/MyGame.exe</code> location. Create the output folder first if needed.</li>
+<li>Review <strong>Options</strong>. Confirm the architecture matches your intended runtime; the Windows exporter’s default is <code>x86_64</code>. Use <strong>Advanced Options</strong> only when you need the additional settings.</li>
+<li>Review <strong>Resources</strong> and its <strong>Export Mode</strong>. For a first small project, start with <strong>Export all resources in the project</strong>.</li>
+<li>Read the errors and warnings shown in the dialog. If templates are missing, finish the template prerequisite before expecting Export Project to succeed.</li>
+</ol>
+<p>The Resources section also supports exporting selected scenes and dependencies, selected resources and dependencies, or all resources except those excluded. Its include and exclude filters handle additional files and folders. Include only files the game needs; project notes and local build output do not need to become game data.</p>
+<p>The editor saves preset configuration to <code>export_presets.cfg</code>. Export credentials, when configured, are stored separately in <code>.orblit/export_credentials.cfg</code>. Share the preset with the project when appropriate and keep credentials out of a public example or bug-report archive. See <a href="team-workflow.html">team workflow</a> for project sharing.</p>
+
+<h2 id="install-a-compatible-template-package">Install a compatible template package<a class="heading-link" href="#install-a-compatible-template-package" aria-label="Link to Install a compatible template package">#</a></h2>
+<p>When templates are missing, the export dialog offers <strong>Manage Export Templates</strong>. The native manager includes a button whose tooltip reads <strong>Install from a TPZ file.</strong> It opens <strong>Select Template File</strong> for a <code>.tpz</code> package.</p>
+<ol>
+<li>Obtain a template package explicitly matching the UGN editor version and intended target. Preview 1 does not bundle such a validated package.</li>
+<li>Open Manage Export Templates and use the TPZ installation control.</li>
+<li>Select the matching package and allow the manager to install it.</li>
+<li>Return to the preset and read its validation messages again. Resolve any remaining platform, architecture, or configuration errors.</li>
+</ol>
+<p>The manager has online download controls in source, but this documentation does not establish a successful matching online download for Preview 1. If the service has no templates for the editor version, the native error directs you to install a TPZ through Manage Export Templates. Preserve that complete message and the editor version when reporting the missing package.</p>
+<p>Building templates from source is a separate developer task that requires the platform compiler/toolchain and matching build options. Until that UGN workflow is published and validated, treat it as experimental. Record the source revision, build arguments, template files, and external launch result before describing it as supported.</p>
+
+<h2 id="choose-the-export-operation">Choose the export operation<a class="heading-link" href="#choose-the-export-operation" aria-label="Link to Choose the export operation">#</a></h2>
+<div class="table-scroll"><table><thead><tr><th>Control</th><th>Result and prerequisite</th></tr></thead><tbody>
+<tr><td><strong>Export Project…</strong></td><td>Creates a platform executable and project data for the selected preset, subject to valid templates and settings.</td></tr>
+<tr><td><strong>Export PCK/ZIP…</strong></td><td>Packages project resources. It does not produce a standalone playable executable. The native file picker offers ZIP and the engine’s <code>.opack</code> project-pack format.</td></tr>
+<tr><td><strong>Export All…</strong></td><td>Runs configured presets using the chosen Debug or Release mode. Every preset needs an export path for the combined operation.</td></tr>
+<tr><td><strong>Export With Debug</strong></td><td>Selects a debug export in the save dialog. Use it for diagnosis when the required templates are available.</td></tr>
+</tbody></table></div>
+<p>A data pack is useful to a runtime that knows how to load it. Choosing the pack button does not bypass the need for a runtime when you want to share a playable game.</p>
+<p>The exact output depends on the platform and preset. Project data can be separate or embedded, and native components may require additional files. Keep and distribute the complete verified output. Do not assume that copying only the <code>.exe</code> is sufficient.</p>
+
+<h2 id="validate-an-exported-game">Validate an exported game<a class="heading-link" href="#validate-an-exported-game" aria-label="Link to Validate an exported game">#</a></h2>
+<p>Once matching templates are available, the export test begins after the files have been generated. A successful dialog alone does not establish that another person can play the game.</p>
+<ol>
+<li>Export into an empty output folder, using a known preset and Debug or Release setting.</li>
+<li>Record the engine version, template version, target architecture, renderer, preset name, and output file list.</li>
+<li>Close the editor and start the exported game directly from its output folder.</li>
+<li>Check the starting scene, keyboard and any configured gamepad input, assets, audio, menus, collisions, scene changes, and saved settings used by the project.</li>
+<li>Move or copy the complete output folder to another location and launch it again, checking that it does not depend on the editor project’s location.</li>
+<li>If you intend to distribute it, test on another suitable Windows machine with the intended graphics requirements.</li>
+<li>Keep the export log, observed results, and checksums with the release candidate. Package the complete output and required credits after these checks pass.</li>
+</ol>
+<p>Check the terms for any third-party assets or code included in the game and provide the required credits or notices. Exporting a resource does not change the permission under which you received it.</p>
+
+<h2 id="command-line-export-prerequisites">Command-line export prerequisites<a class="heading-link" href="#command-line-export-prerequisites" aria-label="Link to Command-line export prerequisites">#</a></h2>
+<p>The engine’s command-line interface includes <code>--headless</code>, <code>--path</code>, <code>--export-release</code>, and <code>--export-debug</code>. Command-line export still needs a saved preset and matching templates. It is a way to repeat a working configuration, not a replacement for those prerequisites.</p>
+<p>After a compatible setup has been validated, a PowerShell command using the preview package’s console executable would have this form. Replace the paths and keep the preset name identical to the name saved in the editor:</p>
+<pre><code>.\UGN-Engine.console.exe --headless --path &quot;C:\UGN\Projects\MyGame&quot; --export-release &quot;Windows Desktop&quot; &quot;C:\UGN\Builds\MyGame.exe&quot;</code></pre>
+<p>Use <code>--export-debug</code> for the corresponding debug operation. This command is shown as syntax for a future compatible setup; it has not been run as a successful Preview 1 standalone export.</p>
+
+<h2 id="resolve-an-export-problem">Resolve an export problem<a class="heading-link" href="#resolve-an-export-problem" aria-label="Link to Resolve an export problem">#</a></h2>
+<div class="table-scroll"><table><thead><tr><th>Symptom</th><th>Next check</th></tr></thead><tbody>
+<tr><td>Missing export templates</td><td>Confirm an explicitly compatible UGN template package exists and is installed for the editor version.</td></tr>
+<tr><td>No templates online for this version</td><td>Preserve the full error. The TPZ installation path still requires a compatible package.</td></tr>
+<tr><td>Architecture mismatch</td><td>Compare the preset architecture and the selected template/custom executable.</td></tr>
+<tr><td>Only a pack or ZIP appears</td><td>Check whether you chose Export PCK/ZIP rather than Export Project.</td></tr>
+<tr><td>A dynamically loaded scene or asset is missing</td><td>Review Resources, inclusion filters, path spelling, and the export mode.</td></tr>
+<tr><td>The game starts in the wrong scene</td><td>Check the project’s main scene and repeat the F5 test before exporting again.</td></tr>
+<tr><td>The output runs only beside the project</td><td>Check for external file dependencies and copy the complete output, including required companion files.</td></tr>
+<tr><td>Export All is unavailable</td><td>Give every configured preset an export path and resolve its validation errors.</td></tr>
+</tbody></table></div>
+<p>Include the preset’s relevant settings, version information, full error text, and reproduction steps in a report. Separate a missing prerequisite from a runtime failure after export so the next person can reproduce the same stage. Continue with <a href="troubleshooting.html">Troubleshooting</a> for editor and renderer failures.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/export/project_export.cpp">export UI, resource modes, and button tooltips</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/export/export_template_manager.cpp">template installation and download errors</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/export/editor_export.cpp">preset persistence</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/platform/windows/export/export_plugin.cpp">Windows template checks</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/startup/main.cpp">command-line export options</a>. These links are pinned to Preview 1’s release source; standalone export remains unvalidated.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="input-playtesting.html"><span>Previous guide</span><strong>Input &amp; playtesting </strong></a><a href="team-workflow.html"><span>Next guide</span><strong>Working as a team →</strong></a></nav></footer>
+</article>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+</main>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#understand-the-preview-s-export-status">Understand the preview’s export status</a></li><li><a href="#prepare-the-project-for-an-export-preset">Prepare the project for an export preset</a></li><li><a href="#create-a-windows-preset">Create a Windows preset</a></li><li><a href="#install-a-compatible-template-package">Install a compatible template package</a></li><li><a href="#choose-the-export-operation">Choose the export operation</a></li><li><a href="#validate-an-exported-game">Validate an exported game</a></li><li><a href="#command-line-export-prerequisites">Command-line export prerequisites</a></li><li><a href="#resolve-an-export-problem">Resolve an export problem</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+</div>
+<dialog class="search-dialog" aria-labelledby="search-title">
+<div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>
+<label class="search-label" for="wiki-search">Find a topic, tool, shortcut, or problem</label>
+<input id="wiki-search" type="search" placeholder="Try: first project, collision, F5…" autocomplete="off" spellcheck="false">
+<p id="search-status" class="search-status" role="status" aria-live="polite">Start typing to search all guides.</p>
+<ul class="search-results" id="search-results"></ul>
+<div class="search-hint">Search stays in your browser. <a href="index.html#browse-the-manual">Browse all topics</a></div>
+</dialog>
+</body>
+</html>

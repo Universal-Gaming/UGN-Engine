@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d1b">
+<title>Import &amp; organize assets · UGN Editor Wiki</title>
+<meta name="description" content="Bring images, models, sounds, and fonts into a project and manage their import settings.">
+<link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/docs/assets.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Import &amp; organize assets · UGN Editor Wiki">
+<meta property="og:description" content="Bring images, models, sounds, and fonts into a project and manage their import settings.">
+<meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/docs/assets.html">
+<meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Import & organize assets", "description": "Bring images, models, sounds, and fonts into a project and manage their import settings.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/assets.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to guide</a>
+<header class="wiki-header">
+<a class="wiki-brand" href="../" aria-label="UGN Editor home"><img src="../favicon.svg" width="32" height="32" alt=""><strong>UGN<span>EDITOR</span></strong></a>
+<a class="wiki-name" href="index.html">Wiki</a>
+<button class="search-open" type="button" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search the wiki</span><kbd>Ctrl K</kbd></button>
+<nav aria-label="Website"><a class="home-link" href="../">Editor</a><a class="download-link" href="../#downloads">Download <span aria-hidden="true">↗</span></a></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">Topics <span aria-hidden="true">☰</span></button>
+</header>
+<div class="wiki-layout">
+<aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
+<li><a href="index.html">UGN Editor Wiki</a></li>
+<li><a href="installation.html">Download &amp; install</a></li>
+<li><a href="projects.html">Create &amp; manage projects</a></li>
+<li><a href="workspace.html">Meet the editor</a></li>
+</ul></section>
+<section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="first-3d-project.html">Your first 3D project</a></li>
+<li><a href="first-2d-scene.html">Your first 2D scene</a></li>
+<li><a href="scenes.html">Scenes &amp; entities</a></li>
+</ul></section>
+<section class="nav-group"><h2>Create &amp; design</h2><ul>
+<li><a href="assets.html" aria-current="page">Import &amp; organize assets</a></li>
+<li><a href="materials-lighting.html">Materials, cameras &amp; lighting</a></li>
+<li><a href="physics.html">Physics &amp; collisions</a></li>
+<li><a href="animation-audio.html">Animation &amp; audio</a></li>
+<li><a href="user-interface.html">Build a user interface</a></li>
+</ul></section>
+<section class="nav-group"><h2>Add behavior</h2><ul>
+<li><a href="graph-scripting.html">Graph scripting</a></li>
+<li><a href="input-playtesting.html">Input &amp; playtesting</a></li>
+</ul></section>
+<section class="nav-group"><h2>Share &amp; maintain</h2><ul>
+<li><a href="exporting.html">Exporting games</a></li>
+<li><a href="team-workflow.html">Working as a team</a></li>
+</ul></section>
+<section class="nav-group"><h2>Reference</h2><ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="reference.html">Files, versions &amp; reference</a></li>
+</ul></section></nav>
+<a class="sidebar-help" href="team-workflow.html#report-a-problem">Help improve the editor <span aria-hidden="true">↗</span></a>
+</aside>
+<main class="wiki-main" id="main">
+<div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Create &amp; design</span></div>
+<article>
+<header class="article-header"><p class="eyebrow">Create &amp; design</p><h1>Import &amp; organize assets</h1><p class="article-description">Bring images, models, sounds, and fonts into a project and manage their import settings.</p><div class="article-meta"><span>Preview 1 guide</span><span>4 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<div class="article-content"><p><code>res://</code> means the project's root folder. A path such as <code>res://assets/crate.glb</code> refers to <code>assets/crate.glb</code> inside that project, not a remote download. Imported source assets and engine resources have different roles: a PNG is source imagery; a material resource can reference the texture imported from that image.</p>
+<h2 id="add-an-asset">Add an asset<a class="heading-link" href="#add-an-asset" aria-label="Link to Add an asset">#</a></h2>
+<ol>
+<li>Create a folder such as <code>assets</code> inside the project. FileSystem's context menu supports <strong>Create New → Folder…</strong>.</li>
+<li>Copy the source asset into that folder using the operating system's file manager.</li>
+<li>Return to UGN and let the project filesystem scan and import it.</li>
+<li>Select the asset in FileSystem. Use the <strong>Import</strong> dock when you need import options.</li>
+<li>Click <strong>Reimport</strong> after changing those options.</li>
+</ol>
+<p>The Import dock warns that changing the selected resource before clicking Reimport discards pending import-option changes. Apply the settings before moving on.</p>
+<h2 id="common-asset-types">Common asset types<a class="heading-link" href="#common-asset-types" aria-label="Link to Common asset types">#</a></h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Asset</th><th scope="col">Use in the editor</th></tr></thead><tbody>
+<tr><td>PNG, JPEG, SVG and other enabled image formats</td><td>Assign the imported texture to Sprite2D, TextureRect, or a material texture slot</td></tr>
+<tr><td>glTF <code>.gltf</code> / <code>.glb</code></td><td>Import a model scene, including supported materials and animation data</td></tr>
+<tr><td><code>.fbx</code></td><td>Import a model through the FBX importer available in the build</td></tr>
+<tr><td><code>.obj</code></td><td>Import static geometry; use a richer format for rigs and animation</td></tr>
+<tr><td><code>.wav</code>, <code>.ogg</code>, <code>.mp3</code></td><td>Assign an AudioStream to an audio player</td></tr>
+<tr><td><code>.ttf</code>, <code>.otf</code> and other enabled font formats</td><td>Assign an imported FontFile through a UI theme or a control’s font override</td></tr>
+<tr><td><code>.oscn</code></td><td>Editable scene / prefab resource</td></tr>
+<tr><td><code>.ograph</code></td><td>Graph script</td></tr>
+<tr><td><code>.ores</code></td><td>Text engine resource, such as a saved material or audio bus layout</td></tr>
+<tr><td><code>.oresb</code></td><td>Binary engine resource</td></tr>
+</tbody></table></div>
+<p>Format support depends on the modules included in the build. The UGN source includes glTF, FBX, OBJ, WAV, Vorbis, and MP3 import/playback paths; test the exact asset in the preview before assuming all of an authoring application's features will transfer.</p>
+<h2 id="place-a-model">Place a model<a class="heading-link" href="#place-a-model" aria-label="Link to Place a model">#</a></h2>
+<p>Use <strong>Instantiate Child Scene…</strong> for a model imported as a scene. Select a parent first, choose the model, then adjust the new instance's transform. For extensive scene-level edits, make an inherited <code>.oscn</code> scene. If an imported model is unexpectedly small or large, compare its authoring units and import scale rather than applying arbitrary scaling throughout its descendants.</p>
+<p>Use the Import dock's <strong>Advanced…</strong> action for scene import options when it is available. Keep source model changes in the modeling application, and use reimport for a repeatable result.</p>
+<h2 id="move-and-rename-assets">Move and rename assets<a class="heading-link" href="#move-and-rename-assets" aria-label="Link to Move and rename assets">#</a></h2>
+<p>Use FileSystem's <strong>Rename…</strong> and move operations once assets are referenced by a project. Its implementation moves the corresponding import settings and updates resource paths. Moving files outside the editor can leave references unresolved until you repair or reload them.</p>
+<h2 id="keep-resources-reusable">Keep resources reusable<a class="heading-link" href="#keep-resources-reusable" aria-label="Link to Keep resources reusable">#</a></h2>
+<p>Use the resource dropdown's Save/Save As functionality to place a reusable material or other resource in a deliberate location. For example, <code>res://materials/paint_blue.ores</code> can be assigned to several mesh instances. Use Make Unique only for deliberate variation; shared resources are useful when a single edit should update a group of objects.</p>
+<h2 id="import-a-font-for-your-ui">Import a font for your UI<a class="heading-link" href="#import-a-font-for-your-ui" aria-label="Link to Import a font for your UI">#</a></h2>
+<p>Copy a font file such as <code>.ttf</code> or <code>.otf</code> into a <code>fonts</code> folder and let it import. Select the asset and use Import to adjust font-rendering settings, then click Reimport to apply them. The dynamic-font importer also recognizes collections, WOFF/WOFF2, and Type 1 formats when the build supports them.</p>
+<p>Select a Label or other Control and assign the font through its font theme override, or put the font in a shared Theme resource for a consistent interface. Adjust font size through the theme's font-size setting rather than stretching text with the entity's Scale. Test the actual characters and languages your game needs.</p>
+<p>Apply imported images to <a href="materials-lighting.html#create-a-material">materials</a>, imported sounds to <a href="animation-audio.html#play-a-sound-when-a-scene-starts">audio players</a>, and fonts to <a href="user-interface.html">UI controls</a>.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/docks/filesystem_dock.cpp">filesystem_dock.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/docks/import_dock.cpp">import_dock.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/scene/resources/resource_format_text.cpp">resource_format_text.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/modules/model_formats/gltf/editor/editor_scene_importer_gltf.cpp">editor_scene_importer_gltf.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/modules/model_formats/fbx/editor/editor_scene_importer_ufbx.cpp">editor_scene_importer_ufbx.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/import/resource_importer_dynamic_font.cpp">resource_importer_dynamic_font.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/FontFile.xml">FontFile.xml</a>. Source references are pinned to the Windows preview. See <a href="reference.html#what-has-been-verified">verification scope</a>.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="scenes.html"><span>Previous guide</span><strong>Scenes &amp; entities </strong></a><a href="materials-lighting.html"><span>Next guide</span><strong>Materials, cameras &amp; lighting →</strong></a></nav></footer>
+</article>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+</main>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#add-an-asset">Add an asset</a></li><li><a href="#common-asset-types">Common asset types</a></li><li><a href="#place-a-model">Place a model</a></li><li><a href="#move-and-rename-assets">Move and rename assets</a></li><li><a href="#keep-resources-reusable">Keep resources reusable</a></li><li><a href="#import-a-font-for-your-ui">Import a font for your UI</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+</div>
+<dialog class="search-dialog" aria-labelledby="search-title">
+<div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>
+<label class="search-label" for="wiki-search">Find a topic, tool, shortcut, or problem</label>
+<input id="wiki-search" type="search" placeholder="Try: first project, collision, F5…" autocomplete="off" spellcheck="false">
+<p id="search-status" class="search-status" role="status" aria-live="polite">Start typing to search all guides.</p>
+<ul class="search-results" id="search-results"></ul>
+<div class="search-hint">Search stays in your browser. <a href="index.html#browse-the-manual">Browse all topics</a></div>
+</dialog>
+</body>
+</html>

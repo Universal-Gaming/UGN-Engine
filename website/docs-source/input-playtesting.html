@@ -1,0 +1,88 @@
+<h2>Make an action describe an intention</h2>
+<p>An input action names something the player wants to do, such as <code>interact</code>, <code>jump</code>, or <code>move_left</code>. Keyboard keys, mouse buttons, or gamepad events can trigger that name. Your graph reads the action, so changing a binding does not require rebuilding the behavior.</p>
+<p>This chapter follows the native Preview 1 editor. Use it with the <a href="first-3d-project.html">Third person lesson</a> or the downloadable <a href="graph-scripting.html#count-input-presses">press counter graph</a>. The instructions are reviewed against source; the checks below are for you to perform in the running editor.</p>
+
+<h2>Add your own action</h2>
+<ol>
+<li>Open <strong>Project &gt; Project Settings…</strong>, or press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>,</kbd>.</li>
+<li>Select <strong>Input Map</strong>.</li>
+<li>Enter <code>interact</code> in <strong>Add New Action</strong>, then choose <strong>Add</strong>. Use the same lowercase spelling in the graph.</li>
+<li>On the new action’s row, choose the plus button. Its tooltip is <strong>Add Event</strong>.</li>
+<li>Use the event listener to press E, or find the key with <strong>Filter Inputs</strong> and the manual keyboard list.</li>
+<li>Choose the intended key interpretation, then confirm the event. For a physical gameplay position, use <strong>Physical Keycode (Position on US QWERTY Keyboard)</strong>.</li>
+<li>Close Project Settings. The editor queues input-map changes for saving into <code>project.orblit</code>.</li>
+<li>Open the press counter graph. Use the Input Action step’s <code>...</code> name picker to select <code>interact</code>, save the graph, run the scene, and press E. Check that the count advances once per press.</li>
+</ol>
+<p>The event editor also offers <strong>Keycode (Latin Equivalent)</strong> and <strong>Key Label (Unicode, Case-Insensitive)</strong>. These interpretations serve different keyboard-layout needs. Choose deliberately: a movement key’s physical position and the character printed on that key are different concepts.</p>
+<p>Add another event to the same action when two keys or devices should perform the same behavior. Use the event row’s edit and remove controls to revise a binding. Action names are case-sensitive: <code>interact</code> and <code>Interact</code> are different names. Creating a name without adding an event gives the action nothing to listen for.</p>
+
+<h2>Inspect the built-in and template actions</h2>
+<p>Enable <strong>Show Built-in Actions</strong> in Input Map to inspect the editor’s default UI actions. The graph samples use these defaults to keep the first setup small. Dedicated gameplay names become clearer when a project also has menus.</p>
+<div class="table-scroll"><table><thead><tr><th>Action</th><th>Default keyboard binding</th><th>Use in the examples</th></tr></thead><tbody>
+<tr><td><code>ui_accept</code></td><td>Enter, keypad Enter, Space</td><td>Increment the press counter.</td></tr>
+<tr><td><code>ui_cancel</code></td><td>Escape</td><td>A conventional cancel action; behavior still needs to read it.</td></tr>
+<tr><td><code>ui_left</code>, <code>ui_right</code></td><td>Left and Right Arrow</td><td>Horizontal 2D movement.</td></tr>
+<tr><td><code>ui_up</code>, <code>ui_down</code></td><td>Up and Down Arrow</td><td>Vertical 2D movement.</td></tr>
+<tr><td><code>ui_focus_next</code>, <code>ui_focus_prev</code></td><td>Tab, Shift+Tab</td><td>Move focus between interface controls.</td></tr>
+</tbody></table></div>
+<p>The four built-in direction actions also contain D-pad and left-stick events. That does not mean every project’s own movement actions include gamepad bindings.</p>
+<p>The First person and Third person templates create <code>move_forward</code>, <code>move_back</code>, <code>move_left</code>, <code>move_right</code>, <code>jump</code>, <code>sprint</code>, and <code>crouch</code>. Their keyboard bindings are W/S/A/D plus arrows, Space, Shift, and C respectively. Their declared action deadzone is <code>0.2</code>. A deadzone filters small analog-stick movements near neutral; it is not a delay before a keyboard key responds.</p>
+<p>To configure a controller, add the appropriate gamepad events to the project’s named actions and test each axis and button. Select the intended device in the event editor when a binding should apply to a particular device. Verify neutral, full movement, diagonal movement, and release as separate checks.</p>
+
+<h2>Choose held or newly pressed input</h2>
+<div class="table-scroll"><table><thead><tr><th>Read</th><th>Meaning</th><th>Useful behavior</th></tr></thead><tbody>
+<tr><td>Pressed</td><td>The action is held now.</td><td>Continue walking or sprinting.</td></tr>
+<tr><td>Just pressed</td><td>The action became pressed during this frame or physics tick.</td><td>Count one interaction or request one jump.</td></tr>
+<tr><td>Just released</td><td>The action became released during this frame or physics tick.</td><td>Finish a held action.</td></tr>
+<tr><td>Get axis</td><td>Combine a negative and positive action into one value.</td><td>Horizontal movement.</td></tr>
+<tr><td>Get vector</td><td>Combine four directions into a vector whose length is limited to one.</td><td>2D movement without faster diagonal travel.</td></tr>
+</tbody></table></div>
+<p>A callback such as <code>_frame</code> runs repeatedly. Reading Pressed there and increasing a number will increase it on every frame while the key is held. The supplied counter graph uses <code>just_pressed</code> to count one press. Change it to <code>pressed</code> briefly to observe the difference, then restore it.</p>
+<p>In Preview 1, a newly added Input Action step does not necessarily expose a State field. The supplied starter already stores that parameter; a missing State defaults to <code>pressed</code> in the runtime. Keep the starter’s parameter while following the lesson. See <a href="graph-scripting.html">Graph scripting</a> for the native graph creation limitations.</p>
+
+<h2>Run the scene you intend to test</h2>
+<p>The Play menu distinguishes <strong>Play main scene</strong>, <strong>Play current scene</strong>, and <strong>Play custom scene…</strong>. Use the main scene to check the project’s real starting point. Use the current scene to isolate a level or component while building it.</p>
+<div class="table-scroll"><table><thead><tr><th>Task</th><th>Windows/Linux default</th></tr></thead><tbody>
+<tr><td>Run the project’s main scene</td><td>F5</td></tr>
+<tr><td>Run the current scene</td><td>F6</td></tr>
+<tr><td>Run a selected scene</td><td>Ctrl+Shift+F5</td></tr>
+<tr><td>Pause the running project for debugging</td><td>F7</td></tr>
+<tr><td>Stop the running project</td><td>F8</td></tr>
+<tr><td>Save the scene</td><td>Ctrl+S</td></tr>
+<tr><td>Save the active script or graph</td><td>Ctrl+Alt+S</td></tr>
+<tr><td>Save all scripts</td><td>Shift+Alt+S</td></tr>
+<tr><td>Toggle Output</td><td>Alt+O</td></tr>
+<tr><td>Toggle Debugger</td><td>Alt+D</td></tr>
+</tbody></table></div>
+<p>If F5 opens a different scene from the one you are editing, inspect the project’s main-scene setting or use F6 for a focused check. The built-in project templates set <code>application/run/main_scene</code> to <code>res://main.oscn</code>. A scene that depends on objects created by another scene may need to be tested through the main scene.</p>
+<p>The game can appear in a game view or its own window, depending on platform and editor configuration. Focus that surface before using gameplay keys. To stop, return to the editor and press F8 or use its Stop control.</p>
+<p>The source supplies different macOS play defaults: Cmd+B for main scene, Cmd+R for current scene, Cmd+Shift+R for a selected scene, Ctrl+Cmd+Y for pause, and Cmd+period for stop. The published preview is Windows-only; these are source-reference mappings. Use the shortcut shown by your build’s menu if keys have been customized. More editing controls are in <a href="shortcuts.html">Shortcuts</a>.</p>
+
+<h2>Use a repeatable test loop</h2>
+<ol>
+<li>Save the active graph or script, then save the scene. Confirm that resource changes and input mappings have been saved as well.</li>
+<li>Start the intended scene and focus the game.</li>
+<li>Perform one specific action, such as pressing E once, walking into a wall, or opening a menu.</li>
+<li>Compare the visible result with the expected result. Read Output and any relevant errors.</li>
+<li>Stop the game. Change one setting or connection and repeat the same check.</li>
+<li>When the result is satisfactory, close and reopen the project and test again. This checks the saved project rather than only the current editing session.</li>
+</ol>
+<p>Keep a short record of the scene, change, and observed result when a behavior is difficult to reproduce. Runtime movement is temporary state; it does not replace saving the scene’s edited positions and properties.</p>
+<p>For graphs, open <strong>Problems</strong> in the icon rail. Selecting a problem reveals its function and step. Add a Print at the start of the relevant flow, then after the operation under investigation. Connect the value you want to inspect to Print’s text input. Remove excessive frame-by-frame output when the issue is understood.</p>
+<div class="callout preview"><span class="callout-title">Graph debugging in this preview</span><p>The native graph canvas does not expose the complete breakpoint and paused-step workflow shown in older upstream graph tutorials. F7 is the general pause control; its presence does not establish a working F9 graph breakpoint workflow. Use Problems, Output, and small reproducible examples.</p></div>
+
+<h2>When input does not work</h2>
+<div class="table-scroll"><table><thead><tr><th>Symptom</th><th>Check next</th></tr></thead><tbody>
+<tr><td>No keys reach the game</td><td>Focus the game view/window and confirm it is running rather than paused.</td></tr>
+<tr><td>One action never responds</td><td>Check its exact name, assigned events, device choice, and the name read by the graph.</td></tr>
+<tr><td>One press is counted many times</td><td>Use <code>just_pressed</code> for one increment; inspect whether multiple graph instances are attached.</td></tr>
+<tr><td>The template character ignores all movement</td><td>Check the Input entity’s Controller reference and every required action name.</td></tr>
+<tr><td>Mouse movement does not turn the camera</td><td>Check mouse capture. The supplied movement templates do not install capture/release behavior.</td></tr>
+<tr><td>A gamepad does not move the template character</td><td>Add gamepad events to its project movement actions; the template declares keyboard bindings.</td></tr>
+<tr><td>Graph output is absent</td><td>Check attachment, the running scene, the preserved Event step, connected flow, and Problems.</td></tr>
+<tr><td>A new scene runs correctly only with F6</td><td>Set or inspect the project’s main scene before relying on F5.</td></tr>
+</tbody></table></div>
+<p><strong>DeviceSampler requires all six movement/jump/sprint actions to exist.</strong> Its configured left, right, forward, back, jump, and sprint names must all resolve before it pushes input. Crouch and first-person lean actions are optional. Restore a deleted required name even if you are currently testing a different key.</p>
+<p>DeviceSampler accepts mouse motion only while Input’s mouse mode is Captured. A fresh First person or Third person template does not add a script to capture the pointer or release it with Escape. Keyboard movement is the first check. A capture behavior should deliberately provide a route back to Visible mode; this guide does not claim a runtime-tested capture/release graph.</p>
+<p>If the problem remains, keep the exact error text and a minimal project. Include your UGN version, operating system, renderer, relevant hardware, reproduction steps, expected behavior, and observed behavior. Continue with <a href="troubleshooting.html">Troubleshooting</a> and <a href="team-workflow.html">Working with a team</a>.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/settings/action_map_editor.cpp">Input Map controls</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/settings/input_event_configuration_dialog.cpp">event configuration</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/core/input/input_map.cpp">built-in actions</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/run/editor_run_bar.cpp">play controls</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/script/script_editor_plugin.cpp">script saving</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/modules/world/controllers/device_sampler.cpp">DeviceSampler requirements</a>. These links are pinned to Preview 1’s release source.</p>

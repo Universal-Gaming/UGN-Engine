@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d1b">
+<title>Meet the editor · UGN Editor Wiki</title>
+<meta name="description" content="Find your way around the scene tree, viewport, FileSystem, Inspector, and bottom panels.">
+<link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/docs/workspace.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Meet the editor · UGN Editor Wiki">
+<meta property="og:description" content="Find your way around the scene tree, viewport, FileSystem, Inspector, and bottom panels.">
+<meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/docs/workspace.html">
+<meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Meet the editor", "description": "Find your way around the scene tree, viewport, FileSystem, Inspector, and bottom panels.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/workspace.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to guide</a>
+<header class="wiki-header">
+<a class="wiki-brand" href="../" aria-label="UGN Editor home"><img src="../favicon.svg" width="32" height="32" alt=""><strong>UGN<span>EDITOR</span></strong></a>
+<a class="wiki-name" href="index.html">Wiki</a>
+<button class="search-open" type="button" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search the wiki</span><kbd>Ctrl K</kbd></button>
+<nav aria-label="Website"><a class="home-link" href="../">Editor</a><a class="download-link" href="../#downloads">Download <span aria-hidden="true">↗</span></a></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">Topics <span aria-hidden="true">☰</span></button>
+</header>
+<div class="wiki-layout">
+<aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
+<li><a href="index.html">UGN Editor Wiki</a></li>
+<li><a href="installation.html">Download &amp; install</a></li>
+<li><a href="projects.html">Create &amp; manage projects</a></li>
+<li><a href="workspace.html" aria-current="page">Meet the editor</a></li>
+</ul></section>
+<section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="first-3d-project.html">Your first 3D project</a></li>
+<li><a href="first-2d-scene.html">Your first 2D scene</a></li>
+<li><a href="scenes.html">Scenes &amp; entities</a></li>
+</ul></section>
+<section class="nav-group"><h2>Create &amp; design</h2><ul>
+<li><a href="assets.html">Import &amp; organize assets</a></li>
+<li><a href="materials-lighting.html">Materials, cameras &amp; lighting</a></li>
+<li><a href="physics.html">Physics &amp; collisions</a></li>
+<li><a href="animation-audio.html">Animation &amp; audio</a></li>
+<li><a href="user-interface.html">Build a user interface</a></li>
+</ul></section>
+<section class="nav-group"><h2>Add behavior</h2><ul>
+<li><a href="graph-scripting.html">Graph scripting</a></li>
+<li><a href="input-playtesting.html">Input &amp; playtesting</a></li>
+</ul></section>
+<section class="nav-group"><h2>Share &amp; maintain</h2><ul>
+<li><a href="exporting.html">Exporting games</a></li>
+<li><a href="team-workflow.html">Working as a team</a></li>
+</ul></section>
+<section class="nav-group"><h2>Reference</h2><ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="reference.html">Files, versions &amp; reference</a></li>
+</ul></section></nav>
+<a class="sidebar-help" href="team-workflow.html#report-a-problem">Help improve the editor <span aria-hidden="true">↗</span></a>
+</aside>
+<main class="wiki-main" id="main">
+<div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Start here</span></div>
+<article>
+<header class="article-header"><p class="eyebrow">Start here</p><h1>Meet the editor</h1><p class="article-description">Find your way around the scene tree, viewport, FileSystem, Inspector, and bottom panels.</p><div class="article-meta"><span>Preview 1 guide</span><span>4 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<div class="article-content"><p>The main menu contains <strong>File</strong>, <strong>Edit</strong>, <strong>Project</strong>, <strong>Debug</strong>, <strong>Settings</strong>, and <strong>Help</strong>. The mode switcher changes the middle of the editor between <strong>World</strong>, <strong>Logic</strong>, and <strong>Game</strong>.</p>
+<figure><a href="../assets/editor-workspace.png"><img src="../assets/editor-workspace.png" width="3439" height="1439" alt="UGN World 3D workspace with the Scene and Import tabs at left, FileSystem below, Inspector at right, and a blank 3D viewport" loading="lazy"></a><figcaption>The actual UGN workspace before a root is created. The left panel offers Create Root Node; this is a workspace reference, not the finished result of a tutorial.</figcaption></figure>
+<h2 id="the-main-working-areas">The main working areas<a class="heading-link" href="#the-main-working-areas" aria-label="Link to The main working areas">#</a></h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Area</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><td>World</td><td>Arrange a scene in 2D or 3D; the switcher also supports viewing both</td></tr>
+<tr><td>Logic → Visual</td><td>Build and inspect graph scripts</td></tr>
+<tr><td>Logic → Code</td><td>Edit supported code files and shaders</td></tr>
+<tr><td>Game</td><td>View and control a running game when the selected run configuration supports it</td></tr>
+<tr><td>Scene</td><td>Select entities and organize the scene hierarchy</td></tr>
+<tr><td>FileSystem</td><td>Browse project folders, assets, scenes, and resources under <code>res://</code></td></tr>
+<tr><td>Inspector</td><td>Edit properties of the selected entity or resource</td></tr>
+<tr><td>Import</td><td>Change how an imported source asset becomes an engine resource</td></tr>
+<tr><td>Signals</td><td>Inspect and connect events emitted by an entity</td></tr>
+<tr><td>History</td><td>Inspect the editor's undo history</td></tr>
+<tr><td>Output / Debugger</td><td>Read messages and investigate runtime problems</td></tr>
+<tr><td>Animation / Audio</td><td>Work with animation tracks or the audio bus layout</td></tr>
+</tbody></table></div>
+<p>The Search control in the header opens the editor command palette with <strong>Ctrl+Shift+P</strong>. This is different from this website’s Ctrl+K wiki search.</p>
+<p>Panel placement can change with layouts. Identify a dock by its label rather than assuming a fixed position on every machine. The project browser is named <strong>FileSystem</strong>. It shows files under <code>res://</code>, the project root.</p>
+<h2 id="select-and-inspect">Select and inspect<a class="heading-link" href="#select-and-inspect" aria-label="Link to Select and inspect">#</a></h2>
+<p>Click an entity in the Scene tree, or click its visible geometry in World. Its properties appear in the Inspector. Selecting a resource, such as the mesh inside a <code>MeshInstance3D</code>, changes what the Inspector is editing; the mesh's size and the entity's position are different properties on different objects.</p>
+<p>If an expected setting is missing, check what is selected before searching further. For example, a <code>CollisionShape3D</code> entity has a <strong>Shape</strong> resource slot; its <code>BoxShape3D</code> resource has <strong>Size</strong>. A <code>MeshInstance3D</code> entity has <strong>Mesh</strong>; its <code>BoxMesh</code> resource has its own <strong>Size</strong>.</p>
+<h2 id="add-an-entity">Add an entity<a class="heading-link" href="#add-an-entity" aria-label="Link to Add an entity">#</a></h2>
+<ol>
+<li>Select its intended parent in the Scene tree.</li>
+<li>Press <strong>Ctrl+A</strong>, or use the Scene panel's plus button.</li>
+<li>In <strong>Create New Entity</strong>, search for the exact class name, such as <code>Sprite2D</code>, <code>MeshInstance3D</code>, or <code>CollisionShape3D</code>.</li>
+<li>Select the class and choose <strong>Create</strong>.</li>
+<li>Rename the new entity with <strong>F2</strong> when a meaningful name will make the scene easier to read.</li>
+</ol>
+<p>Class names are the most reliable search terms. The Scene tree can also show friendly descriptions: <code>MeshInstance3D</code> is “Shape you can see,” <code>DirectionalLight3D</code> is “Sun light,” and <code>CSGBox3D</code> is “Block-out box.” Those descriptions do not change the engine class. Use exact class names in the Create dialog when following this wiki.</p>
+<h2 id="save-and-run">Save and run<a class="heading-link" href="#save-and-run" aria-label="Link to Save and run">#</a></h2>
+<p>Use <strong>File → Save Scene</strong> or <strong>Ctrl+S</strong> while working in World. The first save asks for a filename. Use <code>.oscn</code> for an editable scene. <strong>File → Save Scene As…</strong> saves a separate scene file.</p>
+<p><strong>F5</strong> runs the project's main scene. <strong>F6</strong> runs the scene currently being edited. <strong>F8</strong> stops a running game. Use F6 while building a small test scene; use F5 to check the actual project entry point. These are the Windows shortcuts from the UGN source. The upstream <code>Cmd+B</code> and <code>Cmd+.</code> shortcuts are macOS overrides.</p>
+<p>While Logic is active, save commands are routed to the file being edited there. Return to World when you intend to save scene edits, or use the relevant save-all command. Scene and script changes are related, but they are not the same file.</p>
+<p>Use <a href="scenes.html">Scenes &amp; entities</a> to practice organizing the tree and editing transforms. Keep the <a href="shortcuts.html">keyboard shortcut reference</a> nearby while learning.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/widgets/editor_switcher.cpp">editor_switcher.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/editor_node.cpp">editor_node.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/docks/stage_dock.cpp">stage_dock.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/widgets/create_dialog.cpp">create_dialog.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/scene/stage_kind_names.cpp">stage_kind_names.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/run/editor_run_bar.cpp">editor_run_bar.cpp</a>. Source references are pinned to the Windows preview. See <a href="reference.html#what-has-been-verified">verification scope</a>.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="projects.html"><span>Previous guide</span><strong>Create &amp; manage projects </strong></a><a href="first-3d-project.html"><span>Next guide</span><strong>Your first 3D project →</strong></a></nav></footer>
+</article>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+</main>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-main-working-areas">The main working areas</a></li><li><a href="#select-and-inspect">Select and inspect</a></li><li><a href="#add-an-entity">Add an entity</a></li><li><a href="#save-and-run">Save and run</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+</div>
+<dialog class="search-dialog" aria-labelledby="search-title">
+<div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>
+<label class="search-label" for="wiki-search">Find a topic, tool, shortcut, or problem</label>
+<input id="wiki-search" type="search" placeholder="Try: first project, collision, F5…" autocomplete="off" spellcheck="false">
+<p id="search-status" class="search-status" role="status" aria-live="polite">Start typing to search all guides.</p>
+<ul class="search-results" id="search-results"></ul>
+<div class="search-hint">Search stays in your browser. <a href="index.html#browse-the-manual">Browse all topics</a></div>
+</dialog>
+</body>
+</html>

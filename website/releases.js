@@ -55,6 +55,17 @@
 
     const panel = elements.button.closest(".release-panel");
     const notes = document.getElementById("release-notes");
+    const checksum = document.getElementById("release-checksum");
+    const downloadLinks = document.querySelectorAll("[data-preview-download]");
+    const notesLinks = document.querySelectorAll("[data-release-notes]");
+    // Keep the verified published package usable before, during, and after an API failure.
+    const fallback = {
+      ...Object.fromEntries(ids.map((id) => [id, elements[id].textContent])),
+      url: elements.button.href,
+      notesUrl: notes?.href,
+      checksumUrl: checksum?.href,
+    };
+    const fallbackState = panel?.dataset.releaseState || "preview";
     elements.status.setAttribute("role", "status");
     elements.status.setAttribute("aria-live", "polite");
     elements.status.setAttribute("aria-atomic", "true");
@@ -62,16 +73,25 @@
     function render(state, content) {
       panel?.setAttribute("data-release-state", state);
       for (const id of ids) elements[id].textContent = content[id];
+      elements.button.textContent = content.button.replace(/\s*↓\s*$/, "").trim();
+      const arrow = document.createElement("span");
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↓";
+      elements.button.append(arrow);
       elements.button.href = content.url || releasesUrl;
       elements.button.removeAttribute("download");
       if (notes) notes.href = content.notesUrl || releasesUrl;
+      for (const link of downloadLinks) link.href = elements.button.href;
+      for (const link of notesLinks) {
+        link.href = content.notesUrl || releasesUrl;
+        if (link.hasAttribute("data-release-label")) link.textContent = content.version;
+      }
+      if (checksum) {
+        checksum.hidden = !content.checksumUrl;
+        checksum.href = content.checksumUrl || releasesUrl;
+      }
     }
 
-    render("checking", {
-      status: "CHECKING RELEASES", title: "Windows x64 editor", subtitle: "UGN Engine releases",
-      message: "Checking GitHub for a published Windows x64 editor download.",
-      button: "View releases", version: "Checking availability", updated: "Checking GitHub Releases…",
-    });
     panel?.setAttribute("aria-busy", "true");
 
     const controller = new AbortController();
@@ -87,38 +107,38 @@
       const selected = selectRelease(releases);
 
       if (!selected) {
-        render("unavailable", {
-          status: "NO DOWNLOAD YET", title: "Windows preview", subtitle: "UGN Windows editor availability",
-          message: "No matching UGN Windows x64 editor download is published yet. Check Releases for project updates.",
-          button: "View releases", version: "No download published", updated: "Checked GitHub Releases just now",
-        });
+        // A collection response may omit older releases. The pinned download remains valid.
+        render(fallbackState, fallback);
         return;
       }
 
       const { release, asset } = selected;
+      const checksumAsset = release.assets.find((candidate) => candidate
+        && candidate.name === "SHA256SUMS.txt" && candidate.state === "uploaded"
+        && Number.isSafeInteger(candidate.size) && candidate.size > 0);
+      const checksumUrl = checksumAsset && repositoryUrl(checksumAsset.browser_download_url,
+        `/Universal-Gaming/UGN-Engine/releases/download/${release.tag_name}/SHA256SUMS.txt`);
       const published = new Date(Date.parse(release.published_at));
       const date = Number.isNaN(published.getTime()) ? "" : `Published ${published.toLocaleDateString(undefined, {
         year: "numeric", month: "short", day: "numeric",
       })} · `;
-      const size = `${(asset.size / (1024 * 1024)).toFixed(1)} MB`;
+      const size = `${(asset.size / (1024 * 1024)).toFixed(1)} MiB`;
       const extension = asset.name.split(".").pop().toUpperCase();
+      const version = release.tag_name.slice(0, 80).replace(/^ugn-v/, "").replace(/-preview\.(\d+)$/, " Preview $1");
       render(release.prerelease ? "preview" : "available", {
         status: release.prerelease ? "PREVIEW AVAILABLE" : "RELEASE AVAILABLE",
         title: release.prerelease ? "Windows preview" : "Windows editor",
-        subtitle: "Windows x64 · Published on GitHub",
+        subtitle: "Windows x64 · Published editor package",
         message: release.prerelease
-          ? "This is a preview build and may be incomplete. Read the release notes for installation steps and known limitations."
+          ? "The Windows editor preview is available. Read the release notes for installation details and the current testing scope."
           : "A Windows x64 editor release is available. Read the release notes for installation steps and known limitations.",
-        button: `Download Windows ${extension}`, version: release.tag_name.slice(0, 80),
+        button: `Download Windows ${extension} ↓`, version,
         updated: `${date}${size}`, url: asset.url,
         notesUrl: repositoryUrl(release.html_url, `/Universal-Gaming/UGN-Engine/releases/tag/${release.tag_name}`),
+        checksumUrl,
       });
     } catch {
-      render("unknown", {
-        status: "CHECK RELEASES", title: "Windows x64 editor", subtitle: "Release status unavailable",
-        message: "The release check could not finish. Open GitHub Releases to check download availability directly.",
-        button: "Check releases on GitHub", version: "Availability not confirmed", updated: "Automatic check unavailable",
-      });
+      render(fallbackState, fallback);
     } finally {
       clearTimeout(timeout);
       panel?.setAttribute("aria-busy", "false");

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d1b">
+<title>Your first 3D project · UGN Editor Wiki</title>
+<meta name="description" content="Start with a playable template, explore its scene, and change your first level.">
+<link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/docs/first-3d-project.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Your first 3D project · UGN Editor Wiki">
+<meta property="og:description" content="Start with a playable template, explore its scene, and change your first level.">
+<meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/docs/first-3d-project.html">
+<meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Your first 3D project", "description": "Start with a playable template, explore its scene, and change your first level.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/first-3d-project.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to guide</a>
+<header class="wiki-header">
+<a class="wiki-brand" href="../" aria-label="UGN Editor home"><img src="../favicon.svg" width="32" height="32" alt=""><strong>UGN<span>EDITOR</span></strong></a>
+<a class="wiki-name" href="index.html">Wiki</a>
+<button class="search-open" type="button" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search the wiki</span><kbd>Ctrl K</kbd></button>
+<nav aria-label="Website"><a class="home-link" href="../">Editor</a><a class="download-link" href="../#downloads">Download <span aria-hidden="true">↗</span></a></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">Topics <span aria-hidden="true">☰</span></button>
+</header>
+<div class="wiki-layout">
+<aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
+<li><a href="index.html">UGN Editor Wiki</a></li>
+<li><a href="installation.html">Download &amp; install</a></li>
+<li><a href="projects.html">Create &amp; manage projects</a></li>
+<li><a href="workspace.html">Meet the editor</a></li>
+</ul></section>
+<section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="first-3d-project.html" aria-current="page">Your first 3D project</a></li>
+<li><a href="first-2d-scene.html">Your first 2D scene</a></li>
+<li><a href="scenes.html">Scenes &amp; entities</a></li>
+</ul></section>
+<section class="nav-group"><h2>Create &amp; design</h2><ul>
+<li><a href="assets.html">Import &amp; organize assets</a></li>
+<li><a href="materials-lighting.html">Materials, cameras &amp; lighting</a></li>
+<li><a href="physics.html">Physics &amp; collisions</a></li>
+<li><a href="animation-audio.html">Animation &amp; audio</a></li>
+<li><a href="user-interface.html">Build a user interface</a></li>
+</ul></section>
+<section class="nav-group"><h2>Add behavior</h2><ul>
+<li><a href="graph-scripting.html">Graph scripting</a></li>
+<li><a href="input-playtesting.html">Input &amp; playtesting</a></li>
+</ul></section>
+<section class="nav-group"><h2>Share &amp; maintain</h2><ul>
+<li><a href="exporting.html">Exporting games</a></li>
+<li><a href="team-workflow.html">Working as a team</a></li>
+</ul></section>
+<section class="nav-group"><h2>Reference</h2><ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="reference.html">Files, versions &amp; reference</a></li>
+</ul></section></nav>
+<a class="sidebar-help" href="team-workflow.html#report-a-problem">Help improve the editor <span aria-hidden="true">↗</span></a>
+</aside>
+<main class="wiki-main" id="main">
+<div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Build your first game</span></div>
+<article>
+<header class="article-header"><p class="eyebrow">Build your first game</p><h1>Your first 3D project</h1><p class="article-description">Start with a playable template, explore its scene, and change your first level.</p><div class="article-meta"><span>Preview 1 guide</span><span>8 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<div class="article-content"><h2 id="what-you-will-build">What you will build<a class="heading-link" href="#what-you-will-build" aria-label="Link to What you will build">#</a></h2>
+<p>Start with the <strong>Third person</strong> template, move a character through its small level, then change the route and the character’s movement settings. The template provides a useful first project because the character, camera, input sampler, lighting, ground, steps, and wall are already connected.</p>
+<p>By the end, you should be able to identify those parts in the Scene dock, change one property, run the result, and reopen the saved project. This is a movement and level-editing exercise. The steps are checked against Preview 1’s source; record the checks you complete on your own machine.</p>
+<div class="callout"><span class="callout-title">Before you start</span><p>Install the <a href="installation.html">Windows preview</a> and choose a writable project folder. If this is your first visit to the editor, keep <a href="workspace.html">Meet the editor</a> open for the panel names.</p></div>
+
+<h2 id="create-a-third-person-project">Create a Third person project<a class="heading-link" href="#create-a-third-person-project" aria-label="Link to Create a Third person project">#</a></h2>
+<ol>
+<li>Open the project manager and choose <strong>New project</strong>.</li>
+<li>In <strong>Pick a template</strong>, choose <strong>Third person</strong>. Its description is “A character, a camera and a small level.”</li>
+<li>Choose <strong>Next: Details</strong>. Give the project a recognizable name, such as <code>FirstRoute</code>, and choose its folder.</li>
+<li>Choose <strong>Next: Renderer</strong>. Pick a renderer appropriate for the machine. <strong>Compatibility</strong> uses the OpenGL graphics path and is a useful starting point for a small learning project. See <a href="installation.html#choose-a-renderer">renderer guidance</a>.</li>
+<li>Choose <strong>Next: Create</strong>, review the details, then choose <strong>Create project</strong>.</li>
+<li>Open <code>main.oscn</code> from the FileSystem dock if it is not already displayed. Save the scene with <kbd>Ctrl</kbd> + <kbd>S</kbd>.</li>
+</ol>
+<p>The template writes <code>main.oscn</code> and sets <code>res://main.oscn</code> as the project’s main scene. <code>res://</code> means the current project folder, so you do not need to type a Windows drive path in an entity’s resource reference.</p>
+
+<h2 id="run-and-learn-the-controls">Run and learn the controls<a class="heading-link" href="#run-and-learn-the-controls" aria-label="Link to Run and learn the controls">#</a></h2>
+<p>Press <kbd>F5</kbd> to run the main scene. Click or focus the game view or game window before testing the keys. The exact window arrangement depends on the native editor’s game-view settings.</p>
+<div class="table-scroll"><table><thead><tr><th>Action</th><th>Template keyboard binding</th><th>What to check</th></tr></thead><tbody>
+<tr><td>Move forward</td><td>W or Up Arrow</td><td>The character travels forward across the ground.</td></tr>
+<tr><td>Move backward</td><td>S or Down Arrow</td><td>The character travels in the opposite direction.</td></tr>
+<tr><td>Move sideways</td><td>A/D or Left/Right Arrow</td><td>The character moves left and right.</td></tr>
+<tr><td>Jump</td><td>Space</td><td>The character leaves the ground and lands again.</td></tr>
+<tr><td>Sprint</td><td>Hold Shift while moving</td><td>The movement speed increases.</td></tr>
+<tr><td>Crouch</td><td>Hold C</td><td>The controller uses its default held-crouch behavior.</td></tr>
+<tr><td>Stop the test</td><td>F8 from the editor</td><td>The running project stops and you return to editing.</td></tr>
+</tbody></table></div>
+<p>The ground is finite. Keep the first test near the steps and wall so you can check collisions without walking off the edge of the level. If the character does not respond, focus the game first, then follow <a href="input-playtesting.html#when-input-does-not-work">the input checks</a>.</p>
+
+<h2 id="understand-the-scene-you-were-given">Understand the scene you were given<a class="heading-link" href="#understand-the-scene-you-were-given" aria-label="Link to Understand the scene you were given">#</a></h2>
+<p>Stop the game, then expand <code>Player</code> in the Scene dock. The scene separates appearance, collision, input, and movement into different entities. Selecting each one explains which Inspector settings belong to which job.</p>
+<div class="table-scroll"><table><thead><tr><th>Entity</th><th>Class or role</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Main</td><td>Entity3D</td><td>The root of the level.</td></tr>
+<tr><td>Ground, Step low, Step high, Wall</td><td>StaticBody3D</td><td>Solid level pieces. Each has a Mesh visual and a Shape collision child.</td></tr>
+<tr><td>Player</td><td>CharacterBody3D</td><td>The body that moves and collides with the level.</td></tr>
+<tr><td>Player / Shape</td><td>CollisionShape3D</td><td>The capsule used for physical contact.</td></tr>
+<tr><td>Player / Mesh</td><td>MeshInstance3D</td><td>The visible capsule representing the character.</td></tr>
+<tr><td>Player / Controller</td><td>ThirdPersonController3D</td><td>Turns movement intent into character motion.</td></tr>
+<tr><td>Player / Input</td><td>DeviceSampler</td><td>Reads the input actions and forwards them to Controller.</td></tr>
+<tr><td>Player / Boom / Camera</td><td>CameraBoom3D and Camera3D</td><td>Position the camera behind the character.</td></tr>
+<tr><td>Sky and Sun</td><td>WorldEnvironment and DirectionalLight3D</td><td>Provide the environment and directional light.</td></tr>
+</tbody></table></div>
+<p>Keep the relative references intact while learning. Input’s <strong>Controller</strong> path is <code>../Controller</code>. Controller’s <strong>Boom</strong> path is <code>../Boom</code>. The two dots mean “go to the parent”; the remaining name chooses its child. Moving an entity to a different parent can change the meaning of a relative path.</p>
+<p>A visible mesh and a collision shape do different work. Moving only a block’s Mesh child changes where it looks solid while leaving the Shape behind. Select the <strong>StaticBody3D parent</strong> when moving the whole obstacle. The <a href="physics.html">physics guide</a> explains this separation in more detail.</p>
+
+<h2 id="change-the-route">Change the route<a class="heading-link" href="#change-the-route" aria-label="Link to Change the route">#</a></h2>
+<ol>
+<li>Stop play and select <strong>Step low</strong> in the Scene dock.</li>
+<li>In the Inspector, inspect its transform. The generated low step starts at position <code>(6, 0.25, -4)</code>. Its box is <code>(4, 0.5, 4)</code> in size.</li>
+<li>Change only its position X from <code>6</code> to <code>4</code>. Leave the other position values unchanged for this first experiment.</li>
+<li>Save with <kbd>Ctrl</kbd> + <kbd>S</kbd>, then press <kbd>F5</kbd>.</li>
+<li>Walk to the moved step, jump onto it, and try to reach <strong>Step high</strong>. Check whether the new spacing makes the route easier or harder.</li>
+<li>Stop, adjust one position again, save, and repeat. Keep notes if you are comparing a route with another team member.</li>
+</ol>
+<p>To extend the route, select a complete step parent and press <kbd>Ctrl</kbd> + <kbd>D</kbd> to duplicate it. Rename the copy with <kbd>F2</kbd>, then move it using its parent transform. Give it a descriptive name such as <code>Step bridge</code>.</p>
+<p>Duplicated entities can share mesh or shape resources. Before changing the dimensions of only one copy, check whether the resource needs to be made unique. Position changes on the parent are a simpler first edit because they move that instance without changing the underlying shape resource. See <a href="scenes.html">Scenes &amp; entities</a> for reusable scenes and shared resources.</p>
+
+<h2 id="tune-the-character">Tune the character<a class="heading-link" href="#tune-the-character" aria-label="Link to Tune the character">#</a></h2>
+<p>Select <strong>Player / Controller</strong>. Its Inspector exposes movement settings including <strong>Walk Speed</strong>, <strong>Jump Speed</strong>, and <strong>Sprint Scale</strong>. Change one value at a time, save, then test the same stretch of ground.</p>
+<div class="table-scroll"><table><thead><tr><th>Setting</th><th>What it changes</th><th>Useful experiment</th></tr></thead><tbody>
+<tr><td>Walk Speed</td><td>The intended walking speed in meters per second.</td><td>Reduce the current value and compare how long it takes to reach the wall.</td></tr>
+<tr><td>Jump Speed</td><td>The upward speed at the beginning of a jump.</td><td>Change it slightly and check which step can be reached.</td></tr>
+<tr><td>Sprint Scale</td><td>The multiplier applied while sprinting.</td><td>Compare the same route while walking and holding Shift.</td></tr>
+<tr><td>Crouch Toggle</td><td>Whether a press toggles crouch instead of requiring a held input.</td><td>Enable it, then check that a second press returns the character to standing.</td></tr>
+</tbody></table></div>
+<p>Restore the earlier value if a change makes the exercise hard to control. A good movement test uses the same obstacle and camera position each time so the difference is easy to judge.</p>
+
+<h2 id="mouse-look-and-controller-bindings">Mouse look and controller bindings<a class="heading-link" href="#mouse-look-and-controller-bindings" aria-label="Link to Mouse look and controller bindings">#</a></h2>
+<div class="callout preview"><span class="callout-title">Mouse capture is a separate behavior</span><p>Preview 1’s template does not install a mouse-capture or Escape-to-release script. DeviceSampler turns the view from mouse motion only when Input’s mouse mode is <strong>Captured</strong>. Begin with keyboard movement; a stationary view when you move the mouse does not by itself mean the controller is broken.</p></div>
+<p>A complete mouse-look setup needs behavior that captures the mouse when appropriate and deliberately returns it to Visible when the player leaves that mode. The starter template alone does not provide that behavior, and this guide does not claim a tested capture/release graph.</p>
+<p>DeviceSampler can read the right stick of the first gamepad for looking. The template’s movement, jump, and sprint actions are created with keyboard events, however. Add the desired gamepad events in <a href="input-playtesting.html#add-your-own-action">Input Map</a> before expecting a complete controller layout.</p>
+<p>The <strong>First person</strong> template is another useful starting point after this exercise. It uses a first-person controller and a camera under Player, with the same named keyboard actions. It also requires mouse-capture behavior for mouse look.</p>
+
+<h2 id="finish-with-a-save-and-reopen-check">Finish with a save and reopen check<a class="heading-link" href="#finish-with-a-save-and-reopen-check" aria-label="Link to Finish with a save and reopen check">#</a></h2>
+<ol>
+<li>Run the main scene and confirm movement, jumping, wall contact, and your edited step positions.</li>
+<li>Stop play. Save the scene and any scripts you changed.</li>
+<li>Close the project and reopen it from the project manager.</li>
+<li>Confirm that the named steps, transforms, controller settings, and resource references are still present.</li>
+<li>Run again and repeat the same short route.</li>
+</ol>
+<p>You now have a practical project to use while learning <a href="materials-lighting.html">materials and lighting</a>, <a href="graph-scripting.html">graph behavior</a>, and <a href="user-interface.html">user interfaces</a>. Record any failure through <a href="team-workflow.html#report-a-problem">the reporting workflow</a>. Standalone packaging has additional prerequisites described in <a href="exporting.html">Exporting games</a>.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/project_template.cpp">template structure, dimensions, and action bindings</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/new_project_page.cpp">creation-page labels</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/modules/world/controllers/device_sampler.cpp">DeviceSampler behavior</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/modules/world/controllers/body_controller.cpp">controller properties</a>. This lesson is source-reviewed; interactive results should be recorded on the machine used.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="workspace.html"><span>Previous guide</span><strong>Meet the editor </strong></a><a href="first-2d-scene.html"><span>Next guide</span><strong>Your first 2D scene →</strong></a></nav></footer>
+</article>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+</main>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-you-will-build">What you will build</a></li><li><a href="#create-a-third-person-project">Create a Third person project</a></li><li><a href="#run-and-learn-the-controls">Run and learn the controls</a></li><li><a href="#understand-the-scene-you-were-given">Understand the scene you were given</a></li><li><a href="#change-the-route">Change the route</a></li><li><a href="#tune-the-character">Tune the character</a></li><li><a href="#mouse-look-and-controller-bindings">Mouse look and controller bindings</a></li><li><a href="#finish-with-a-save-and-reopen-check">Finish with a save and reopen check</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+</div>
+<dialog class="search-dialog" aria-labelledby="search-title">
+<div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>
+<label class="search-label" for="wiki-search">Find a topic, tool, shortcut, or problem</label>
+<input id="wiki-search" type="search" placeholder="Try: first project, collision, F5…" autocomplete="off" spellcheck="false">
+<p id="search-status" class="search-status" role="status" aria-live="polite">Start typing to search all guides.</p>
+<ul class="search-results" id="search-results"></ul>
+<div class="search-hint">Search stays in your browser. <a href="index.html#browse-the-manual">Browse all topics</a></div>
+</dialog>
+</body>
+</html>
