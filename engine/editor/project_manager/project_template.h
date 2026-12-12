@@ -30,6 +30,8 @@ public:
 	static constexpr const char *SAMPLE_ID = "lantern_cove";
 	static constexpr const char *COSMIC_COLLECTOR_ID = "cosmic_collector";
 	static constexpr const char *ORBITAL_COURSE_ID = "orbital_course";
+	static constexpr const char *NEON_DISTRICT_ID = "neon_district";
+	static constexpr const char *AFTERLIGHT_DISTRICT_ID = "afterlight_district";
 
 	static int get_count();
 	static const Entry &get_entry(int p_index);

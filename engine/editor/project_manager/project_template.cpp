@@ -351,6 +351,8 @@ const Recipe *get_recipes(int &r_count) {
 		{ { ProjectTemplates::SAMPLE_ID, TTRC("Lantern Cove"), TTRC("A harbour at dusk to look around."), "Camera", ProjectTemplates::TONE_WARNING }, LanternCove::build, nullptr },
 		{ { ProjectTemplates::COSMIC_COLLECTOR_ID, TTRC("Cosmic Collector — Simple 2D"), TTRC("Simple 2D learning project: movement, collectibles, scoring, and restart."), "2D", ProjectTemplates::TONE_INFO }, nullptr, nullptr, &UgnStarterTemplates::cosmic_collector },
 		{ { ProjectTemplates::ORBITAL_COURSE_ID, TTRC("Orbital Course — Simple 3D"), TTRC("Simple 3D learning project: camera, movement, jumping, and beacons."), "3D", ProjectTemplates::TONE_ACCENT }, nullptr, nullptr, &UgnStarterTemplates::orbital_course },
+		{ { ProjectTemplates::NEON_DISTRICT_ID, TTRC("Neon District — Advanced 2D (Preview)"), TTRC("Editable neon-city 2D showcase with playable objectives; art in progress."), "2D", ProjectTemplates::TONE_INFO }, nullptr, nullptr, &UgnStarterTemplates::neon_district },
+		{ { ProjectTemplates::AFTERLIGHT_DISTRICT_ID, TTRC("Afterlight District — Advanced 3D (Preview)"), TTRC("Editable city-block 3D showcase with playable objectives; art in progress."), "3D", ProjectTemplates::TONE_ACCENT }, nullptr, nullptr, &UgnStarterTemplates::afterlight_district },
 	};
 	r_count = sizeof(recipes) / sizeof(recipes[0]);
 	return recipes;
