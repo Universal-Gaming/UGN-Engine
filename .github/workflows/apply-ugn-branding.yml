@@ -1,0 +1,99 @@
+name: Apply approved UGN branding
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ugn-branding-source-update
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    name: Apply the reviewed branding bundle
+    if: github.repository == 'Universal-Gaming/UGN-Engine' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the current main branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 20
+
+      # This manual one-time transfer uses the existing repository token.
+      # The fixed archive hash binds it to the source and assets reviewed locally.
+      # No workflow files are modified by the patch, and no force push is used.
+      - name: Verify and apply the exact reviewed source changes
+        env:
+          BUNDLE_SHA256: 981da8690f222513940c4a2f6d81eadefa3a2a450b4213e9cdfbe1feb1e76cea
+        run: |
+          python - <<'PY'
+          import ast
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import tempfile
+          import zipfile
+
+          def run(*args):
+              return subprocess.check_output(args, text=True).strip()
+
+          archive = Path('ugn-branding-bundle.zip')
+          if not archive.is_file():
+              raise SystemExit('The one-time bundle is absent; it may already have been applied.')
+          if hashlib.sha256(archive.read_bytes()).hexdigest() != os.environ['BUNDLE_SHA256']:
+              raise SystemExit('Branding bundle checksum mismatch')
+          with zipfile.ZipFile(archive) as z:
+              if sorted(z.namelist()) != ['manifest.json', 'source.patch']:
+                  raise SystemExit('Unexpected archive entries')
+              manifest = json.loads(z.read('manifest.json'))
+              patch = z.read('source.patch')
+          if hashlib.sha256(patch).hexdigest() != manifest['patch_sha256']:
+              raise SystemExit('Source patch checksum mismatch')
+          if len(manifest['files']) != 100:
+              raise SystemExit('Unexpected number of reviewed files')
+          for name in manifest['files']:
+              path = Path(name)
+              if path.is_absolute() or '..' in path.parts or path.parts[0] not in {'README.md', 'version.py', 'branding', 'dist', 'docs', 'engine', 'website'}:
+                  raise SystemExit(f'Unexpected source path: {name}')
+          subprocess.run(['git', 'merge-base', '--is-ancestor', manifest['base_commit'], 'HEAD'], check=True)
+          with tempfile.TemporaryDirectory() as temporary:
+              patch_file = Path(temporary) / 'source.patch'
+              patch_file.write_bytes(patch)
+              subprocess.run(['git', 'apply', '--check', '--index', '--binary', str(patch_file)], check=True)
+              subprocess.run(['git', 'apply', '--index', '--binary', str(patch_file)], check=True)
+          changed = set(run('git', 'diff', '--cached', '--name-only').splitlines())
+          if changed != set(manifest['files']):
+              raise SystemExit('Staged paths differ from the reviewed manifest')
+          for name, expected in manifest['files'].items():
+              path = Path(name)
+              if expected is None:
+                  if path.exists():
+                      raise SystemExit(f'Removed file still exists: {name}')
+              elif not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                  raise SystemExit(f'File checksum mismatch: {name}')
+              elif path.suffix == '.py':
+                  ast.parse(path.read_text(encoding='utf-8'), filename=name)
+          if hashlib.sha256(Path('branding/ugn-engine-approved.png').read_bytes()).hexdigest() != manifest['master_sha256']:
+              raise SystemExit('Approved master artwork mismatch')
+          if json.loads(Path('website/versions.json').read_text()) != []:
+              raise SystemExit('The first version feed must not claim unpublished releases')
+          subprocess.run(['git', 'diff', '--cached', '--check'], check=True)
+          subprocess.run(['git', 'rm', '--', str(archive)], check=True)
+          subprocess.run(['git', 'config', 'user.name', 'github-actions[bot]'], check=True)
+          subprocess.run(['git', 'config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com'], check=True)
+          subprocess.run(['git', 'commit', '-m', 'feat: apply approved UGN Engine branding and product direction [skip ci]'], check=True)
+          subprocess.run(['git', 'push', 'origin', 'HEAD:main'], check=True)
+          commit = run('git', 'rev-parse', 'HEAD')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write(f'Applied all 100 reviewed files at `{commit}`.\n\n')
+              summary.write('Approved artwork, source hashes, Python syntax, and the empty version feed verified. The transfer bundle was removed after application.\n\n')
+              summary.write('Dispatch UGN Windows Preview and UGN Engine website on main for build and deployment validation.\n')
+          print(f'Published verified branding source: {commit}')
+          PY

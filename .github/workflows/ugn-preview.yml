@@ -1,0 +1,163 @@
+name: UGN Windows Preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      preview_version:
+        description: UGN preview version (separate from the inherited engine version)
+        required: true
+        default: 0.1.0-preview.1
+        type: string
+      publish:
+        description: Publish a public prerelease (enable only after reviewing GUI quality)
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ugn-windows-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    name: Build and check Windows x64 editor
+    runs-on: windows-latest
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONIOENCODING: utf8
+      SCONS_CACHE_MSVC_CONFIG: true
+      UGN_PREVIEW_VERSION: ${{ inputs.preview_version }}
+    outputs:
+      preview-version: ${{ steps.package.outputs.preview-version }}
+      package-name: ${{ steps.package.outputs.package-name }}
+    steps:
+      - name: Check out the requested source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Restore preview build cache
+        uses: ./.github/actions/scons-cache-restore
+        with:
+          cache-name: ugn-windows-x64-preview
+        continue-on-error: true
+
+      - name: Set up SCons
+        uses: ./.github/actions/setup-scons
+        with:
+          python-version: "3.12"
+
+      - name: Validate preview version and UGN source identity
+        run: python ./dist/scripts/ugn_windows_preview.py --check-source
+
+      # Match the upstream release dependencies. A missing dependency fails the
+      # preview instead of silently removing a renderer or accessibility support.
+      - name: Fetch Direct3D 12 dependencies
+        timeout-minutes: 20
+        run: python ./dist/scripts/install_d3d12_sdk_windows.py
+
+      - name: Fetch ANGLE
+        timeout-minutes: 20
+        run: python ./dist/scripts/install_angle.py
+
+      - name: Fetch AccessKit
+        timeout-minutes: 10
+        run: python ./dist/scripts/install_accesskit.py
+
+      - name: Verify required x64 SDK files
+        run: python ./dist/scripts/ugn_windows_preview.py --check-dependencies
+
+      - name: Compile the Windows x64 editor
+        uses: ./.github/actions/scons-build
+        with:
+          platform: windows
+          target: editor
+          build-name: ugn-preview
+          scons-flags: >-
+            arch=x86_64
+            production=yes
+            debug_symbols=no
+            use_static_cpp=yes
+            module_text_system_fallback_enabled=yes
+            windows_subsystem=gui
+            d3d12=yes
+            angle=yes
+            accesskit=yes
+
+      - name: Save preview build cache
+        if: ${{ !cancelled() && env.CACHE_TIMESTAMP != '' }}
+        uses: ./.github/actions/scons-cache-save
+        with:
+          cache-name: ugn-windows-x64-preview
+        continue-on-error: true
+
+      - name: Package and smoke check the renamed editor
+        id: package
+        timeout-minutes: 15
+        run: python ./dist/scripts/ugn_windows_preview.py
+
+      - name: Upload the preview ZIP and headless-check results for review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ugn-windows-preview-${{ github.run_id }}
+          path: |
+            out/ugn-preview/*.zip
+            out/ugn-preview/SHA256SUMS.txt
+            out/ugn-preview/release-notes.md
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+
+      - name: Upload smoke-check logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ugn-windows-smoke-logs-${{ github.run_id }}
+          path: out/ugn-preview/logs/
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 30
+
+  publish:
+    name: Publish the manually requested UGN prerelease
+    if: inputs.publish
+    needs: windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPOSITORY: ${{ github.repository }}
+      SOURCE_COMMIT: ${{ github.sha }}
+      PREVIEW_VERSION: ${{ needs.windows.outputs.preview-version }}
+    steps:
+      - name: Download the checked package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ugn-windows-preview-${{ github.run_id }}
+          path: release
+
+      - name: Verify downloaded package checksum
+        working-directory: release
+        run: sha256sum --check SHA256SUMS.txt
+
+      # The ugn-v prefix deliberately avoids the upstream release.yml v* trigger.
+      # Do not overwrite an existing preview tag or release; use a new version.
+      - name: Create a prerelease for this exact source revision
+        working-directory: release
+        run: |
+          gh release create "ugn-v$PREVIEW_VERSION" ./*.zip ./SHA256SUMS.txt \
+            --repo "$REPOSITORY" \
+            --target "$SOURCE_COMMIT" \
+            --title "UGN Engine $PREVIEW_VERSION — Windows x64 preview" \
+            --notes-file release-notes.md \
+            --prerelease \
+            --latest=false
