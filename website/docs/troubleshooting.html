@@ -15,7 +15,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="wiki.css">
 <script src="wiki.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Troubleshooting", "description": "Work through launch, rendering, import, scene, input, and export problems with useful diagnostics.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/troubleshooting.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Troubleshooting", "description": "Work through launch, rendering, import, scene, input, and export problems with useful diagnostics.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/troubleshooting.html", "inLanguage": "en", "version": "0.1.0-preview.3", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to guide</a>
@@ -28,7 +28,7 @@
 </header>
 <div class="wiki-layout">
 <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
-<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.3</span></div>
 <nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
 <li><a href="index.html">UGN Editor Wiki</a></li>
 <li><a href="installation.html">Download &amp; install</a></li>
@@ -36,6 +36,7 @@
 <li><a href="workspace.html">Meet the editor</a></li>
 </ul></section>
 <section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="starter-projects.html">Play &amp; edit the starter games</a></li>
 <li><a href="first-3d-project.html">Your first 3D project</a></li>
 <li><a href="first-2d-scene.html">Your first 2D scene</a></li>
 <li><a href="scenes.html">Scenes &amp; entities</a></li>
@@ -65,7 +66,7 @@
 <main class="wiki-main" id="main">
 <div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Reference</span></div>
 <article>
-<header class="article-header"><p class="eyebrow">Reference</p><h1>Troubleshooting</h1><p class="article-description">Work through launch, rendering, import, scene, input, and export problems with useful diagnostics.</p><div class="article-meta"><span>Preview 1 guide</span><span>8 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<header class="article-header"><p class="eyebrow">Reference</p><h1>Troubleshooting</h1><p class="article-description">Work through launch, rendering, import, scene, input, and export problems with useful diagnostics.</p><div class="article-meta"><span>Preview 3 guide</span><span>10 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
 <div class="article-content"><h2 id="start-with-a-small-reproduction">Start with a small reproduction<a class="heading-link" href="#start-with-a-small-reproduction" aria-label="Link to Start with a small reproduction">#</a></h2>
 <p>When something fails, save your work and record exactly what happened before changing several settings. Note the preview version, renderer, GPU, and the scene you were running. Try the same action in a fresh project using the same template. A small reproduction tells the team whether the problem belongs to a specific project or a wider editor behavior.</p>
 <p>Use <strong>Output</strong> for messages and <strong>Debugger</strong> for runtime problems. Some graph issues are reported in the graph editor’s <strong>Problems</strong> list. Read the first relevant error before the later errors it may cause.</p>
@@ -73,7 +74,7 @@
 <ol>
 <li>Check that you downloaded the <strong>Windows x64 editor ZIP</strong>, not a source-code archive or an Actions log artifact.</li>
 <li>Extract the complete ZIP to a writable folder. Do not run the EXE from inside the compressed-folder view.</li>
-<li>Keep the included DLLs, main EXE, console EXE, and <code>_sc_</code> marker together. If a file is missing, extract a fresh copy of the verified package.</li>
+<li>Keep the included DLLs, main EXE, console EXE, <code>_sc_</code> marker, and <code>editor_data/export_templates</code> together. If a file is missing, extract a fresh copy of the verified package.</li>
 <li>Run the console companion from PowerShell to keep the error message visible.</li>
 <li>If your organization blocks unsigned software, provide the release information to the device administrator. Do not turn off system protection as a troubleshooting step.</li>
 </ol>
@@ -115,17 +116,29 @@
 <tr><td>Character falls through the floor</td><td>The floor needs a physics body with an enabled collision shape. Check the shape’s dimensions, position, and layer/mask relationship with the character.</td></tr>
 <tr><td>Picture moves through walls</td><td>A moving Sprite or Mesh does not automatically move its parent physics body. Confirm the movement behavior drives the body and uses a collision-aware movement method.</td></tr>
 <tr><td>A resized obstacle has the wrong boundary</td><td>Its visible mesh and collision shape may be different resources. Resize both intentionally, using shape dimensions rather than unequal physics scale.</td></tr>
-<tr><td>Template mouse look does nothing</td><td>The supplied controller reads mouse motion only while the mouse is captured. The template does not add a capture/release script. Test keyboard movement first.</td></tr>
+<tr><td>Template mouse look does nothing</td><td>The built-in wizard template has no capture/release script. Test its keyboard movement first. The separate Orbital Course starter has M to toggle capture and Escape to release; focus its game window first.</td></tr>
 <tr><td>A controller only partly works</td><td>The template’s movement bindings are keyboard actions. Inspect Input Map and add the intended gamepad events; do not assume a complete controller layout is configured.</td></tr>
 </tbody></table></div>
 <p>Read <a href="physics.html">Physics &amp; collisions</a> and <a href="input-playtesting.html">Input &amp; playtesting</a> for the underlying setup. Enable collision visualization where available to compare physical shapes with visible geometry.</p>
 <h2 id="a-graph-will-not-run">A graph will not run<a class="heading-link" href="#a-graph-will-not-run" aria-label="Link to A graph will not run">#</a></h2>
 <p>Check the resource type and its base entity type. A graph intended for <code>CharacterBody2D</code> should be attached to that body, not its Sprite child. Open the graph, read <strong>Problems</strong>, and verify that the function has an entry event, required values, and a complete execution path.</p>
-<p>This preview’s native <strong>Add Function</strong> path creates an empty function and does not expose the same entry-event workflow shown in some upstream tutorials. The <a href="graph-scripting.html">graph guide</a> uses supplied source-reviewed starter files to make that limitation explicit. If a starter does not load, report the error and keep the file for reproduction; the guide does not claim that these examples have passed an editor runtime test.</p>
+<p>This preview’s native <strong>Add Function</strong> path creates an empty function and does not expose the same entry-event workflow shown in some upstream tutorials. The <a href="graph-scripting.html">graph guide</a> uses small source-reviewed lesson files to make that limitation explicit. These are distinct from the complete Preview 3 starter games and their automated checks. If a graph does not load, report the exact error and keep the file for reproduction.</p>
 <p>Use Output to test one small behavior before building a large graph. Save graph changes separately, and stop/restart the scene for a clean comparison. Do not rely on breakpoint controls from older tutorials: this native graph canvas does not expose all of those controls.</p>
 <h2 id="export-reports-missing-templates">Export reports missing templates<a class="heading-link" href="#export-reports-missing-templates" aria-label="Link to Export reports missing templates">#</a></h2>
-<p>The public preview contains the editor, but <strong>does not include matching UGN export templates</strong>. This message is expected until the correct template package is built and installed. Installing a similarly named upstream template is not evidence of compatibility.</p>
-<p>You can keep learning in the editor and share the complete project folder with another person using the same preview. <strong>Export PCK/ZIP</strong> is a resource package, not a complete Windows executable. Follow <a href="exporting.html">Exporting games</a> for the native menu sequence and the checks required once matching templates exist.</p>
+<p>Preview 3 <strong>includes matching Windows x64 Debug and Release runtimes</strong>. A missing-template message for its Windows Desktop preset is a setup problem to investigate:</p>
+<ol>
+<li>Check that the complete Preview 3 editor was extracted and you are launching that copy.</li>
+<li>Keep <code>_sc_</code> beside the editor and confirm <code>editor_data/export_templates/2.0.stable/</code> exists there.</li>
+<li>Compare BUILD-INFO’s source/template version with the included <code>UGN-TEMPLATE-INFO.json</code>. The UGN package version and native <code>2.0.stable</code> folder name are different identifiers.</li>
+<li>Use Manage Export Templates and the same release’s Windows export-template TPZ to restore the runtimes if necessary.</li>
+<li>Read the full preset error. An unsupported architecture or custom executable mismatch needs its own correction; it is not solved by renaming a directory.</li>
+</ol>
+<p>The inherited online template service is not required for the bundled setup. Use the matching UGN release files. <strong>Export PCK/ZIP</strong> produces game data, while <strong>Export Project</strong> produces the playable output. See <a href="exporting.html">Exporting games</a>.</p>
+<h2 id="an-exported-game-will-not-launch">An exported game will not launch<a class="heading-link" href="#an-exported-game-will-not-launch" aria-label="Link to An exported game will not launch">#</a></h2>
+<p>Extract or copy the complete output folder, including runtime libraries, the console companion, and any sidecar pack. Do not move only the main EXE. Run the console companion from that folder to capture the first relevant error, then record the preset, Debug/Release choice, UGN source revision, renderer, and GPU.</p>
+<p>A ready marker records startup. A gameplay-validation PASS marker records the separate assertions. An automated GUI result describes only its recorded checks. If the scene is black or controls feel wrong on your machine, report that hardware observation even when headless startup passed.</p>
+<h2 id="a-starter-validation-scene-fails">A starter validation scene fails<a class="heading-link" href="#a-starter-validation-scene-fails" aria-label="Link to A starter validation scene fails">#</a></h2>
+<p>The starter’s <code>validation.oscn</code> checks its original movement and wall positions, pickup count, one-time collection, and completion state. Moving a wall or beacon, changing speed, or adding a pickup can correctly invalidate those expectations. Preserve the failure marker, compare with an unchanged starter, and update your test deliberately after changing the game. Require a PASS marker and a zero exit code; a timeout or graph error is not success.</p>
 <h2 id="find-settings-data-and-logs">Find settings, data, and logs<a class="heading-link" href="#find-settings-data-and-logs" aria-label="Link to Find settings, data, and logs">#</a></h2>
 <ul>
 <li><strong>Project → Open User Data Folder</strong> opens the current project’s runtime data location.</li>
@@ -135,12 +148,12 @@
 <li><code>BUILD-INFO.json</code> in the extracted editor package identifies exactly which release you are running.</li>
 </ul>
 <p>When sending a log, include the first relevant error, what you clicked immediately before it, and whether it reproduces in a new project. Review it for private information. Use the <a href="team-workflow.html#report-a-problem">staff report template</a> to make the next investigation easier.</p>
-<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/startup/main.cpp">launch flags</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/editor_node.cpp">editor menus</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/project_template.cpp">templates</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/dist/scripts/ugn_windows_preview.py">package scope</a>. Diagnostic steps are a troubleshooting process; their results still need to be recorded on the affected machine.</p></div>
-<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="team-workflow.html"><span>Previous guide</span><strong>Working as a team </strong></a><a href="shortcuts.html"><span>Next guide</span><strong>Keyboard shortcuts →</strong></a></nav></footer>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/startup/main.cpp">launch flags</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/editor_node.cpp">editor menus</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/engine/editor/project_manager/project_template.cpp">templates</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/dist/scripts/ugn_windows_preview.py">package scope</a>. Diagnostic steps are a troubleshooting process; their results still need to be recorded on the affected machine.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.3</strong>, built on the inherited 2.0 core with complete 2D and 3D game templates in New project. Check the release manifest for automated results and <a href="reference.html#what-has-been-verified">verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="team-workflow.html"><span>Previous guide</span><strong>Working as a team </strong></a><a href="shortcuts.html"><span>Next guide</span><strong>Keyboard shortcuts →</strong></a></nav></footer>
 </article>
-<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/LICENSE.md">License &amp; attribution</a></footer>
 </main>
-<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#start-with-a-small-reproduction">Start with a small reproduction</a></li><li><a href="#the-editor-will-not-launch">The editor will not launch</a></li><li><a href="#the-editor-or-game-view-is-blank">The editor or game view is blank</a></li><li><a href="#my-project-is-missing-or-will-not-open">My project is missing or will not open</a></li><li><a href="#my-changes-did-not-save">My changes did not save</a></li><li><a href="#an-asset-is-missing-or-looks-wrong">An asset is missing or looks wrong</a></li><li><a href="#movement-or-collisions-do-not-work">Movement or collisions do not work</a></li><li><a href="#a-graph-will-not-run">A graph will not run</a></li><li><a href="#export-reports-missing-templates">Export reports missing templates</a></li><li><a href="#find-settings-data-and-logs">Find settings, data, and logs</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#start-with-a-small-reproduction">Start with a small reproduction</a></li><li><a href="#the-editor-will-not-launch">The editor will not launch</a></li><li><a href="#the-editor-or-game-view-is-blank">The editor or game view is blank</a></li><li><a href="#my-project-is-missing-or-will-not-open">My project is missing or will not open</a></li><li><a href="#my-changes-did-not-save">My changes did not save</a></li><li><a href="#an-asset-is-missing-or-looks-wrong">An asset is missing or looks wrong</a></li><li><a href="#movement-or-collisions-do-not-work">Movement or collisions do not work</a></li><li><a href="#a-graph-will-not-run">A graph will not run</a></li><li><a href="#export-reports-missing-templates">Export reports missing templates</a></li><li><a href="#an-exported-game-will-not-launch">An exported game will not launch</a></li><li><a href="#a-starter-validation-scene-fails">A starter validation scene fails</a></li><li><a href="#find-settings-data-and-logs">Find settings, data, and logs</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
 </div>
 <dialog class="search-dialog" aria-labelledby="search-title">
 <div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>

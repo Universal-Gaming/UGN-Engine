@@ -15,7 +15,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="wiki.css">
 <script src="wiki.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Download & install", "description": "Get the Windows preview onto your PC, launch it, and keep your projects safe when updating.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/installation.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Download & install", "description": "Get the Windows preview onto your PC, launch it, and keep your projects safe when updating.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/installation.html", "inLanguage": "en", "version": "0.1.0-preview.3", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to guide</a>
@@ -28,7 +28,7 @@
 </header>
 <div class="wiki-layout">
 <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
-<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.3</span></div>
 <nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
 <li><a href="index.html">UGN Editor Wiki</a></li>
 <li><a href="installation.html" aria-current="page">Download &amp; install</a></li>
@@ -36,6 +36,7 @@
 <li><a href="workspace.html">Meet the editor</a></li>
 </ul></section>
 <section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="starter-projects.html">Play &amp; edit the starter games</a></li>
 <li><a href="first-3d-project.html">Your first 3D project</a></li>
 <li><a href="first-2d-scene.html">Your first 2D scene</a></li>
 <li><a href="scenes.html">Scenes &amp; entities</a></li>
@@ -65,61 +66,71 @@
 <main class="wiki-main" id="main">
 <div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Start here</span></div>
 <article>
-<header class="article-header"><p class="eyebrow">Start here</p><h1>Download &amp; install</h1><p class="article-description">Get the Windows preview onto your PC, launch it, and keep your projects safe when updating.</p><div class="article-meta"><span>Preview 1 guide</span><span>5 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<header class="article-header"><p class="eyebrow">Start here</p><h1>Download &amp; install</h1><p class="article-description">Get the Windows preview onto your PC, launch it, and keep your projects safe when updating.</p><div class="article-meta"><span>Preview 3 guide</span><span>7 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
 <div class="article-content"><h2 id="get-the-windows-preview">Get the Windows preview<a class="heading-link" href="#get-the-windows-preview" aria-label="Link to Get the Windows preview">#</a></h2>
-<p>Download <strong>UGN Engine 0.1.0 Preview 1</strong> from the main site or use the direct package link below. The public release download does not require a GitHub account.</p>
-<div class="guide-cards"><a class="guide-card" href="https://github.com/Universal-Gaming/UGN-Engine/releases/download/ugn-v0.1.0-preview.1/UGN-Engine-0.1.0-preview.1-windows-x86_64.zip"><span>Windows x64 · portable ZIP</span><strong>Download the editor ↓</strong><p>Preview 1 · 59.5 MB download (56.7 MiB). Extract the complete package.</p></a><a class="guide-card" href="https://github.com/Universal-Gaming/UGN-Engine/releases/tag/ugn-v0.1.0-preview.1"><span>Release information</span><strong>Read the release notes</strong><p>Check the source revision, included files, automated checks, and preview limitations.</p></a></div>
-<p>This package is for <strong>64-bit Windows on x86-64 hardware</strong>. It contains the editor and its runtime dependencies. A validated minimum Windows version, GPU list, and RAM requirement have not yet been published for the UGN preview; record the configuration you test. macOS, Linux, ARM64, and mobile editor packages are not part of this release.</p>
+<p>Download <strong>UGN Engine 0.1.0 Preview 3</strong> from the main site or use the direct package link below. The public release download does not require a GitHub account.</p>
+<div class="guide-cards"><a class="guide-card" href="https://github.com/Universal-Gaming/UGN-Engine/releases/download/ugn-v0.1.0-preview.3/UGN-Engine-0.1.0-preview.3-windows-x86_64.zip"><span>Windows x64 · portable ZIP</span><strong>Download the editor ↓</strong><p>Editor, preinstalled Windows export runtimes, and two editable starter games. Extract the complete package.</p></a><a class="guide-card" href="https://github.com/Universal-Gaming/UGN-Engine/releases/tag/ugn-v0.1.0-preview.3"><span>Release information</span><strong>Read the release notes</strong><p>Check the source revision, included files, automated checks, and preview limitations.</p></a></div>
+<p>This package is for <strong>64-bit Windows on x86-64 hardware</strong>. It contains the editor, its dependencies, matching Windows x64 Debug and Release export runtimes, and two editable starter games. A validated minimum Windows version, GPU list, and RAM requirement have not yet been published for the UGN preview; record the configuration you test. macOS, Linux, ARM64, and mobile editor packages are not part of this release.</p>
 <h2 id="extract-and-launch">Extract and launch<a class="heading-link" href="#extract-and-launch" aria-label="Link to Extract and launch">#</a></h2>
 <ol>
-<li>Create a writable folder for the editor, such as <code>C:\UGN\Editors\Preview-1</code>. Keep project folders separate, for example <code>C:\UGN\Projects</code>.</li>
+<li>Create a writable folder for the editor, such as <code>C:\UGN\Editors\Preview-3</code>. Keep project folders separate, for example <code>C:\UGN\Projects</code>.</li>
 <li>In File Explorer, right-click the downloaded ZIP and choose <strong>Extract All</strong>. Wait until extraction finishes.</li>
-<li>Open the extracted package folder. You should see <code>UGN-Engine.exe</code>, <code>UGN-Engine.console.exe</code>, several DLLs, the <code>_sc_</code> file, <code>START-HERE.txt</code>, and <code>BUILD-INFO.json</code>.</li>
-<li>Double-click <strong>UGN-Engine.exe</strong>. Keep the executable beside the included DLLs and other package files.</li>
-<li>When the project manager opens, choose a new project or open an existing one. Continue with <a href="projects.html">Create &amp; manage projects</a>.</li>
+<li>Open the extracted package folder. You should see <code>UGN-Engine.exe</code>, <code>UGN-Engine.console.exe</code>, several DLLs, the <code>_sc_</code> file, <code>editor_data</code> directory, <code>Starter-Projects</code>, <code>START-HERE.txt</code>, and <code>BUILD-INFO.json</code>.</li>
+<li>Double-click <strong>UGN-Engine.exe</strong>. Keep the executable beside the included DLLs, <code>_sc_</code>, and <code>editor_data</code>.</li>
+<li>Choose <strong>New project</strong> (Ctrl+N), then <strong>Cosmic Collector (2D)</strong> or <strong>Orbital Course (3D)</strong>. Choose <strong>Next: Details</strong>, enter your project name and location, then <strong>Next: Renderer</strong>.</li>
+<li>Choose a renderer, select <strong>Next: Create</strong>, review the summary, and choose <strong>Create project</strong>. The editor creates your own editable copy with the name and renderer you selected.</li>
+<li>Press <kbd>F5</kbd> to run its main scene. Continue with <a href="starter-projects.html">Play &amp; edit the starter games</a>. The <a href="projects.html">Projects guide</a> also covers the other templates and opening existing projects.</li>
 </ol>
 <div class="callout preview"><span class="callout-title">Unsigned preview</span><p>The preview does not have a code-signing certificate, so Windows may display a reputation warning. Confirm that the download came from the UGN release linked above and compare its checksum if needed. Follow your organization’s policy; do not disable antivirus or device protection to run it. An organizational block should go to the device administrator.</p></div>
 <p>A nested archive can appear when downloading an old GitHub Actions artifact. The public release link on this page is the actual editor ZIP, so staff should use it instead of an Actions artifact link.</p>
 <h2 id="what-the-package-contains">What the package contains<a class="heading-link" href="#what-the-package-contains" aria-label="Link to What the package contains">#</a></h2>
 <div class="table-scroll"><table><thead><tr><th>Item</th><th>Purpose</th></tr></thead><tbody>
-<tr><td><code>UGN-Engine.exe</code></td><td>Normal graphical editor and project manager.</td></tr>
+<tr><td><code>UGN-Engine.exe</code></td><td>Graphical editor and project manager, including the two complete game templates in New project.</td></tr>
 <tr><td><code>UGN-Engine.console.exe</code></td><td>Console companion for version information and launch diagnostics. Keep it next to the main executable.</td></tr>
 <tr><td><code>*.dll</code></td><td>Included runtime dependencies. Do not move only the EXE out of this folder.</td></tr>
 <tr><td><code>_sc_</code></td><td>Enables self-contained editor settings for this portable package.</td></tr>
-<tr><td><code>editor_data/</code></td><td>Created on first launch for the editor’s local settings and support files.</td></tr>
+<tr><td><code>editor_data/export_templates/2.0.stable/</code></td><td>Preinstalled matching Windows x64 Debug and Release runtimes, console wrappers, and required support files. Keep this folder with the editor.</td></tr>
+<tr><td><code>Starter-Projects/</code></td><td>Editable folder copies of Cosmic Collector and Orbital Course, README files, and a packaging manifest. Optional for New project; useful for the existing-project Open workflow.</td></tr>
 <tr><td><code>BUILD-INFO.json</code></td><td>Records the preview version, source commit, platform, signing status, and validation scope.</td></tr>
 <tr><td><code>START-HERE.txt</code>, <code>LICENSE.md</code>, <code>licenses/</code></td><td>Startup instructions and required attribution/dependency notices.</td></tr>
 </tbody></table></div>
-<p>The editor folder and the project folder have different jobs. <code>editor_data</code> holds editor state. Your game’s scenes, assets, scripts, and <code>project.orblit</code> live in the project folder you choose when creating it.</p>
+<p><code>editor_data</code> is already present because it contains the export runtimes. Other editor settings are created locally on first launch. Keep the supplied template directory when moving the portable editor or clearing settings.</p>
+<p>The editor folder and the project folder have different jobs. <code>editor_data</code> holds editor state. Your game’s scenes, assets, scripts, and <code>project.orblit</code> live in the project folder you choose when creating it. The complete game templates are built into the editor and can create projects offline, without copying the separate example folders.</p>
 <h2 id="choose-a-renderer">Choose a renderer<a class="heading-link" href="#choose-a-renderer" aria-label="Link to Choose a renderer">#</a></h2>
 <p>The project wizard includes a <strong>Renderer</strong> step. For a first small learning project, <strong>Compatibility</strong> is a sensible starting choice, particularly when you are checking whether a machine can open and render the editor. The choice trades advanced rendering capabilities for a simpler graphics path. It is not a guarantee that every GPU or driver will work.</p>
 <p>If the editor or game view is blank, first try a fresh small project with Compatibility, then follow <a href="troubleshooting.html#the-editor-or-game-view-is-blank">the rendering checklist</a>. Record the renderer with your test results so another team member can repeat the same setup.</p>
 <h2 id="verify-a-download">Verify a download<a class="heading-link" href="#verify-a-download" aria-label="Link to Verify a download">#</a></h2>
-<p>The public ZIP was downloaded anonymously and its complete SHA-256 matched the published checksum. For this exact preview, the value is:</p>
-<pre><code>0444a587861a7483ef3240d5991f547f571dab5dc4de49d778717ba114c508d4</code></pre>
+<p>The release provides <strong>SHA256SUMS.txt</strong> for its editor ZIP, template TPZ, and standalone-games ZIP. Read the checksum belonging to the exact filename and version you downloaded; checksums from earlier previews do not apply to Preview 3.</p>
 <p>To check your own copy, open PowerShell in the download folder and run:</p>
-<pre><code>Get-FileHash -Algorithm SHA256 .\UGN-Engine-0.1.0-preview.1-windows-x86_64.zip</code></pre>
-<p>Compare the result with the <a href="https://github.com/Universal-Gaming/UGN-Engine/releases/download/ugn-v0.1.0-preview.1/SHA256SUMS.txt">SHA256SUMS.txt file for this release</a>. A matching hash confirms file integrity; it does not replace checking the download’s origin.</p>
+<pre><code>Get-FileHash -Algorithm SHA256 .\UGN-Engine-0.1.0-preview.3-windows-x86_64.zip</code></pre>
+<p>Compare the result with the <a href="https://github.com/Universal-Gaming/UGN-Engine/releases/download/ugn-v0.1.0-preview.3/SHA256SUMS.txt">SHA256SUMS.txt file for this release</a>. A matching hash confirms file integrity; it does not replace checking the download’s origin.</p>
 <h2 id="update-without-losing-a-project">Update without losing a project<a class="heading-link" href="#update-without-losing-a-project" aria-label="Link to Update without losing a project">#</a></h2>
 <ol>
 <li>Save all open scenes and scripts. Close the editor.</li>
 <li>Back up the entire project folder, including <code>project.orblit</code>, source assets, scenes, and graphs.</li>
-<li>Extract a newer editor into a different folder. Keep Preview 1 available until you confirm your work opens correctly in the new version.</li>
+<li>Extract a newer editor into a different folder. Keep your earlier editor until you confirm your work opens correctly in Preview 3.</li>
+<li>Retain Preview 3’s supplied <code>_sc_</code> and <code>editor_data/export_templates</code>. Replacing the new data directory with an older one can remove its matched runtimes.</li>
 <li>Use a copy of your project for the first upgrade test. Open, run, save, close, and reopen that copy.</li>
 <li>Only migrate the team’s active project after agreeing on the new version and confirming that everyone can reproduce the basic workflow.</li>
 </ol>
 <p>Do not overwrite an open project with a backup or synchronize partially saved scenes between two running editors. See <a href="team-workflow.html">Working as a team</a> for a repeatable handoff process.</p>
+<h2 id="play-without-opening-the-editor">Play without opening the editor<a class="heading-link" href="#play-without-opening-the-editor" aria-label="Link to Play without opening the editor">#</a></h2>
+<p>The separate <a href="https://github.com/Universal-Gaming/UGN-Engine/releases/download/ugn-v0.1.0-preview.3/UGN-Starter-Games-0.1.0-preview.3-windows-x86_64.zip">Starter Games ZIP</a> contains the exported Cosmic Collector and Orbital Course games. Extract the complete archive, open a game’s folder, and launch its EXE. Keep the accompanying libraries and other files together. Read its README for controls.</p>
+<p>The playable build and editable starter project have different purposes. Open the project’s <code>project.orblit</code> in the editor when you want to change the game. See <a href="starter-projects.html">the starter guide</a>.</p>
+<h2 id="restore-the-export-runtimes">Restore the export runtimes<a class="heading-link" href="#restore-the-export-runtimes" aria-label="Link to Restore the export runtimes">#</a></h2>
+<p>A fully extracted Preview 3 editor already has its Windows runtimes installed. If they are missing, first check that <code>_sc_</code> and <code>editor_data/export_templates/2.0.stable/</code> remain beside the editor.</p>
+<p>The release also supplies <a href="https://github.com/Universal-Gaming/UGN-Engine/releases/download/ugn-v0.1.0-preview.3/UGN-Engine-0.1.0-preview.3-windows-x86_64-export-templates.tpz">a matching TPZ template package</a>. Use <strong>Manage Export Templates</strong> and its <strong>Install from a TPZ file</strong> control if installation or restoration is needed. Follow <a href="exporting.html">Exporting games</a> for the complete workflow.</p>
 <h2 id="if-it-does-not-launch">If it does not launch<a class="heading-link" href="#if-it-does-not-launch" aria-label="Link to If it does not launch">#</a></h2>
 <p>Confirm that the archive was fully extracted and all DLLs are present. Start the console companion from PowerShell so error text remains visible:</p>
 <pre><code>.\UGN-Engine.console.exe --version
 .\UGN-Engine.console.exe --editor --verbose --log-file ".\ugn-launch.log"</code></pre>
 <p>For a particular project, add <code>--path "C:\UGN\Projects\MyProject"</code>. Replace the example path with your actual project folder. Share the error text and the <code>source_commit</code> from <code>BUILD-INFO.json</code> with your report. <a href="troubleshooting.html">Continue to troubleshooting →</a></p>
-<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/dist/scripts/ugn_windows_preview.py">Windows preview packaging</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/startup/main.cpp">command-line arguments</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/releases/tag/ugn-v0.1.0-preview.1">published release</a>. Download integrity was checked on December 12, 2026; Windows hardware compatibility remains a team testing task.</p></div>
-<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="index.html"><span>Previous guide</span><strong>UGN Editor Wiki </strong></a><a href="projects.html"><span>Next guide</span><strong>Create &amp; manage projects →</strong></a></nav></footer>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/dist/scripts/ugn_windows_preview.py">Windows preview packaging</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/startup/main.cpp">command-line arguments</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/releases/tag/ugn-v0.1.0-preview.3">published release</a>. Preview 3 adds the two game templates to the inherited 2.0 project wizard. Check the published manifest for automated results; Windows hardware compatibility remains a team testing task.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.3</strong>, built on the inherited 2.0 core with complete 2D and 3D game templates in New project. Check the release manifest for automated results and <a href="reference.html#what-has-been-verified">verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="index.html"><span>Previous guide</span><strong>UGN Editor Wiki </strong></a><a href="projects.html"><span>Next guide</span><strong>Create &amp; manage projects →</strong></a></nav></footer>
 </article>
-<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/LICENSE.md">License &amp; attribution</a></footer>
 </main>
-<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#get-the-windows-preview">Get the Windows preview</a></li><li><a href="#extract-and-launch">Extract and launch</a></li><li><a href="#what-the-package-contains">What the package contains</a></li><li><a href="#choose-a-renderer">Choose a renderer</a></li><li><a href="#verify-a-download">Verify a download</a></li><li><a href="#update-without-losing-a-project">Update without losing a project</a></li><li><a href="#if-it-does-not-launch">If it does not launch</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#get-the-windows-preview">Get the Windows preview</a></li><li><a href="#extract-and-launch">Extract and launch</a></li><li><a href="#what-the-package-contains">What the package contains</a></li><li><a href="#choose-a-renderer">Choose a renderer</a></li><li><a href="#verify-a-download">Verify a download</a></li><li><a href="#update-without-losing-a-project">Update without losing a project</a></li><li><a href="#play-without-opening-the-editor">Play without opening the editor</a></li><li><a href="#restore-the-export-runtimes">Restore the export runtimes</a></li><li><a href="#if-it-does-not-launch">If it does not launch</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
 </div>
 <dialog class="search-dialog" aria-labelledby="search-title">
 <div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>

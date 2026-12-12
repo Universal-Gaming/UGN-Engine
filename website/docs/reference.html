@@ -15,7 +15,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="wiki.css">
 <script src="wiki.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Files, versions & reference", "description": "A glossary, project-file reference, release scope, and the source references behind this guide.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/reference.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Files, versions & reference", "description": "A glossary, project-file reference, release scope, and the source references behind this guide.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/reference.html", "inLanguage": "en", "version": "0.1.0-preview.3", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to guide</a>
@@ -28,7 +28,7 @@
 </header>
 <div class="wiki-layout">
 <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
-<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.3</span></div>
 <nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
 <li><a href="index.html">UGN Editor Wiki</a></li>
 <li><a href="installation.html">Download &amp; install</a></li>
@@ -36,6 +36,7 @@
 <li><a href="workspace.html">Meet the editor</a></li>
 </ul></section>
 <section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="starter-projects.html">Play &amp; edit the starter games</a></li>
 <li><a href="first-3d-project.html">Your first 3D project</a></li>
 <li><a href="first-2d-scene.html">Your first 2D scene</a></li>
 <li><a href="scenes.html">Scenes &amp; entities</a></li>
@@ -65,18 +66,34 @@
 <main class="wiki-main" id="main">
 <div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Reference</span></div>
 <article>
-<header class="article-header"><p class="eyebrow">Reference</p><h1>Files, versions &amp; reference</h1><p class="article-description">A glossary, project-file reference, release scope, and the source references behind this guide.</p><div class="article-meta"><span>Preview 1 guide</span><span>5 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<header class="article-header"><p class="eyebrow">Reference</p><h1>Files, versions &amp; reference</h1><p class="article-description">A glossary, project-file reference, release scope, and the source references behind this guide.</p><div class="article-meta"><span>Preview 3 guide</span><span>9 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
 <div class="article-content"><h2 id="which-version-this-manual-covers">Which version this manual covers<a class="heading-link" href="#which-version-this-manual-covers" aria-label="Link to Which version this manual covers">#</a></h2>
-<p>This wiki documents <strong>UGN Engine 0.1.0-preview.1</strong>, the Windows x64 portable editor published under the tag <code>ugn-v0.1.0-preview.1</code>. Its source commit is <code>a00a19449b67e1b9934b499bae549589005a8489</code>, and the package records an inherited <code>2.0.0-stable</code> engine core.</p>
-<p>The product has two related names in these guides: <strong>UGN Engine</strong> is the project and runtime; <strong>UGN Editor</strong> is the desktop workspace you use to make games. Some underlying file formats and class names retain Orblit names. Use those names exactly where a file or tool expects them.</p>
+<p>This wiki documents <strong>UGN Engine 0.1.0-preview.3</strong>, the Windows x64 portable package under tag <code>ugn-v0.1.0-preview.3</code>. Its build source revision is <code>59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e</code>. The inherited Orblit core remains <strong>2.0</strong>, recorded as <code>2.0.0-stable</code> in release metadata; the native export-template directory is <code>2.0.stable</code>.</p>
+<p>These version names have different jobs. <code>0.1.0-preview.3</code> identifies the UGN package. The inherited 2.0 version identifies its engine base and native template lookup. Preview 3 adds the two complete starter games to the native New project wizard, alongside matched Windows export runtimes, standalone game packages, and release validation. Its native template changes build on the 2.0 base; they do not change the upstream version to a newer release.</p>
+<p><strong>UGN Engine</strong> is the project and runtime; <strong>UGN Editor</strong> is the desktop workspace used to make games. Underlying formats such as <code>project.orblit</code> and native class names retain inherited names. Use them exactly where the tools expect them.</p>
 <h2 id="what-has-been-verified">What has been verified<a class="heading-link" href="#what-has-been-verified" aria-label="Link to What has been verified">#</a></h2>
-<div class="table-scroll"><table><thead><tr><th>Evidence</th><th>What it establishes</th><th>Limit</th></tr></thead><tbody>
-<tr><td>Windows preview build and five automated smoke checks</td><td>Version/help output, headless asset import, headless editor startup, and sample-scene execution completed in the build workflow.</td><td>These checks do not establish interactive GPU behavior, all editor tools, or successful standalone export.</td></tr>
-<tr><td>Public release download</td><td>The complete 59,502,098-byte ZIP downloaded without sign-in; its SHA-256 matched the published checksum and GitHub asset digest.</td><td>A matching checksum verifies these bytes, not compatibility with every PC.</td></tr>
-<tr><td>Supplied screenshots</td><td>The UGN project manager, template wizard, and editor with an Entity3D selected are visible on the user’s PC.</td><td>Images do not demonstrate a complete playable game or every workflow in this manual.</td></tr>
-<tr><td>Version-pinned source review</td><td>Menu names, class names, key bindings, project-template structure, import/export controls, and graph behavior described here correspond to the preview source.</td><td>Source review is not an interactive execution of every lesson.</td></tr>
+<p><code>BUILD-INFO.json</code> is the record for the package you downloaded. It includes the source commit, template version, named checks, starter results, and GUI status. Count a result only when that build’s manifest and logs record its success. The table below separates the evidence produced by the release workflow from checks that need a person and suitable hardware.</p>
+<div class="table-scroll"><table><thead><tr><th>Evidence</th><th>What a recorded pass establishes</th><th>Limit</th></tr></thead><tbody>
+<tr><td>Editor smoke checks</td><td>Version/help output, headless import, headless editor startup, and basic scene execution complete with the built Windows executable.</td><td>Headless execution does not show a rendered window or test every editor tool.</td></tr>
+<tr><td>Native New project templates</td><td>The packaged editor creates both complete games through its real wizard form, preserves the chosen name and renderer, loads their scenes and graphs, and refuses conflicting files. The resulting projects feed the play and export checks.</td><td>These automated form checks use a mock display; physical clicking, keyboard focus, and layout still require interactive testing.</td></tr>
+<tr><td>Starter gameplay validation</td><td>The separate validation scenes inject movement, check resulting position and solid-wall contact, trigger real pickup Areas, verify score and one-time collection, and check win state and the visible-flag setting of the completion UI. The 3D check also tests floor contact.</td><td>The checks examine runtime state in headless mode. A visible flag does not prove that pixels, fonts, camera framing, or input feel are correct on a display.</td></tr>
+<tr><td>Windows Debug and Release exports</td><td>Both starter projects export using the preinstalled matched runtimes. The workflow checks the executable and its console wrapper and confirms exported resources are present.</td><td>This establishes these starter configurations; changed games, native extensions, and other platforms need their own checks.</td></tr>
+<tr><td>Exported-game startup</td><td>The Debug and Release console companions reach their ready marker from output folders outside the editor/project, while the editable source folders are temporarily unavailable.</td><td>The startup marker is separate from the gameplay validation marker. It does not by itself replay every gameplay assertion in the exported build.</td></tr>
+<tr><td>Optional automated GUI checks</td><td>Read <code>automated_gui_render_tested</code> and each entry in <code>automated_gui_checks</code> for the actual runner’s status and observations.</td><td>A skipped or unavailable GUI check is not a pass. A captured frame or synthetic input check is not a complete manual hardware test.</td></tr>
+<tr><td>Checksums and source review</td><td>Published hashes allow file-integrity checks. Pinned source explains native menus, classes, shortcuts, formats, templates, and graph behavior.</td><td>A matching hash does not establish hardware compatibility; source review does not execute a lesson.</td></tr>
+<tr><td>Supplied editor screenshots</td><td>The project manager, wizard, and editor were visible on the team’s PC.</td><td>These workspace images do not prove that every game or workflow in the manual was run successfully.</td></tr>
 </tbody></table></div>
-<p>The instructions are designed to help staff perform the missing hands-on checks. Graph examples are explicitly identified as source-reviewed examples until a runtime test is recorded. The released package does not include matching UGN export templates.</p>
+<p>The manifest retains <code>interactive_gui_tested</code> separately from any automated GUI result. Record manual movement, pointer capture, renderer behavior, audio, controller use, and save/reopen checks on the actual Windows hardware used. The short downloadable graphs in <a href="graph-scripting.html">Graph scripting</a> remain source-reviewed lesson files; they are distinct from the complete starter projects covered by the release workflow.</p>
+<h2 id="what-preview-3-includes">What Preview 3 includes<a class="heading-link" href="#what-preview-3-includes" aria-label="Link to What Preview 3 includes">#</a></h2>
+<ul>
+<li>A Windows x86_64 portable editor and console companion.</li>
+<li>Matching Windows x86_64 Debug and Release export runtimes, preinstalled under <code>editor_data/export_templates/2.0.stable</code>.</li>
+<li><strong>Cosmic Collector (2D)</strong> and <strong>Orbital Course (3D)</strong> in New project, creating independent editable games with your chosen name and renderer.</li>
+<li>Folder copies of both games inside <code>Starter-Projects</code>, available for the existing-project Open workflow.</li>
+<li>A separate ZIP of the exported starter games, and a TPZ of the same export runtimes for restoration.</li>
+<li>License notices, checksums, and package/template manifests.</li>
+</ul>
+<p>No macOS, Linux, Windows ARM64, mobile, console, or web export package is supplied by this release. The presence of platform code or an inherited export option is not evidence of a supported packaged target.</p>
 <h2 id="project-files-and-paths">Project files and paths<a class="heading-link" href="#project-files-and-paths" aria-label="Link to Project files and paths">#</a></h2>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Meaning</th><th>How to handle it</th></tr></thead><tbody>
 <tr><td><code>project.orblit</code></td><td>Project settings and identity.</td><td>Keep at the project root; do not rename it to project.ugn.</td></tr>
@@ -89,6 +106,8 @@
 <tr><td><code>res://</code></td><td>The root of the current project.</td><td><code>res://scenes/room.oscn</code> refers to a file inside that project.</td></tr>
 <tr><td><code>user://</code></td><td>Writable runtime application data.</td><td>Use <strong>Project → Open User Data Folder</strong> to find it for the current project.</td></tr>
 <tr><td><code>export_presets.cfg</code></td><td>Saved export preset configuration.</td><td>Keep appropriate nonsecret project configuration; handle signing credentials separately.</td></tr>
+<tr><td><code>editor_data/export_templates/2.0.stable/</code></td><td>The portable editor’s matched Windows runtime files.</td><td>Keep with the supplied _sc_ marker; restore from the same release’s TPZ if needed.</td></tr>
+<tr><td><code>BUILD-INFO.json</code>, <code>UGN-TEMPLATE-INFO.json</code></td><td>Package and runtime identity, hashes, and validation metadata.</td><td>Read the source/version fields when reporting a mismatch. Keep them with the downloaded package.</td></tr>
 </tbody></table></div>
 <h2 id="glossary">Glossary<a class="heading-link" href="#glossary" aria-label="Link to Glossary">#</a></h2>
 <div class="table-scroll"><table><thead><tr><th>Term</th><th>Meaning in practice</th></tr></thead><tbody>
@@ -104,13 +123,16 @@
 <tr><td>Collision shape</td><td>Physical geometry used by collision detection. A visible mesh alone does not make an object solid.</td></tr>
 <tr><td>Input action</td><td>A named control such as jump, mapped to one or more device inputs.</td></tr>
 <tr><td>Graph</td><td>A script represented by connected steps and data rather than a conventional source-code file.</td></tr>
-<tr><td>Export template</td><td>A platform runtime used to package a project as a standalone game. It must match the editor build.</td></tr>
+<tr><td>Starter project template</td><td>An editable game's starting scenes, settings, graphs, and content. Select one in New project to create your own copy; Open loads an existing project.orblit.</td></tr>
+<tr><td>Export template / runtime</td><td>A platform executable used to package a project as a standalone game. It must match the editor build.</td></tr>
+<tr><td>Playable build</td><td>The exported executable and accompanying output files that a player runs without opening the editor.</td></tr>
 </tbody></table></div>
 <h2 id="source-references">Source references<a class="heading-link" href="#source-references" aria-label="Link to Source references">#</a></h2>
-<p>The manual uses the release source as its reference when the current upstream website describes a different interface. The following links are pinned to the preview commit so they remain reviewable after future changes.</p>
+<p>The manual uses the release source as its reference when the current upstream website describes a different interface. Package, starter, and project-manager references are pinned to the Preview 3 build commit, including its new template choices. Unchanged native graph, input, export, and other API references retain the earlier reviewed 2.0 revision. Those older references describe the specific API linked, not the newer packaging or template additions.</p>
 <ul>
-<li><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/dist/scripts/ugn_windows_preview.py">Windows package, smoke tests, and release metadata</a>.</li>
-<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager">Project manager, wizard, and template implementations</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/dist/scripts/ugn_windows_preview.py">Preview 3 package, export checks, and release metadata</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/samples/ugn-starters">Complete starter projects, native validation scenes, and generator</a>.</li>
+<li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/engine/editor/project_manager">Project manager, wizard, and template implementations</a>.</li>
 <li><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/editor_node.cpp">Editor menus, save commands, settings, and shortcuts</a>.</li>
 <li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/run">Play controls and game view</a>.</li>
 <li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/script">Native graph and script editor</a>.</li>
@@ -124,12 +146,12 @@
 <p>If a tutorial tells you to click a menu that you cannot find, first compare the editor version and interface. Do not rename project files, install unrelated export templates, or assume that a tutorial for a different engine is interchangeable.</p>
 <h2 id="attribution">Attribution<a class="heading-link" href="#attribution" aria-label="Link to Attribution">#</a></h2>
 <p>UGN Engine builds on Orblit and its contributors’ work. The preview package includes the applicable license and third-party notices. See <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a>. Keep the notices included when redistributing the editor package.</p>
-<p class="source-note">Release evidence: <a href="https://github.com/Universal-Gaming/UGN-Engine/releases/tag/ugn-v0.1.0-preview.1">Preview 1</a> · <a href="https://github.com/Universal-Gaming/UGN-Engine/actions/runs/48964258290">Windows build and smoke checks</a>. This page describes the documented scope as of December 12, 2026.</p></div>
-<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="shortcuts.html"><span>Previous guide</span><strong>Keyboard shortcuts </strong></a></nav></footer>
+<p class="source-note">Release evidence: <a href="https://github.com/Universal-Gaming/UGN-Engine/releases/tag/ugn-v0.1.0-preview.3">Preview 3 release files and notes</a>, the included BUILD-INFO and template manifest, and the corresponding Windows build logs. The release manifest determines actual automated results; manual hardware checks remain separate.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.3</strong>, built on the inherited 2.0 core with complete 2D and 3D game templates in New project. Check the release manifest for automated results and <a href="reference.html#what-has-been-verified">verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="shortcuts.html"><span>Previous guide</span><strong>Keyboard shortcuts </strong></a></nav></footer>
 </article>
-<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/LICENSE.md">License &amp; attribution</a></footer>
 </main>
-<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#which-version-this-manual-covers">Which version this manual covers</a></li><li><a href="#what-has-been-verified">What has been verified</a></li><li><a href="#project-files-and-paths">Project files and paths</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#source-references">Source references</a></li><li><a href="#upstream-learning-material">Upstream learning material</a></li><li><a href="#attribution">Attribution</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#which-version-this-manual-covers">Which version this manual covers</a></li><li><a href="#what-has-been-verified">What has been verified</a></li><li><a href="#what-preview-3-includes">What Preview 3 includes</a></li><li><a href="#project-files-and-paths">Project files and paths</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#source-references">Source references</a></li><li><a href="#upstream-learning-material">Upstream learning material</a></li><li><a href="#attribution">Attribution</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
 </div>
 <dialog class="search-dialog" aria-labelledby="search-title">
 <div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>

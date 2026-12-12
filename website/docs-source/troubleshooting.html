@@ -5,7 +5,7 @@
 <ol>
 <li>Check that you downloaded the <strong>Windows x64 editor ZIP</strong>, not a source-code archive or an Actions log artifact.</li>
 <li>Extract the complete ZIP to a writable folder. Do not run the EXE from inside the compressed-folder view.</li>
-<li>Keep the included DLLs, main EXE, console EXE, and <code>_sc_</code> marker together. If a file is missing, extract a fresh copy of the verified package.</li>
+<li>Keep the included DLLs, main EXE, console EXE, <code>_sc_</code> marker, and <code>editor_data/export_templates</code> together. If a file is missing, extract a fresh copy of the verified package.</li>
 <li>Run the console companion from PowerShell to keep the error message visible.</li>
 <li>If your organization blocks unsigned software, provide the release information to the device administrator. Do not turn off system protection as a troubleshooting step.</li>
 </ol>
@@ -47,17 +47,29 @@
 <tr><td>Character falls through the floor</td><td>The floor needs a physics body with an enabled collision shape. Check the shape’s dimensions, position, and layer/mask relationship with the character.</td></tr>
 <tr><td>Picture moves through walls</td><td>A moving Sprite or Mesh does not automatically move its parent physics body. Confirm the movement behavior drives the body and uses a collision-aware movement method.</td></tr>
 <tr><td>A resized obstacle has the wrong boundary</td><td>Its visible mesh and collision shape may be different resources. Resize both intentionally, using shape dimensions rather than unequal physics scale.</td></tr>
-<tr><td>Template mouse look does nothing</td><td>The supplied controller reads mouse motion only while the mouse is captured. The template does not add a capture/release script. Test keyboard movement first.</td></tr>
+<tr><td>Template mouse look does nothing</td><td>The built-in wizard template has no capture/release script. Test its keyboard movement first. The separate Orbital Course starter has M to toggle capture and Escape to release; focus its game window first.</td></tr>
 <tr><td>A controller only partly works</td><td>The template’s movement bindings are keyboard actions. Inspect Input Map and add the intended gamepad events; do not assume a complete controller layout is configured.</td></tr>
 </tbody></table></div>
 <p>Read <a href="physics.html">Physics &amp; collisions</a> and <a href="input-playtesting.html">Input &amp; playtesting</a> for the underlying setup. Enable collision visualization where available to compare physical shapes with visible geometry.</p>
 <h2>A graph will not run</h2>
 <p>Check the resource type and its base entity type. A graph intended for <code>CharacterBody2D</code> should be attached to that body, not its Sprite child. Open the graph, read <strong>Problems</strong>, and verify that the function has an entry event, required values, and a complete execution path.</p>
-<p>This preview’s native <strong>Add Function</strong> path creates an empty function and does not expose the same entry-event workflow shown in some upstream tutorials. The <a href="graph-scripting.html">graph guide</a> uses supplied source-reviewed starter files to make that limitation explicit. If a starter does not load, report the error and keep the file for reproduction; the guide does not claim that these examples have passed an editor runtime test.</p>
+<p>This preview’s native <strong>Add Function</strong> path creates an empty function and does not expose the same entry-event workflow shown in some upstream tutorials. The <a href="graph-scripting.html">graph guide</a> uses small source-reviewed lesson files to make that limitation explicit. These are distinct from the complete Preview 3 starter games and their automated checks. If a graph does not load, report the exact error and keep the file for reproduction.</p>
 <p>Use Output to test one small behavior before building a large graph. Save graph changes separately, and stop/restart the scene for a clean comparison. Do not rely on breakpoint controls from older tutorials: this native graph canvas does not expose all of those controls.</p>
 <h2>Export reports missing templates</h2>
-<p>The public preview contains the editor, but <strong>does not include matching UGN export templates</strong>. This message is expected until the correct template package is built and installed. Installing a similarly named upstream template is not evidence of compatibility.</p>
-<p>You can keep learning in the editor and share the complete project folder with another person using the same preview. <strong>Export PCK/ZIP</strong> is a resource package, not a complete Windows executable. Follow <a href="exporting.html">Exporting games</a> for the native menu sequence and the checks required once matching templates exist.</p>
+<p>Preview 3 <strong>includes matching Windows x64 Debug and Release runtimes</strong>. A missing-template message for its Windows Desktop preset is a setup problem to investigate:</p>
+<ol>
+<li>Check that the complete Preview 3 editor was extracted and you are launching that copy.</li>
+<li>Keep <code>_sc_</code> beside the editor and confirm <code>editor_data/export_templates/2.0.stable/</code> exists there.</li>
+<li>Compare BUILD-INFO’s source/template version with the included <code>UGN-TEMPLATE-INFO.json</code>. The UGN package version and native <code>2.0.stable</code> folder name are different identifiers.</li>
+<li>Use Manage Export Templates and the same release’s Windows export-template TPZ to restore the runtimes if necessary.</li>
+<li>Read the full preset error. An unsupported architecture or custom executable mismatch needs its own correction; it is not solved by renaming a directory.</li>
+</ol>
+<p>The inherited online template service is not required for the bundled setup. Use the matching UGN release files. <strong>Export PCK/ZIP</strong> produces game data, while <strong>Export Project</strong> produces the playable output. See <a href="exporting.html">Exporting games</a>.</p>
+<h2>An exported game will not launch</h2>
+<p>Extract or copy the complete output folder, including runtime libraries, the console companion, and any sidecar pack. Do not move only the main EXE. Run the console companion from that folder to capture the first relevant error, then record the preset, Debug/Release choice, UGN source revision, renderer, and GPU.</p>
+<p>A ready marker records startup. A gameplay-validation PASS marker records the separate assertions. An automated GUI result describes only its recorded checks. If the scene is black or controls feel wrong on your machine, report that hardware observation even when headless startup passed.</p>
+<h2>A starter validation scene fails</h2>
+<p>The starter’s <code>validation.oscn</code> checks its original movement and wall positions, pickup count, one-time collection, and completion state. Moving a wall or beacon, changing speed, or adding a pickup can correctly invalidate those expectations. Preserve the failure marker, compare with an unchanged starter, and update your test deliberately after changing the game. Require a PASS marker and a zero exit code; a timeout or graph error is not success.</p>
 <h2>Find settings, data, and logs</h2>
 <ul>
 <li><strong>Project → Open User Data Folder</strong> opens the current project’s runtime data location.</li>
@@ -67,4 +79,4 @@
 <li><code>BUILD-INFO.json</code> in the extracted editor package identifies exactly which release you are running.</li>
 </ul>
 <p>When sending a log, include the first relevant error, what you clicked immediately before it, and whether it reproduces in a new project. Review it for private information. Use the <a href="team-workflow.html#report-a-problem">staff report template</a> to make the next investigation easier.</p>
-<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/startup/main.cpp">launch flags</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/editor_node.cpp">editor menus</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/project_manager/project_template.cpp">templates</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/dist/scripts/ugn_windows_preview.py">package scope</a>. Diagnostic steps are a troubleshooting process; their results still need to be recorded on the affected machine.</p>
+<p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/startup/main.cpp">launch flags</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/editor_node.cpp">editor menus</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/engine/editor/project_manager/project_template.cpp">templates</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/dist/scripts/ugn_windows_preview.py">package scope</a>. Diagnostic steps are a troubleshooting process; their results still need to be recorded on the affected machine.</p>

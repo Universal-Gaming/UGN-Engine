@@ -11,14 +11,16 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs'
 SOURCE = ROOT / 'docs-source'
 BASE = 'https://universal-gaming.github.io/UGN-Engine/'
-RELEASE = '0.1.0-preview.1'
-REVISION = 'a00a19449b67e1b9934b499bae549589005a8489'
+RELEASE = '0.1.0-preview.3'
+# Package and starter references use the Preview 3 build source commit.
+REVISION = '59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e'
 
 PAGES = [
  ('Start here', 'index', 'UGN Editor Wiki', 'A practical guide to your first projects, the editor workspace, and the tools behind your games.'),
  ('Start here', 'installation', 'Download & install', 'Get the Windows preview onto your PC, launch it, and keep your projects safe when updating.'),
  ('Start here', 'projects', 'Create & manage projects', 'Choose a template, set up a project, save your work, and open it again.'),
  ('Start here', 'workspace', 'Meet the editor', 'Find your way around the scene tree, viewport, FileSystem, Inspector, and bottom panels.'),
+ ('Build your first game', 'starter-projects', 'Play & edit the starter games', 'Choose Cosmic Collector (2D) or Orbital Course (3D) in New project, edit your game, and export a Windows build.'),
  ('Build your first game', 'first-3d-project', 'Your first 3D project', 'Start with a playable template, explore its scene, and change your first level.'),
  ('Build your first game', 'first-2d-scene', 'Your first 2D scene', 'Create a small 2D scene with a visible sprite and learn the save-and-run loop.'),
  ('Build your first game', 'scenes', 'Scenes & entities', 'Organize a world into entities and reusable scenes, with predictable transforms and saved resources.'),
@@ -29,7 +31,7 @@ PAGES = [
  ('Create & design', 'user-interface', 'Build a user interface', 'Lay out text, buttons, and panels with controls, anchors, and containers.'),
  ('Add behavior', 'graph-scripting', 'Graph scripting', 'Understand the native graph editor, work with graph resources, and learn the current preview limits.'),
  ('Add behavior', 'input-playtesting', 'Input & playtesting', 'Set up input actions, run a project or scene, and use Output and Debugger to investigate behavior.'),
- ('Share & maintain', 'exporting', 'Exporting games', 'Understand the export workflow and the matching templates needed for standalone builds.'),
+ ('Share & maintain', 'exporting', 'Exporting games', 'Use the included Windows export runtimes to turn a saved project into a standalone game.'),
  ('Share & maintain', 'team-workflow', 'Working as a team', 'Use small practice projects, consistent folders, backups, and clear reports to improve the editor together.'),
  ('Reference', 'troubleshooting', 'Troubleshooting', 'Work through launch, rendering, import, scene, input, and export problems with useful diagnostics.'),
  ('Reference', 'shortcuts', 'Keyboard shortcuts', 'Windows shortcuts for the editor, viewport, scene editing, and play controls.'),
@@ -135,9 +137,9 @@ def build(check=False):
 <main class="wiki-main" id="main">
 <div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>{e(group)}</span></div>
 <article>
-<header class="article-header"><p class="eyebrow">{e(group)}</p><h1>{e(title)}</h1><p class="article-description">{e(description)}</p><div class="article-meta"><span>Preview 1 guide</span><span>{minutes} min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<header class="article-header"><p class="eyebrow">{e(group)}</p><h1>{e(title)}</h1><p class="article-description">{e(description)}</p><div class="article-meta"><span>Preview 3 guide</span><span>{minutes} min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
 <div class="article-content">{body}</div>
-<footer class="article-footer"><p>Written for UGN Engine <strong>{RELEASE}</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence">{''.join(pager)}</nav></footer>
+<footer class="article-footer"><p>Written for UGN Engine <strong>{RELEASE}</strong>, built on the inherited 2.0 core with complete 2D and 3D game templates in New project. Check the release manifest for automated results and <a href="reference.html#what-has-been-verified">verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence">{''.join(pager)}</nav></footer>
 </article>
 <footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/{REVISION}/LICENSE.md">License &amp; attribution</a></footer>
 </main>

@@ -15,7 +15,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="wiki.css">
 <script src="wiki.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Physics & collisions", "description": "Give solid objects collision shapes and understand the difference between appearance and physical behavior.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/physics.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Physics & collisions", "description": "Give solid objects collision shapes and understand the difference between appearance and physical behavior.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/physics.html", "inLanguage": "en", "version": "0.1.0-preview.3", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to guide</a>
@@ -28,7 +28,7 @@
 </header>
 <div class="wiki-layout">
 <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
-<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.3</span></div>
 <nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
 <li><a href="index.html">UGN Editor Wiki</a></li>
 <li><a href="installation.html">Download &amp; install</a></li>
@@ -36,6 +36,7 @@
 <li><a href="workspace.html">Meet the editor</a></li>
 </ul></section>
 <section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="starter-projects.html">Play &amp; edit the starter games</a></li>
 <li><a href="first-3d-project.html">Your first 3D project</a></li>
 <li><a href="first-2d-scene.html">Your first 2D scene</a></li>
 <li><a href="scenes.html">Scenes &amp; entities</a></li>
@@ -65,7 +66,7 @@
 <main class="wiki-main" id="main">
 <div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Create &amp; design</span></div>
 <article>
-<header class="article-header"><p class="eyebrow">Create &amp; design</p><h1>Physics &amp; collisions</h1><p class="article-description">Give solid objects collision shapes and understand the difference between appearance and physical behavior.</p><div class="article-meta"><span>Preview 1 guide</span><span>4 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<header class="article-header"><p class="eyebrow">Create &amp; design</p><h1>Physics &amp; collisions</h1><p class="article-description">Give solid objects collision shapes and understand the difference between appearance and physical behavior.</p><div class="article-meta"><span>Preview 3 guide</span><span>4 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
 <div class="article-content"><p>Choose a body for the kind of motion you need, then give it a collision shape. A visible mesh by itself is not a physics body.</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">Entity</th><th scope="col">Use</th></tr></thead><tbody>
 <tr><td>StaticBody3D</td><td>A floor, wall, or obstacle that stays in place</td></tr>
@@ -113,9 +114,9 @@
 </tbody></table></div>
 <p>For the built-in character setup, see <a href="first-3d-project.html">Your first 3D project</a>. Use <a href="graph-scripting.html">graph scripting</a> to react to trigger signals and <a href="input-playtesting.html">playtesting</a> to verify behavior.</p>
 <p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/CollisionShape3D.xml">CollisionShape3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/CollisionObject3D.xml">CollisionObject3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/RigidBody3D.xml">RigidBody3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/ConcavePolygonShape3D.xml">ConcavePolygonShape3D.xml</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/scene/spatial/mesh_instance_spatial_editor_plugin.cpp">mesh_instance_spatial_editor_plugin.cpp</a>. Source references are pinned to the Windows preview. See <a href="reference.html#what-has-been-verified">verification scope</a>.</p></div>
-<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="materials-lighting.html"><span>Previous guide</span><strong>Materials, cameras &amp; lighting </strong></a><a href="animation-audio.html"><span>Next guide</span><strong>Animation &amp; audio →</strong></a></nav></footer>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.3</strong>, built on the inherited 2.0 core with complete 2D and 3D game templates in New project. Check the release manifest for automated results and <a href="reference.html#what-has-been-verified">verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="materials-lighting.html"><span>Previous guide</span><strong>Materials, cameras &amp; lighting </strong></a><a href="animation-audio.html"><span>Next guide</span><strong>Animation &amp; audio →</strong></a></nav></footer>
 </article>
-<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/LICENSE.md">License &amp; attribution</a></footer>
 </main>
 <aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#make-a-simple-solid-floor">Make a simple solid floor</a></li><li><a href="#drop-a-physics-ball">Drop a physics ball</a></li><li><a href="#generate-collision-from-an-existing-mesh">Generate collision from an existing mesh</a></li><li><a href="#layers-and-masks">Layers and masks</a></li><li><a href="#physics-troubleshooting">Physics troubleshooting</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
 </div>

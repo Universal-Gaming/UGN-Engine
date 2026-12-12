@@ -15,7 +15,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="wiki.css">
 <script src="wiki.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Import & organize assets", "description": "Bring images, models, sounds, and fonts into a project and manage their import settings.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/assets.html", "inLanguage": "en", "version": "0.1.0-preview.1", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Import & organize assets", "description": "Bring images, models, sounds, and fonts into a project and manage their import settings.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/assets.html", "inLanguage": "en", "version": "0.1.0-preview.3", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to guide</a>
@@ -28,7 +28,7 @@
 </header>
 <div class="wiki-layout">
 <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
-<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.1</span></div>
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.3</span></div>
 <nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
 <li><a href="index.html">UGN Editor Wiki</a></li>
 <li><a href="installation.html">Download &amp; install</a></li>
@@ -36,6 +36,7 @@
 <li><a href="workspace.html">Meet the editor</a></li>
 </ul></section>
 <section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="starter-projects.html">Play &amp; edit the starter games</a></li>
 <li><a href="first-3d-project.html">Your first 3D project</a></li>
 <li><a href="first-2d-scene.html">Your first 2D scene</a></li>
 <li><a href="scenes.html">Scenes &amp; entities</a></li>
@@ -65,7 +66,7 @@
 <main class="wiki-main" id="main">
 <div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Create &amp; design</span></div>
 <article>
-<header class="article-header"><p class="eyebrow">Create &amp; design</p><h1>Import &amp; organize assets</h1><p class="article-description">Bring images, models, sounds, and fonts into a project and manage their import settings.</p><div class="article-meta"><span>Preview 1 guide</span><span>4 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<header class="article-header"><p class="eyebrow">Create &amp; design</p><h1>Import &amp; organize assets</h1><p class="article-description">Bring images, models, sounds, and fonts into a project and manage their import settings.</p><div class="article-meta"><span>Preview 3 guide</span><span>4 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
 <div class="article-content"><p><code>res://</code> means the project's root folder. A path such as <code>res://assets/crate.glb</code> refers to <code>assets/crate.glb</code> inside that project, not a remote download. Imported source assets and engine resources have different roles: a PNG is source imagery; a material resource can reference the texture imported from that image.</p>
 <h2 id="add-an-asset">Add an asset<a class="heading-link" href="#add-an-asset" aria-label="Link to Add an asset">#</a></h2>
 <ol>
@@ -102,9 +103,9 @@
 <p>Select a Label or other Control and assign the font through its font theme override, or put the font in a shared Theme resource for a consistent interface. Adjust font size through the theme's font-size setting rather than stretching text with the entity's Scale. Test the actual characters and languages your game needs.</p>
 <p>Apply imported images to <a href="materials-lighting.html#create-a-material">materials</a>, imported sounds to <a href="animation-audio.html#play-a-sound-when-a-scene-starts">audio players</a>, and fonts to <a href="user-interface.html">UI controls</a>.</p>
 <p class="source-note">Source: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/docks/filesystem_dock.cpp">filesystem_dock.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/docks/import_dock.cpp">import_dock.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/scene/resources/resource_format_text.cpp">resource_format_text.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/modules/model_formats/gltf/editor/editor_scene_importer_gltf.cpp">editor_scene_importer_gltf.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/modules/model_formats/fbx/editor/editor_scene_importer_ufbx.cpp">editor_scene_importer_ufbx.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/import/resource_importer_dynamic_font.cpp">resource_importer_dynamic_font.cpp</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/docs/classes/FontFile.xml">FontFile.xml</a>. Source references are pinned to the Windows preview. See <a href="reference.html#what-has-been-verified">verification scope</a>.</p></div>
-<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.1</strong>. Interface and file references were checked against the preview source and supplied editor screenshots. <a href="reference.html#what-has-been-verified">Verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="scenes.html"><span>Previous guide</span><strong>Scenes &amp; entities </strong></a><a href="materials-lighting.html"><span>Next guide</span><strong>Materials, cameras &amp; lighting →</strong></a></nav></footer>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.3</strong>, built on the inherited 2.0 core with complete 2D and 3D game templates in New project. Check the release manifest for automated results and <a href="reference.html#what-has-been-verified">verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="scenes.html"><span>Previous guide</span><strong>Scenes &amp; entities </strong></a><a href="materials-lighting.html"><span>Next guide</span><strong>Materials, cameras &amp; lighting →</strong></a></nav></footer>
 </article>
-<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/LICENSE.md">License &amp; attribution</a></footer>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/LICENSE.md">License &amp; attribution</a></footer>
 </main>
 <aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#add-an-asset">Add an asset</a></li><li><a href="#common-asset-types">Common asset types</a></li><li><a href="#place-a-model">Place a model</a></li><li><a href="#move-and-rename-assets">Move and rename assets</a></li><li><a href="#keep-resources-reusable">Keep resources reusable</a></li><li><a href="#import-a-font-for-your-ui">Import a font for your UI</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
 </div>

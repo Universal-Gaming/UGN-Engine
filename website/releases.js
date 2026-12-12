@@ -48,6 +48,17 @@
         || (Date.parse(b.release.published_at) || 0) - (Date.parse(a.release.published_at) || 0))[0] || null;
   }
 
+  function starterAsset(release) {
+    return release.assets
+      .filter((asset) => asset && asset.state === "uploaded"
+        && typeof asset.name === "string"
+        && /^UGN-Starter-Games-[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+-windows-x86_64\.zip$/.test(asset.name)
+        && Number.isSafeInteger(asset.size) && asset.size > 0)
+      .map((asset) => repositoryUrl(asset.browser_download_url,
+        `/Universal-Gaming/UGN-Engine/releases/download/${release.tag_name}/${asset.name}`))
+      .find(Boolean) || null;
+  }
+
   async function updateReleasePanel() {
     const ids = ["status", "title", "subtitle", "message", "button", "version", "updated"];
     const elements = Object.fromEntries(ids.map((id) => [id, document.getElementById(`release-${id}`)]));
@@ -56,6 +67,7 @@
     const panel = elements.button.closest(".release-panel");
     const notes = document.getElementById("release-notes");
     const checksum = document.getElementById("release-checksum");
+    const starterLinks = document.querySelectorAll("[data-starter-download]");
     const downloadLinks = document.querySelectorAll("[data-preview-download]");
     const notesLinks = document.querySelectorAll("[data-release-notes]");
     // Keep the verified published package usable before, during, and after an API failure.
@@ -64,6 +76,7 @@
       url: elements.button.href,
       notesUrl: notes?.href,
       checksumUrl: checksum?.href,
+      starterUrl: starterLinks[0]?.href,
     };
     const fallbackState = panel?.dataset.releaseState || "preview";
     elements.status.setAttribute("role", "status");
@@ -82,6 +95,10 @@
       elements.button.removeAttribute("download");
       if (notes) notes.href = content.notesUrl || releasesUrl;
       for (const link of downloadLinks) link.href = elements.button.href;
+      for (const link of starterLinks) {
+        link.hidden = !content.starterUrl;
+        if (content.starterUrl) link.href = content.starterUrl;
+      }
       for (const link of notesLinks) {
         link.href = content.notesUrl || releasesUrl;
         if (link.hasAttribute("data-release-label")) link.textContent = content.version;
@@ -136,6 +153,7 @@
         updated: `${date}${size}`, url: asset.url,
         notesUrl: repositoryUrl(release.html_url, `/Universal-Gaming/UGN-Engine/releases/tag/${release.tag_name}`),
         checksumUrl,
+        starterUrl: starterAsset(release),
       });
     } catch {
       render(fallbackState, fallback);

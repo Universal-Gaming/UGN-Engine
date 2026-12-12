@@ -2,9 +2,11 @@
 
 ## Purpose and current state
 
-UGN Engine is Universal Gaming Network's open-source game engine and editor for 2D and 3D games. Its intended workflow covers creating scenes and gameplay, running a project, building it, and exporting a standalone game. The engine is developed from [Orblit](https://github.com/ChxisB/orblit), retaining upstream source, copyright notices, and license attribution.
+UGN Engine is Universal Gaming Network's game engine and editor for 2D and 3D games. Its workflow covers creating scenes and gameplay, running a project, and exporting a standalone game. The engine is developed from [Orblit 2.0](https://github.com/ChxisB/orblit), retaining upstream source, copyright notices, and license attribution.
 
-The inherited [engine/editor source](../engine/) and the [project website](https://universal-gaming.github.io/UGN-Engine/) are available. The UGN edition is in early development: a tested UGN editor release and a complete standalone-game export workflow are not yet confirmed. The stages below define future acceptance targets. They must not be reported as completed without corresponding build and runtime evidence.
+The current packaging work targets **UGN `0.1.0-preview.3`** on the inherited **`2.0.0-stable`** engine core. The Windows workflow builds the editor and matching debug/release export runtimes from one source commit. Preview 3 adds **Cosmic Collector (2D)** and **Orbital Course (3D)** directly to the native New project wizard. Each creates an independent editable game using the chosen name, folder, and renderer. The package retains the [starter folders](../samples/ugn-starters/) and provides separate standalone-game and export-template archives.
+
+Published packages are listed on the [main site's download panel](https://universal-gaming.github.io/UGN-Engine/#downloads); onboarding is in the [integrated wiki](https://universal-gaming.github.io/UGN-Engine/#wiki) and [starter-project guide](https://universal-gaming.github.io/UGN-Engine/#wiki/starter-projects). Publication remains gated on the package checks. Each package's `BUILD-INFO.json` and release notes record its source revision and completed validation. The stages below remain acceptance criteria; mark completion only for the exact build and test configuration supported by that evidence.
 
 The first platform target is **Windows x64**. Additional platforms and more demanding project sizes follow their own verification rather than inheriting a readiness claim from Windows.
 
@@ -24,11 +26,11 @@ Compilation success and editor startup are separate results. A package built suc
 
 ## 2. Verify a small 2D game
 
-Use a compact example whose expected behavior is easy to inspect: a controllable 2D object, a visible environment or obstacle, and a clear interaction or objective. Prefer project-owned or suitably licensed sample assets.
+Use [Cosmic Collector](../samples/ugn-starters/cosmic-collector/) for the initial 2D checks: a controllable character, solid obstacles, five collectible signals, and a completion screen. Its native graph validation fixture covers movement, collision, pickup counting, and completion. Keep the full creator workflow below as acceptance criteria alongside those automated assertions.
 
 Acceptance checks:
 
-1. Create a new project and scene in the packaged editor.
+1. Choose **New project → Cosmic Collector (2D)** in the packaged editor, enter a project name and location, select a renderer, and create the project. Confirm the selected settings and the generated scene, graphs, input actions, and export preset are present.
 2. Import the required assets and connect gameplay logic using the supported scripting workflow.
 3. Run the scene and verify controls, interactions, and the expected outcome.
 4. Save the project, close the editor, and reopen the project from disk.
@@ -40,7 +42,7 @@ Retain the example project, export configuration, source revision, and a concise
 
 ## 3. Verify a small 3D game
 
-Repeat the same create/run/save/reopen/export sequence with a small 3D example: a camera, simple environment, controllable object, collision, lighting, and one interaction. This checks a different set of scene, rendering, asset, and gameplay paths from the 2D example.
+Repeat the same create/run/save/reopen/export sequence by choosing **Orbital Course (3D)** in New project: a camera, station environment, controllable character, collision, lighting, and three beacons. The [starter sources](../samples/ugn-starters/orbital-course/) describe the complete project. This checks a different set of scene, rendering, asset, and gameplay paths from the 2D example.
 
 Verify that the exported game loads the expected geometry, materials, and other assets; responds to input; preserves the example's gameplay; and exits without a crash. Run it from its packaged location outside the development source tree so missing runtime dependencies and accidental source-path assumptions are visible.
 
@@ -48,16 +50,19 @@ Record the Windows version, CPU, GPU, memory, rendering settings, and package re
 
 ## 4. Make releases useful to creators
 
-Publish a preview only with enough information for another person to reproduce the result. Include the editor package, checksums, installation steps, source commit, and known limitations. When export templates or other runtime components are required, document and package their compatible versions.
+Publish a preview only with enough information for another person to reproduce the result. Include the editor package, checksums, installation steps, source commit, and known limitations. Preview 3's Windows x64 debug/release runtimes belong in `editor_data/export_templates/2.0.stable` beside the self-contained editor settings. The separate `.tpz` must contain the same runtimes, and the standalone-game ZIP must contain complete exports of both starters. Other platforms require their own matching runtime builds.
 
 Release notes should separate these results:
 
 | Area | Required evidence |
 | --- | --- |
-| Build | Successful workflow or reproducible local build record |
-| Editor startup | Actual Windows launch and diagnostic result |
+| Build | Successful workflow, source revision, and verified editor/runtime artifact hashes |
+| Editor startup | Packaged version/help, headless import/startup, and diagnostic results |
+| Native starter creation | Both cards available in New project; fresh projects preserve selected name and renderer, contain scenes/graphs/export presets, and can be created without the separate starter folders |
+| Starter gameplay | Recorded assertions for movement, collision, pickups, and completion; a startup marker alone is insufficient |
 | Project persistence | 2D and 3D save, close, and reopen checks |
-| Standalone games | Both examples exported and launched outside the editor |
+| Standalone games | Both starters exported with debug/release runtimes and launched with their project sources unavailable |
+| Rendering | Recorded automated renderer outcome, including inconclusive results; manual GUI and hardware coverage tracked separately |
 | Remaining limits | Known failures, untested platforms, and unverified workflows |
 
 The website may link published packages automatically. That link is an availability signal; the release's verification record determines which capabilities can be described as tested.

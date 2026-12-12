@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d1b">
+<title>Play &amp; edit the starter games · UGN Editor Wiki</title>
+<meta name="description" content="Choose Cosmic Collector (2D) or Orbital Course (3D) in New project, edit your game, and export a Windows build.">
+<link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/docs/starter-projects.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Play &amp; edit the starter games · UGN Editor Wiki">
+<meta property="og:description" content="Choose Cosmic Collector (2D) or Orbital Course (3D) in New project, edit your game, and export a Windows build.">
+<meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/docs/starter-projects.html">
+<meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Play & edit the starter games", "description": "Choose Cosmic Collector (2D) or Orbital Course (3D) in New project, edit your game, and export a Windows build.", "url": "https://universal-gaming.github.io/UGN-Engine/docs/starter-projects.html", "inLanguage": "en", "version": "0.1.0-preview.3", "publisher": {"@type": "Organization", "name": "Universal Gaming Network"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to guide</a>
+<header class="wiki-header">
+<a class="wiki-brand" href="../" aria-label="UGN Editor home"><img src="../favicon.svg" width="32" height="32" alt=""><strong>UGN<span>EDITOR</span></strong></a>
+<a class="wiki-name" href="index.html">Wiki</a>
+<button class="search-open" type="button" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search the wiki</span><kbd>Ctrl K</kbd></button>
+<nav aria-label="Website"><a class="home-link" href="../">Editor</a><a class="download-link" href="../#downloads">Download <span aria-hidden="true">↗</span></a></nav>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">Topics <span aria-hidden="true">☰</span></button>
+</header>
+<div class="wiki-layout">
+<aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki topics">
+<div class="version-label"><span class="version-dot"></span>Windows preview<span>0.1.0-preview.3</span></div>
+<nav aria-label="Documentation"><section class="nav-group"><h2>Start here</h2><ul>
+<li><a href="index.html">UGN Editor Wiki</a></li>
+<li><a href="installation.html">Download &amp; install</a></li>
+<li><a href="projects.html">Create &amp; manage projects</a></li>
+<li><a href="workspace.html">Meet the editor</a></li>
+</ul></section>
+<section class="nav-group"><h2>Build your first game</h2><ul>
+<li><a href="starter-projects.html" aria-current="page">Play &amp; edit the starter games</a></li>
+<li><a href="first-3d-project.html">Your first 3D project</a></li>
+<li><a href="first-2d-scene.html">Your first 2D scene</a></li>
+<li><a href="scenes.html">Scenes &amp; entities</a></li>
+</ul></section>
+<section class="nav-group"><h2>Create &amp; design</h2><ul>
+<li><a href="assets.html">Import &amp; organize assets</a></li>
+<li><a href="materials-lighting.html">Materials, cameras &amp; lighting</a></li>
+<li><a href="physics.html">Physics &amp; collisions</a></li>
+<li><a href="animation-audio.html">Animation &amp; audio</a></li>
+<li><a href="user-interface.html">Build a user interface</a></li>
+</ul></section>
+<section class="nav-group"><h2>Add behavior</h2><ul>
+<li><a href="graph-scripting.html">Graph scripting</a></li>
+<li><a href="input-playtesting.html">Input &amp; playtesting</a></li>
+</ul></section>
+<section class="nav-group"><h2>Share &amp; maintain</h2><ul>
+<li><a href="exporting.html">Exporting games</a></li>
+<li><a href="team-workflow.html">Working as a team</a></li>
+</ul></section>
+<section class="nav-group"><h2>Reference</h2><ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="reference.html">Files, versions &amp; reference</a></li>
+</ul></section></nav>
+<a class="sidebar-help" href="team-workflow.html#report-a-problem">Help improve the editor <span aria-hidden="true">↗</span></a>
+</aside>
+<main class="wiki-main" id="main">
+<div class="breadcrumb"><a href="../">UGN Editor</a><span aria-hidden="true">/</span><a href="index.html">Wiki</a><span aria-hidden="true">/</span><span>Build your first game</span></div>
+<article>
+<header class="article-header"><p class="eyebrow">Build your first game</p><h1>Play &amp; edit the starter games</h1><p class="article-description">Choose Cosmic Collector (2D) or Orbital Course (3D) in New project, edit your game, and export a Windows build.</p><div class="article-meta"><span>Preview 3 guide</span><span>11 min read</span><button class="print-button" type="button" data-print>Print / save PDF</button></div></header>
+<div class="article-content"><h2 id="choose-a-complete-starter-project">Choose a complete starter project<a class="heading-link" href="#choose-a-complete-starter-project" aria-label="Link to Choose a complete starter project">#</a></h2>
+<p>Preview 3 includes two small games directly in <strong>New project → Pick a template</strong>: <strong>Cosmic Collector (2D)</strong> and <strong>Orbital Course (3D)</strong>. Choose either to create your own editable game. Each includes its main scene, native graph scripts, input actions, original visuals, an objective, a completion display, and Restart and Quit controls. They use standard engine geometry and interface controls, so you do not need an asset pack, external font, or third-party add-on.</p>
+<div class="table-scroll"><table><thead><tr><th>Starter</th><th>What you play</th><th>What you can learn</th></tr></thead><tbody>
+<tr><td><strong>Cosmic Collector</strong></td><td>A top-down 2D station arena. Find a route around solid walls and collect five violet signals.</td><td>Character movement, collision layers, Area signals, score, one-time collection, and a completion interface.</td></tr>
+<tr><td><strong>Orbital Course</strong></td><td>A third-person 3D station. Reach three beacons, including one on a raised platform and one beyond a barrier.</td><td>Character controllers, jumping, camera follow, mouse capture/release, 3D triggers, and fall recovery.</td></tr>
+</tbody></table></div>
+<p>Both include working interface buttons, a score label, a control legend, and a win panel. These parts also provide a practical starting point for a small game menu. The packaged editor, export runtimes, and playable builds for this release target <strong>Windows x86_64</strong>.</p>
+<div class="callout"><span class="callout-title">Read the release results</span><p><code>BUILD-INFO.json</code> records the build’s automated gameplay, export, standalone-startup, and optional GUI checks. The separate validation scene checks gameplay state; the ordinary startup marker checks only that the game reached its start function. Hardware rendering, camera feel, and manual interaction still need checking on your PC.</p></div>
+
+<h2 id="create-a-game-from-a-template">Create a game from a template<a class="heading-link" href="#create-a-game-from-a-template" aria-label="Link to Create a game from a template">#</a></h2>
+<ol>
+<li>Extract the complete <a href="installation.html">Preview 3 editor ZIP</a> and launch <code>UGN-Engine.exe</code>.</li>
+<li>In the project manager, choose <strong>New project</strong> (Ctrl+N). At <strong>Pick a template</strong>, select <strong>Cosmic Collector (2D)</strong> or <strong>Orbital Course (3D)</strong>, then choose <strong>Next: Details</strong>.</li>
+<li>Enter your <strong>Project name</strong> and <strong>Location</strong>. Use a new project folder outside the editor directory. Review <strong>Create Folder</strong> and <strong>Start a Git repository</strong>, then choose <strong>Next: Renderer</strong>.</li>
+<li>Choose a renderer, then <strong>Next: Create</strong>. Compatibility is a useful starting point for a simple learning project. Review the summary and choose <strong>Create project</strong>.</li>
+<li>The editor creates an independent project containing the scenes, graphs, input settings, README, and Windows export preset. It keeps the name and renderer you selected. Open <code>main.oscn</code> in FileSystem if it is not already displayed.</li>
+<li>Press <kbd>F5</kbd> to run the saved main scene. Focus the game view or window before using the keyboard.</li>
+<li>Stop with <kbd>F8</kbd> from the editor before editing the scene.</li>
+</ol>
+<p>The two game templates are built into the editor and work offline. You do not need to copy files from <code>Starter-Projects</code> first. Changing your new project leaves the template available for the next person or project. Creating another project gives you a fresh starting copy; it does not update or replace an existing game.</p>
+<h2 id="open-an-existing-starter-folder">Open an existing starter folder<a class="heading-link" href="#open-an-existing-starter-folder" aria-label="Link to Open an existing starter folder">#</a></h2>
+<p>The package also retains <code>Starter-Projects/cosmic-collector</code> and <code>Starter-Projects/orbital-course</code> as editable folder examples. To use one, copy the complete folder into your projects directory, choose <strong>Open</strong> (Ctrl+I) in the project manager, and select the copy’s <code>project.orblit</code>. This is also the route for opening a project another team member gives you.</p>
+<p>Keep the graph files, scenes, settings, and export preset together. Opening only a scene without its project settings loses the input-action configuration. You can change the displayed project name in Project Settings; renaming a Windows folder and renaming the project’s displayed title are separate operations.</p>
+
+<h2 id="play-cosmic-collector">Play Cosmic Collector<a class="heading-link" href="#play-cosmic-collector" aria-label="Link to Play Cosmic Collector">#</a></h2>
+<p>Your cyan ship starts near the upper-left area of the arena. The five violet diamonds are signal pickups. Steer around the station’s solid obstacles and touch each signal. The score increases once for each pickup, and the completion panel appears after all five have been recovered.</p>
+<div class="table-scroll"><table><thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>
+<tr><td>WASD or arrow keys</td><td>Move around the arena.</td></tr>
+<tr><td>R or the Restart button</td><td>Reload the scene and reset the ship, score, and pickups.</td></tr>
+<tr><td>Q, Escape, or the Quit button</td><td>Close the running game.</td></tr>
+</tbody></table></div>
+<p>Try moving diagonally, sliding along a wall, and revisiting a place where you collected a signal. Diagonal movement should not be faster, walls should block the character, and returning to a collected signal should not increase the score again.</p>
+<p>In the Scene dock, <strong>Player</strong> is a CharacterBody2D with a circular collision shape and polygon visuals. Each solid wall is a StaticBody2D with its own shape. Each Signal is an Area2D that detects the player through its collision mask. <strong>HUD</strong> holds the score, buttons, controls, and completion display.</p>
+
+<h2 id="play-orbital-course">Play Orbital Course<a class="heading-link" href="#play-orbital-course" aria-label="Link to Play Orbital Course">#</a></h2>
+<p>The cyan character starts on the station deck. Find the three violet beacons, jump onto the raised platform, and find a path around the tall barrier. Touching a beacon records it once and hides its visible marker. Completing all three reveals the mission-complete panel.</p>
+<div class="table-scroll"><table><thead><tr><th>Control</th><th>Action</th></tr></thead><tbody>
+<tr><td>WASD or arrow keys</td><td>Move relative to the current camera view.</td></tr>
+<tr><td>Space</td><td>Jump.</td></tr>
+<tr><td>Shift</td><td>Sprint while moving.</td></tr>
+<tr><td>C</td><td>Crouch.</td></tr>
+<tr><td>M</td><td>Toggle captured mouse look.</td></tr>
+<tr><td>Escape</td><td>Release the pointer so you can use the visible buttons.</td></tr>
+<tr><td>R or the Restart button</td><td>Reset the course.</td></tr>
+<tr><td>Q or the Quit button</td><td>Close the game.</td></tr>
+</tbody></table></div>
+<p>The pointer begins visible. Press M when you want mouse look, and use Escape to release it. This starter includes its own capture/release graph behavior; the editor’s simpler Third person and First person templates do not automatically add that behavior.</p>
+<p>The deck has rails, but jumping can take you outside it. If the character falls below the course, the root graph returns it to the starting position and clears its velocity. Beacons already collected remain collected until you restart.</p>
+<p>Expand Player to inspect <strong>Shape</strong>, <strong>Mesh</strong>, <strong>Boom / Camera</strong>, <strong>Controller</strong>, and <strong>Input</strong>. The controller is a ThirdPersonController3D, and the sampler is a DeviceSampler. Preserve the Input controller path <code>../Controller</code> and the Controller boom path <code>../Boom</code> while experimenting.</p>
+
+<h2 id="read-the-graphs">Read the graphs<a class="heading-link" href="#read-the-graphs" aria-label="Link to Read the graphs">#</a></h2>
+<p>Open a <code>.ograph</code> file through FileSystem to inspect it in Logic/Visual. The files use UGN’s native resource syntax and graph runtime. They are not JSON, GDScript, or C# scripts.</p>
+<div class="table-scroll"><table><thead><tr><th>File</th><th>Role</th><th>Good first inspection</th></tr></thead><tbody>
+<tr><td><code>game.ograph</code></td><td>Owns score, completion, restart, quit, and startup output. The 3D version also manages pointer capture and fall recovery.</td><td>Open <code>collect</code> and follow the score update to the completion comparison.</td></tr>
+<tr><td><code>player.ograph</code> in Cosmic Collector</td><td>Reads four movement actions, multiplies direction by Speed, sets velocity, and calls move_and_slide.</td><td>Inspect the <code>_step</code> callback and its Input query.</td></tr>
+<tr><td><code>signal.ograph</code></td><td>Handles the Area’s body-entered signal, guards against repeated collection, hides the marker, and calls the game’s collect function.</td><td>Follow the false branch of the Collected check.</td></tr>
+<tr><td><code>validation.ograph</code></td><td>Drives an automated check of the real game through the separate validation scene.</td><td>Read the named check messages and success/failure branches.</td></tr>
+</tbody></table></div>
+<p>The body-entered and button-pressed connections are saved in <code>main.oscn</code>. The pickup stays alive after collection, with a flag preventing another increment. This avoids changing Area monitoring while a physics signal is being handled.</p>
+<p>Preserve the Event and Entry steps when editing. The current native Add Function workflow creates an empty function and does not yet provide the complete start-step creation path. Existing starter graphs let you inspect and extend those starts. See <a href="graph-scripting.html">Graph scripting</a> for the current UI and saving controls.</p>
+
+<h2 id="make-a-small-change-and-test-it">Make a small change and test it<a class="heading-link" href="#make-a-small-change-and-test-it" aria-label="Link to Make a small change and test it">#</a></h2>
+<ol>
+<li>In Cosmic Collector, select Player and change its exported <strong>Speed</strong>, for example from <code>260</code> to <code>200</code>. Save, run, and compare the movement.</li>
+<li>Select a complete wall parent and adjust its position. Keep its visual and collision children together. Run again and check the new route.</li>
+<li>In Orbital Course, select Player / Controller and adjust <strong>Walk Speed</strong>, <strong>Jump Speed</strong>, or <strong>Sprint Scale</strong>. Change one property at a time.</li>
+<li>Move one complete beacon or platform parent, save, and verify it remains reachable.</li>
+<li>Save graph changes through the Logic document’s File &gt; Save or Ctrl+Alt+S, and scene changes with Ctrl+S. Close and reopen the project, then replay the same check.</li>
+</ol>
+<p>Adding another pickup is a larger change than moving one. Besides duplicating the complete Signal entity and preserving its signal connection, update the completion threshold and score text in the game graph, the initial HUD text, and the project’s automated expectations. The supplied validation scene checks the original layout; changing positions or goals can correctly make it fail until the test is updated.</p>
+<p>Keep a copy or version-control checkpoint before making structural changes. The generator is for maintainers: running it deliberately replaces generated fixtures and can overwrite hand edits.</p>
+
+<h2 id="build-a-standalone-windows-game">Build a standalone Windows game<a class="heading-link" href="#build-a-standalone-windows-game" aria-label="Link to Build a standalone Windows game">#</a></h2>
+<p>Each starter includes a <strong>Windows Desktop</strong> export preset for x86_64. It embeds project data and requests a console wrapper for both Debug and Release. The matching Windows x64 Debug and Release runtimes are preinstalled in the Preview 3 editor’s <code>editor_data/export_templates/2.0.stable</code> directory.</p>
+<ol>
+<li>Keep the extracted editor’s <code>_sc_</code> marker and <code>editor_data/export_templates</code> together. The bundled runtimes need no additional download; use Manage Export Templates and the release’s matching TPZ only if restoration is necessary.</li>
+<li>Run your new or opened project with F5 and check the saved starting scene.</li>
+<li>Open <strong>Project &gt; Export…</strong> and select <strong>Windows Desktop</strong>.</li>
+<li>Read the preset’s validation messages and resolve missing templates or incompatible settings.</li>
+<li>Choose <strong>Export Project…</strong> and write to a folder outside your editable project.</li>
+<li>Keep the complete generated output, including its console wrapper and any runtime libraries. Close the editor and launch the exported game from that folder.</li>
+<li>Test input, collisions, collection, completion, restart, and quit. Check the actual exported build, not only the game running inside the editor.</li>
+</ol>
+<p>Export PCK/ZIP packages game data and does not create a standalone playable executable. See <a href="exporting.html">Exporting</a> for the difference between operations and the validation needed before distributing a build.</p>
+
+<h2 id="starter-projects-and-export-runtimes-are-different">Starter projects and export runtimes are different<a class="heading-link" href="#starter-projects-and-export-runtimes-are-different" aria-label="Link to Starter projects and export runtimes are different">#</a></h2>
+<p><strong>A starter project template</strong> contains editable scenes, graphs, settings, and assets. It supplies game content and behavior. Select it in <strong>New project</strong> to create a fresh game, or use <strong>Open</strong> for an existing project folder.</p>
+<p><strong>An export runtime</strong>, also called an export template, is the platform executable used to build a standalone game. It must match the engine version, platform, architecture, and export configuration. You install it through Manage Export Templates.</p>
+<p><strong>A playable build</strong> is the output after exporting a project with a compatible runtime. It is what a player runs without opening the editor. Downloading a starter project does not install export runtimes, and downloading a runtime does not provide a game project.</p>
+
+<h2 id="understand-the-automated-checks">Understand the automated checks<a class="heading-link" href="#understand-the-automated-checks" aria-label="Link to Understand the automated checks">#</a></h2>
+<p>The packaged editor first creates both games through the native New project form. It checks the selected project name, renderer, input settings, scenes, graphs, and export preset. The resulting independent projects are then used for play and export validation; this verifies the built-in template path.</p>
+<p>Each normal game emits <code>UGN_STARTER_READY:&lt;id&gt;</code> after its startup graph runs. The separate <code>validation.oscn</code> instantiates the real game, injects movement actions, checks the resulting position and wall collision, enters the actual pickup Areas, checks score and one-time collection, and verifies the final win flag and visible completion panel.</p>
+<p>A completed validation prints <code>UGN_STARTER_VALIDATION_PASS:&lt;id&gt;</code> and exits with code zero. A failed assertion prints a failure marker naming its check and exits with code one. Automation must require both the PASS marker and a zero exit status, because a graph compile/runtime error can stop the validation before it reaches its final result.</p>
+<p>These checks support repeatable behavior testing. They do not replace looking at the game on screen, checking camera and pointer feel, or running the standalone output on the intended Windows hardware.</p>
+<p class="source-note">Project details come from the <a href="https://github.com/Universal-Gaming/UGN-Engine/tree/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/samples/ugn-starters">Preview 3 starter sources, manifest, and generator</a>. Native API references: <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/engine/editor/project_manager/project_template.cpp">template construction</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/modules/scripting/graph_script/graph_step_kinds.cpp">graph steps</a>, <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/modules/world/controllers/device_sampler.cpp">input sampler</a>, and <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/a00a19449b67e1b9934b499bae549589005a8489/engine/editor/export/editor_export_platform_pc.cpp">export wrapper and pack options</a>. Template construction includes the Preview 3 additions; the graph, input, and export references describe unchanged native 2.0 APIs. Refer to the release’s BUILD-INFO for actual test outcomes.</p></div>
+<footer class="article-footer"><p>Written for UGN Engine <strong>0.1.0-preview.3</strong>, built on the inherited 2.0 core with complete 2D and 3D game templates in New project. Check the release manifest for automated results and <a href="reference.html#what-has-been-verified">verification scope</a>.</p><nav class="page-navigation" aria-label="Guide sequence"><a href="workspace.html"><span>Previous guide</span><strong>Meet the editor </strong></a><a href="first-3d-project.html"><span>Next guide</span><strong>Your first 3D project →</strong></a></nav></footer>
+</article>
+<footer class="wiki-footer"><span>© 2026 Universal Gaming Network</span><a href="../">Editor home</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/59eed3c3ca97c3a97c2772fa6fb2b7e768ffd05e/LICENSE.md">License &amp; attribution</a></footer>
+</main>
+<aside class="page-outline" aria-label="On this page"><p>On this page</p><ol><li><a href="#choose-a-complete-starter-project">Choose a complete starter project</a></li><li><a href="#create-a-game-from-a-template">Create a game from a template</a></li><li><a href="#open-an-existing-starter-folder">Open an existing starter folder</a></li><li><a href="#play-cosmic-collector">Play Cosmic Collector</a></li><li><a href="#play-orbital-course">Play Orbital Course</a></li><li><a href="#read-the-graphs">Read the graphs</a></li><li><a href="#make-a-small-change-and-test-it">Make a small change and test it</a></li><li><a href="#build-a-standalone-windows-game">Build a standalone Windows game</a></li><li><a href="#starter-projects-and-export-runtimes-are-different">Starter projects and export runtimes are different</a></li><li><a href="#understand-the-automated-checks">Understand the automated checks</a></li></ol><a href="#main" class="back-to-top">Back to top ↑</a></aside>
+</div>
+<dialog class="search-dialog" aria-labelledby="search-title">
+<div class="search-heading"><h2 id="search-title">Search the wiki</h2><button type="button" data-close-search aria-label="Close search">Esc <span aria-hidden="true">×</span></button></div>
+<label class="search-label" for="wiki-search">Find a topic, tool, shortcut, or problem</label>
+<input id="wiki-search" type="search" placeholder="Try: first project, collision, F5…" autocomplete="off" spellcheck="false">
+<p id="search-status" class="search-status" role="status" aria-live="polite">Start typing to search all guides.</p>
+<ul class="search-results" id="search-results"></ul>
+<div class="search-hint">Search stays in your browser. <a href="index.html#browse-the-manual">Browse all topics</a></div>
+</dialog>
+</body>
+</html>
