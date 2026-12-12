@@ -22,7 +22,14 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-PROCESS_TIMEOUT_SECONDS = 25
+PROCESS_TIMEOUT_SECONDS = 45
+# READY is emitted when the scene enters the splash's warm-up, before the splash
+# disappears. Allow its three-second warm limit and half-second fade to finish.
+POST_READY_SECONDS = 4.0
+# MovieWriter runs without frame pacing. Credit at most half the splash's 0.1 s
+# per-frame limit for each completed PNG interval, so one long frame cannot make
+# wall-clock waiting look like completed splash progress.
+MAX_FRAME_CREDIT_SECONDS = 0.05
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 DISPLAY_ERRORS = (
@@ -144,12 +151,13 @@ def _png_stats(path):
     }
 
 
-def _run_windows(command, cwd, log_path):
+def _run_windows(command, cwd, log_path, frame_directory, expected_marker):
     """Start suspended, assign a kill-on-close job, then allow the game to run.
 
     Assigning before ResumeThread prevents a console wrapper from escaping tree
-    cleanup by creating its GUI child before it enters our job. Windows runners
-    support nested jobs, including the engine console wrapper's own job.
+    cleanup by creating its GUI child before it enters our job. Wait for actual
+    post-READY frame progress, then ask only this job's windows to close normally.
+    Windows runners support nested jobs, including the console wrapper's own job.
     """
     import msvcrt
     from ctypes import wintypes as w
@@ -234,6 +242,8 @@ def _run_windows(command, cwd, log_path):
         "ResumeThread": ([w.HANDLE], w.DWORD),
         "WaitForSingleObject": ([w.HANDLE, w.DWORD], w.DWORD),
         "GetExitCodeProcess": ([w.HANDLE, ctypes.POINTER(w.DWORD)], w.BOOL),
+        "OpenProcess": ([w.DWORD, w.BOOL, w.DWORD], w.HANDLE),
+        "IsProcessInJob": ([w.HANDLE, w.HANDLE, ctypes.POINTER(w.BOOL)], w.BOOL),
         "TerminateJobObject": ([w.HANDLE, w.UINT], w.BOOL),
         "TerminateProcess": ([w.HANDLE, w.UINT], w.BOOL),
         "CloseHandle": ([w.HANDLE], w.BOOL),
@@ -241,8 +251,53 @@ def _run_windows(command, cwd, log_path):
     for name, (arguments, result_type) in signatures.items():
         function = getattr(kernel, name)
         function.argtypes, function.restype = arguments, result_type
+    user = ctypes.WinDLL("user32", use_last_error=True)
+    window_callback = ctypes.WINFUNCTYPE(w.BOOL, w.HWND, w.LPARAM)
+    user.EnumWindows.argtypes, user.EnumWindows.restype = [window_callback, w.LPARAM], w.BOOL
+    user.IsWindowVisible.argtypes, user.IsWindowVisible.restype = [w.HWND], w.BOOL
+    user.GetWindowThreadProcessId.argtypes = [w.HWND, ctypes.POINTER(w.DWORD)]
+    user.GetWindowThreadProcessId.restype = w.DWORD
+    user.PostMessageW.argtypes = [w.HWND, w.UINT, w.WPARAM, w.LPARAM]
+    user.PostMessageW.restype = w.BOOL
     process, job, assigned = ProcessInfo(), None, False
-    result = {"exit_code": None, "timed_out": False, "cleanup_errors": []}
+    result: dict[str, Any] = {
+        "exit_code": None,
+        "timed_out": False,
+        "cleanup_errors": [],
+        "startup_wait_complete": False,
+        "graceful_close_requested": False,
+        "close_requested_windows": [],
+        "post_ready_frame_seconds": 0.0,
+        "post_ready_frames": 0,
+    }
+
+    def request_owned_windows_close():
+        @window_callback
+        def visit(hwnd, _parameter):
+            if not user.IsWindowVisible(hwnd):
+                return True
+            owner = w.DWORD()
+            user.GetWindowThreadProcessId(hwnd, ctypes.byref(owner))
+            handle = kernel.OpenProcess(0x1000, False, owner.value)  # QUERY_LIMITED_INFORMATION
+            if not handle:
+                return True
+            try:
+                belongs = w.BOOL()
+                if kernel.IsProcessInJob(handle, job, ctypes.byref(belongs)) and belongs.value:
+                    # Recheck the owner before posting; never close an unrelated
+                    # console, desktop, editor, or other runner application.
+                    current = w.DWORD()
+                    user.GetWindowThreadProcessId(hwnd, ctypes.byref(current))
+                    if current.value == owner.value and user.PostMessageW(hwnd, 0x0010, 0, 0):  # WM_CLOSE
+                        result["close_requested_windows"].append({"pid": owner.value, "hwnd": int(hwnd)})
+            finally:
+                kernel.CloseHandle(handle)
+            return True
+
+        if not user.EnumWindows(visit, 0):
+            raise ctypes.WinError(ctypes.get_last_error())
+        return bool(result["close_requested_windows"])
+
     try:
         job = kernel.CreateJobObjectW(None, None)
         if not job:
@@ -285,16 +340,50 @@ def _run_windows(command, cwd, log_path):
             assigned = True
             if kernel.ResumeThread(process.hThread) == 0xFFFFFFFF:
                 raise ctypes.WinError(ctypes.get_last_error())
-            waited = kernel.WaitForSingleObject(process.hProcess, PROCESS_TIMEOUT_SECONDS * 1000)
-            if waited == 0x102:
-                result["timed_out"] = True
-            elif waited != 0:
-                raise ctypes.WinError(ctypes.get_last_error())
-            else:
-                code = w.DWORD()
-                if not kernel.GetExitCodeProcess(process.hProcess, ctypes.byref(code)):
+            running_since = time.monotonic()
+            ready_since, previous_frame_ns = None, None
+            processed_frames = 0
+            while True:
+                waited = kernel.WaitForSingleObject(process.hProcess, 100)
+                if waited == 0:
+                    code = w.DWORD()
+                    if not kernel.GetExitCodeProcess(process.hProcess, ctypes.byref(code)):
+                        raise ctypes.WinError(ctypes.get_last_error())
+                    result["exit_code"] = code.value
+                    break
+                if waited != 0x102:
                     raise ctypes.WinError(ctypes.get_last_error())
-                result["exit_code"] = code.value
+                now = time.monotonic()
+                if now - running_since >= PROCESS_TIMEOUT_SECONDS:
+                    result["timed_out"] = True
+                    break
+                if result["graceful_close_requested"]:
+                    continue
+                # The newest file can still be writing. A subsequent filename
+                # proves each earlier PNG was completed by the serial writer.
+                completed = sorted(frame_directory.glob("frame*.png"))[:-1]
+                if ready_since is None:
+                    if expected_marker not in log_path.read_text(encoding="utf-8", errors="replace"):
+                        continue
+                    ready_since = now
+                    result["ready_observed_seconds"] = round(now - running_since, 3)
+                    processed_frames = len(completed)
+                    if completed:
+                        previous_frame_ns = completed[-1].stat().st_mtime_ns
+                    continue
+                for path in completed[processed_frames:]:
+                    frame_ns = path.stat().st_mtime_ns
+                    if previous_frame_ns is not None:
+                        interval = max(0.0, (frame_ns - previous_frame_ns) / 1_000_000_000)
+                        result["post_ready_frame_seconds"] += min(interval, MAX_FRAME_CREDIT_SECONDS)
+                        result["post_ready_frames"] += 1
+                    previous_frame_ns = frame_ns
+                processed_frames = len(completed)
+                if now - ready_since >= POST_READY_SECONDS and result["post_ready_frame_seconds"] >= POST_READY_SECONDS:
+                    result["startup_wait_complete"] = True
+                    result["graceful_close_requested"] = request_owned_windows_close()
+                    if result["graceful_close_requested"]:
+                        result["close_requested_seconds"] = round(now - running_since, 3)
     except Exception as error:
         result["launch_error"] = f"{type(error).__name__}: {error}"
     finally:
@@ -320,9 +409,10 @@ def _run_windows(command, cwd, log_path):
 def check_game(binary: Path, output: Path, expected_marker: str) -> dict[str, Any]:
     """Write log/PNGs/result.json under output and return a qualified outcome.
 
-    A pass requires normal exit, the caller's game marker, and a nonuniform
-    frame from a real renderer. Renderer availability problems and flat/missing
-    frames remain inconclusive. No desktop capture or headless fallback is used.
+    A pass requires normal exit after post-READY splash settling, the caller's
+    game marker, and a nonuniform final frame from a real renderer. Renderer
+    availability problems and flat/missing frames remain inconclusive.
+    No desktop capture or headless fallback is used.
     """
     started = time.monotonic()
     binary, output = Path(binary).resolve(), Path(output).resolve()
@@ -344,6 +434,7 @@ def check_game(binary: Path, output: Path, expected_marker: str) -> dict[str, An
         "frames": [],
         "frame_directory": str(frame_directory),
         "process_timeout_seconds": PROCESS_TIMEOUT_SECONDS,
+        "post_ready_seconds_required": POST_READY_SECONDS,
         "limitation": "Nonuniform pixels establish rendered output, not gameplay correctness or hardware compatibility.",
     }
     command = [
@@ -357,14 +448,10 @@ def check_game(binary: Path, output: Path, expected_marker: str) -> dict[str, An
         "--windowed",
         "--resolution",
         "960x640",
-        "--max-fps",
-        "30",
         "--fixed-fps",
         "30",
         "--write-movie",
         str(frame_directory / "frame.png"),
-        "--quit-after",
-        "3",
         "--verbose",
     ]
     result.update(command=command, cwd=str(binary.parent))
@@ -375,7 +462,7 @@ def check_game(binary: Path, output: Path, expected_marker: str) -> dict[str, An
         elif not binary.is_file() or not expected_marker.strip():
             result.update(status="failure", reason="Missing game executable or expected startup marker.")
         else:
-            execution = _run_windows(command, binary.parent, log_path)
+            execution = _run_windows(command, binary.parent, log_path, frame_directory, expected_marker)
             result["process"] = execution
             log = ANSI.sub("", log_path.read_text(encoding="utf-8", errors="replace"))
             result["marker_found"] = expected_marker in log
@@ -401,7 +488,8 @@ def check_game(binary: Path, output: Path, expected_marker: str) -> dict[str, An
                 )
             elif execution["timed_out"]:
                 result["reason"] = (
-                    "The real-render attempt exceeded its 25-second deadline; its process tree was terminated."
+                    f"The real-render attempt exceeded its {PROCESS_TIMEOUT_SECONDS}-second deadline; "
+                    "its process tree was terminated."
                 )
             elif execution["exit_code"] != 0:
                 result.update(
@@ -414,6 +502,10 @@ def check_game(binary: Path, output: Path, expected_marker: str) -> dict[str, An
             elif not result["marker_found"]:
                 result.update(
                     status="failure", reason="The expected game startup marker was absent from the graphics run."
+                )
+            elif not execution["startup_wait_complete"]:
+                result["reason"] = (
+                    "The game exited before enough post-READY frames completed to clear the startup splash."
                 )
             elif not visible:
                 result["reason"] = (
