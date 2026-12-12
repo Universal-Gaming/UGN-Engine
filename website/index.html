@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="enhancements.css">
   <script src="site.js" defer></script>
+<style>.editor-tour{padding:5rem 0}.editor-tour details{border:1px solid #3b4166;border-radius:14px;padding:1.2rem;margin:.7rem 0;background:#101629}.editor-tour summary{cursor:pointer;font-weight:700;color:#b9a5ff}.editor-tour details[open]{border-color:#3ad8ee}.editor-tour p{line-height:1.7}.editor-tour .tour-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}.hero-art{background:radial-gradient(ellipse at center,#292050,transparent 75%)}.hero-art .product-brand{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 0 24px #7755cc66)}.editor-tour summary:focus-visible{outline:2px solid cyan}</style>
   <script src="releases.js" defer></script>
 </head>
 <body>
@@ -51,26 +52,18 @@
     <section class="hero wrap" aria-labelledby="hero-heading">
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot"></span> UNIVERSAL GAMING NETWORK</p>
-        <h1 id="hero-heading">Build your<br>next <span>universe.</span></h1>
-        <p class="hero-description">An engine for 2D and 3D games.<br class="desktop-break"> From your first scene to a standalone game.</p>
+        <h1 id="hero-heading">Build worlds<br>that <span>move.</span></h1>
+        <p class="hero-description">Meet the UGN Editor. Create scenes, organize projects and explore game development in one desktop workspace.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="getting-started.html">Start creating <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="#downloads">Check Windows releases <span aria-hidden="true">↓</span></a>
+          <a class="button button-primary" href="#downloads">Get the Windows editor <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#editor-tour">Explore the editor <span aria-hidden="true">→</span></a>
         </div>
         <p class="hero-note">Windows x64 <span aria-hidden="true">·</span> Early development</p>
       </div>
 
       <div class="hero-art" aria-hidden="true">
         <div class="art-grid"></div>
-        <div class="orbital-system">
-          <div class="orbital-halo"></div>
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="orbit orbit-three"></div>
-          <div class="planet"><div class="planet-grid"></div><div class="planet-glint"></div></div>
-          <div class="moon moon-one"></div><div class="moon moon-two"></div>
-          <div class="star star-one"></div><div class="star star-two"></div><div class="star star-three"></div>
-        </div>
+        <img class="product-brand" src="social-preview.png" alt="">
         <div class="art-caption"><span class="tiny-cross">+</span> CREATE WITHOUT LIMITS.</div>
         <div class="art-coordinate">UGN / ENGINE<br><span>THE NEXT CHAPTER</span></div>
       </div>
@@ -106,6 +99,7 @@
       </div>
     </section>
 
+    <section class="section wrap editor-tour" id="editor-tour"><p class="eyebrow">EXPLORE THE EDITOR</p><h2>From first project to first playable scene.</h2><p>Explore the workflow below. This is a guided overview, not a live editor or a claim that every feature has passed testing.</p><div class="tour-grid"><details open><summary>01 · Project manager</summary><p>Create a new project, open an existing folder or explore the Lantern Cove sample from the welcome screen.</p></details><details><summary>02 · Scene creation</summary><p>Explore the inherited 2D and 3D scene tools, organize objects and experiment with lighting and materials. Interactive validation is ongoing.</p></details><details><summary>03 · Gameplay scripting</summary><p>Learn graph scripting and experiment with gameplay behavior using the current learning guide.</p></details><details><summary>04 · Play and export</summary><p>Run small sample scenes and help validate standalone exports. Full editor-to-export validation remains a development milestone.</p></details></div><a class="button button-primary" href="getting-started.html">Learn the editor →</a></section>
     <section class="download-section" id="downloads" aria-labelledby="downloads-heading">
       <div class="wrap download-layout">
         <div class="download-heading">
