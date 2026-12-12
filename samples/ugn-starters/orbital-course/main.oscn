@@ -1,0 +1,757 @@
+[orb_scene load_steps=38 format=3]
+
+[ext_resource type="GraphScript" path="res://game.ograph" id="1"]
+
+[ext_resource type="GraphScript" path="res://signal.ograph" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="DeckMaterial"]
+albedo_color = Color(0.07, 0.11, 0.19, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="WallMaterial"]
+albedo_color = Color(0.16, 0.23, 0.36, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StepMaterial"]
+albedo_color = Color(0.18, 0.29, 0.39, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="PilotMaterial"]
+albedo_color = Color(0.27, 0.92, 0.81, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="SignalMaterial"]
+albedo_color = Color(0.63, 0.35, 1.0, 1)
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="SignalCoreMaterial"]
+albedo_color = Color(0.94, 0.84, 1.0, 1)
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="GuideMaterial"]
+albedo_color = Color(0.19, 0.7, 0.75, 1)
+shading_mode = 0
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.015, 0.022, 0.065, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.43, 0.56, 0.78, 1)
+ambient_light_energy = 0.75
+
+[sub_resource type="BoxMesh" id="DeckMesh"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxShape3D" id="DeckShape"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxMesh" id="WestRailMesh"]
+size = Vector3(0.4, 1.2, 30)
+
+[sub_resource type="BoxShape3D" id="WestRailShape"]
+size = Vector3(0.4, 1.2, 30)
+
+[sub_resource type="BoxMesh" id="EastRailMesh"]
+size = Vector3(0.4, 1.2, 30)
+
+[sub_resource type="BoxShape3D" id="EastRailShape"]
+size = Vector3(0.4, 1.2, 30)
+
+[sub_resource type="BoxMesh" id="NorthRailMesh"]
+size = Vector3(30, 1.2, 0.4)
+
+[sub_resource type="BoxShape3D" id="NorthRailShape"]
+size = Vector3(30, 1.2, 0.4)
+
+[sub_resource type="BoxMesh" id="SouthRailMesh"]
+size = Vector3(30, 1.2, 0.4)
+
+[sub_resource type="BoxShape3D" id="SouthRailShape"]
+size = Vector3(30, 1.2, 0.4)
+
+[sub_resource type="BoxMesh" id="LowStepMesh"]
+size = Vector3(4, 0.5, 3)
+
+[sub_resource type="BoxShape3D" id="LowStepShape"]
+size = Vector3(4, 0.5, 3)
+
+[sub_resource type="BoxMesh" id="SignalPlatformMesh"]
+size = Vector3(6, 1, 6)
+
+[sub_resource type="BoxShape3D" id="SignalPlatformShape"]
+size = Vector3(6, 1, 6)
+
+[sub_resource type="BoxMesh" id="BarrierMesh"]
+size = Vector3(10, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="BarrierShape"]
+size = Vector3(10, 2, 0.7)
+
+[sub_resource type="BoxMesh" id="WestObstacleMesh"]
+size = Vector3(2, 1.3, 3)
+
+[sub_resource type="BoxShape3D" id="WestObstacleShape"]
+size = Vector3(2, 1.3, 3)
+
+[sub_resource type="CapsuleShape3D" id="PilotShape"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="PilotMesh"]
+radius = 0.35
+height = 1.8
+radial_segments = 16
+rings = 4
+
+[sub_resource type="BoxShape3D" id="SignalShape"]
+size = Vector3(2.8, 3.0, 2.8)
+
+[sub_resource type="CylinderMesh" id="SignalRing"]
+top_radius = 1.2
+bottom_radius = 1.2
+height = 0.08
+radial_segments = 24
+
+[sub_resource type="SphereMesh" id="SignalCore"]
+radius = 0.36
+height = 0.72
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="SignalColumn"]
+top_radius = 0.055
+bottom_radius = 0.055
+height = 1.7
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="GridLineX"]
+size = Vector3(27.5, 0.025, 0.035)
+
+[sub_resource type="BoxMesh" id="GridLineZ"]
+size = Vector3(0.035, 0.025, 27.5)
+
+[sub_resource type="SphereMesh" id="StarMesh"]
+radius = 0.04
+height = 0.08
+radial_segments = 4
+rings = 2
+
+[node name="Main" type="Entity3D"]
+script = ExtResource("1")
+
+[node name="Space" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.85, -0.52, 0)
+light_color = Color(0.68, 0.8, 1.0, 1)
+light_energy = 1.25
+shadow_enabled = false
+
+[node name="Deck" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 0)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="Deck"]
+mesh = SubResource("DeckMesh")
+material_override = SubResource("DeckMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="Deck"]
+shape = SubResource("DeckShape")
+
+[node name="WestRail" type="StaticBody3D" parent="."]
+position = Vector3(-14.8, 0.6, 0)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="WestRail"]
+mesh = SubResource("WestRailMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="WestRail"]
+shape = SubResource("WestRailShape")
+
+[node name="EastRail" type="StaticBody3D" parent="."]
+position = Vector3(14.8, 0.6, 0)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="EastRail"]
+mesh = SubResource("EastRailMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="EastRail"]
+shape = SubResource("EastRailShape")
+
+[node name="NorthRail" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.6, -14.8)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="NorthRail"]
+mesh = SubResource("NorthRailMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="NorthRail"]
+shape = SubResource("NorthRailShape")
+
+[node name="SouthRail" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.6, 14.8)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="SouthRail"]
+mesh = SubResource("SouthRailMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="SouthRail"]
+shape = SubResource("SouthRailShape")
+
+[node name="LowStep" type="StaticBody3D" parent="."]
+position = Vector3(7, 0.25, 4.5)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="LowStep"]
+mesh = SubResource("LowStepMesh")
+material_override = SubResource("StepMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="LowStep"]
+shape = SubResource("LowStepShape")
+
+[node name="SignalPlatform" type="StaticBody3D" parent="."]
+position = Vector3(7, 0.5, 0)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="SignalPlatform"]
+mesh = SubResource("SignalPlatformMesh")
+material_override = SubResource("StepMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="SignalPlatform"]
+shape = SubResource("SignalPlatformShape")
+
+[node name="Barrier" type="StaticBody3D" parent="."]
+position = Vector3(0, 1, -4)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="Barrier"]
+mesh = SubResource("BarrierMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="Barrier"]
+shape = SubResource("BarrierShape")
+
+[node name="WestObstacle" type="StaticBody3D" parent="."]
+position = Vector3(-6, 0.65, -1)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="WestObstacle"]
+mesh = SubResource("WestObstacleMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="WestObstacle"]
+shape = SubResource("WestObstacleShape")
+
+[node name="GridX0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, -12)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ0" type="MeshInstance3D" parent="."]
+position = Vector3(-12, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, -9)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ1" type="MeshInstance3D" parent="."]
+position = Vector3(-9, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, -6)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ2" type="MeshInstance3D" parent="."]
+position = Vector3(-6, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, -3)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ3" type="MeshInstance3D" parent="."]
+position = Vector3(-3, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 0)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX5" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 3)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ5" type="MeshInstance3D" parent="."]
+position = Vector3(3, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX6" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 6)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ6" type="MeshInstance3D" parent="."]
+position = Vector3(6, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX7" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 9)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ7" type="MeshInstance3D" parent="."]
+position = Vector3(9, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX8" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 12)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ8" type="MeshInstance3D" parent="."]
+position = Vector3(12, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="Star00" type="MeshInstance3D" parent="."]
+position = Vector3(31.263328281695564, 9.968685265644563, -42.758259922848836)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star01" type="MeshInstance3D" parent="."]
+position = Vector3(4.63500162399334, 19.117396771207233, -26.60332188198331)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star02" type="MeshInstance3D" parent="."]
+position = Vector3(1.024787309376471, 8.588195783357161, -22.33929341984707)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star03" type="MeshInstance3D" parent="."]
+position = Vector3(-30.298509412453043, 6.936132045632918, -28.11378566635552)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star04" type="MeshInstance3D" parent="."]
+position = Vector3(-1.1077144813866653, 21.94341609904155, -44.19254271241423)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star05" type="MeshInstance3D" parent="."]
+position = Vector3(-31.68644193878675, 16.172725785447767, -27.54075213649005)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star06" type="MeshInstance3D" parent="."]
+position = Vector3(-24.622569967493632, 10.8893074637324, -38.02367921246727)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star07" type="MeshInstance3D" parent="."]
+position = Vector3(-26.550634952426343, 14.855992328032174, -30.445601255900563)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star08" type="MeshInstance3D" parent="."]
+position = Vector3(9.743724882699865, 11.443312735930764, -41.30355363084809)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star09" type="MeshInstance3D" parent="."]
+position = Vector3(-28.84434436426801, 24.814976076332186, -28.14520606616941)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star10" type="MeshInstance3D" parent="."]
+position = Vector3(-28.31941607083094, 16.115210134113607, -44.97423460679842)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star11" type="MeshInstance3D" parent="."]
+position = Vector3(-28.565791028568164, 24.616849969571348, -31.30893320969652)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star12" type="MeshInstance3D" parent="."]
+position = Vector3(-25.691057825562993, 24.329666445609345, -41.29855388357297)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star13" type="MeshInstance3D" parent="."]
+position = Vector3(23.1728298523826, 27.333598063336147, -24.97092394154407)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star14" type="MeshInstance3D" parent="."]
+position = Vector3(-30.263964915686866, 22.25482634191143, -44.428105083162784)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star15" type="MeshInstance3D" parent="."]
+position = Vector3(-26.590292089444574, 6.909810395703657, -25.010180785639335)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star16" type="MeshInstance3D" parent="."]
+position = Vector3(25.56849423493145, 14.978150777581348, -23.32391332946102)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star17" type="MeshInstance3D" parent="."]
+position = Vector3(17.676666200041957, 23.996550121910825, -40.71246208886786)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star18" type="MeshInstance3D" parent="."]
+position = Vector3(34.522583829926745, 22.29292464329228, -28.688839158888133)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star19" type="MeshInstance3D" parent="."]
+position = Vector3(3.8745525697680208, 9.77271631613998, -38.98557805780195)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star20" type="MeshInstance3D" parent="."]
+position = Vector3(-7.707971699252958, 27.615202869954512, -39.86089493163409)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star21" type="MeshInstance3D" parent="."]
+position = Vector3(35.1982708357056, 14.071218678794558, -42.61145543262724)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star22" type="MeshInstance3D" parent="."]
+position = Vector3(-14.872343029202703, 24.478148411814864, -34.612509136599975)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star23" type="MeshInstance3D" parent="."]
+position = Vector3(-20.503367655966127, 12.483204270860721, -29.442220086507632)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star24" type="MeshInstance3D" parent="."]
+position = Vector3(-23.846074207202776, 25.527492494735135, -20.425962482343067)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star25" type="MeshInstance3D" parent="."]
+position = Vector3(-10.10940248975593, 20.17790751656353, -42.34595417456005)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star26" type="MeshInstance3D" parent="."]
+position = Vector3(-12.088557617717719, 19.979029854517222, -32.759221132329294)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star27" type="MeshInstance3D" parent="."]
+position = Vector3(-34.30452123899684, 18.67562989775208, -42.43025491756234)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star28" type="MeshInstance3D" parent="."]
+position = Vector3(27.787716690923673, 13.7671596142783, -31.202185164335198)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star29" type="MeshInstance3D" parent="."]
+position = Vector3(-32.630335102550056, 27.51460102895718, -31.574133902909388)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star30" type="MeshInstance3D" parent="."]
+position = Vector3(17.574052103230905, 10.080297197327855, -40.26870017864611)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star31" type="MeshInstance3D" parent="."]
+position = Vector3(25.564857990546237, 22.550058693133266, -41.99711020374265)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star32" type="MeshInstance3D" parent="."]
+position = Vector3(-21.19183994849032, 24.01667864107914, -36.54288627998359)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star33" type="MeshInstance3D" parent="."]
+position = Vector3(3.4703338985866097, 11.64307733909319, -29.24408824495424)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star34" type="MeshInstance3D" parent="."]
+position = Vector3(11.637759870880764, 16.544127011469016, -44.495116607275776)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star35" type="MeshInstance3D" parent="."]
+position = Vector3(1.747114795089793, 25.564011079607884, -28.096115637413934)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 0.2, 10)
+collision_layer = 2
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Player"]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("PilotShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Player"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("PilotMesh")
+material_override = SubResource("PilotMaterial")
+
+[node name="Boom" type="CameraBoom3D" parent="Player"]
+length = 6.0
+shoulder_offset = Vector2(0.45, 0.15)
+collision_mask = 1
+
+[node name="Camera" type="Camera3D" parent="Player/Boom"]
+current = true
+fov = 70.0
+
+[node name="Controller" type="ThirdPersonController3D" parent="Player"]
+boom = EntityPath("../Boom")
+walk_speed = 5.0
+sprint_scale = 1.7
+jump_speed = 7.0
+
+[node name="Input" type="DeviceSampler" parent="Player"]
+controller = EntityPath("../Controller")
+
+[node name="Signal1" type="Area3D" parent="."]
+position = Vector3(-7, 0.1, 4)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2")
+
+[node name="Shape" type="CollisionShape3D" parent="Signal1"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("SignalShape")
+
+[node name="Ring" type="MeshInstance3D" parent="Signal1"]
+mesh = SubResource("SignalRing")
+material_override = SubResource("SignalMaterial")
+
+[node name="Column" type="MeshInstance3D" parent="Signal1"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("SignalColumn")
+material_override = SubResource("SignalMaterial")
+
+[node name="Core" type="MeshInstance3D" parent="Signal1"]
+position = Vector3(0, 1.8, 0)
+mesh = SubResource("SignalCore")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Signal2" type="Area3D" parent="."]
+position = Vector3(7, 1.1, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2")
+
+[node name="Shape" type="CollisionShape3D" parent="Signal2"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("SignalShape")
+
+[node name="Ring" type="MeshInstance3D" parent="Signal2"]
+mesh = SubResource("SignalRing")
+material_override = SubResource("SignalMaterial")
+
+[node name="Column" type="MeshInstance3D" parent="Signal2"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("SignalColumn")
+material_override = SubResource("SignalMaterial")
+
+[node name="Core" type="MeshInstance3D" parent="Signal2"]
+position = Vector3(0, 1.8, 0)
+mesh = SubResource("SignalCore")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Signal3" type="Area3D" parent="."]
+position = Vector3(0, 0.1, -10)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2")
+
+[node name="Shape" type="CollisionShape3D" parent="Signal3"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("SignalShape")
+
+[node name="Ring" type="MeshInstance3D" parent="Signal3"]
+mesh = SubResource("SignalRing")
+material_override = SubResource("SignalMaterial")
+
+[node name="Column" type="MeshInstance3D" parent="Signal3"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("SignalColumn")
+material_override = SubResource("SignalMaterial")
+
+[node name="Core" type="MeshInstance3D" parent="Signal3"]
+position = Vector3(0, 1.8, 0)
+mesh = SubResource("SignalCore")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+
+[node name="Header" type="ColorRect" parent="HUD"]
+offset_right = 960
+offset_bottom = 112
+color = Color(0.035, 0.045, 0.1, 0.98)
+mouse_filter = 2
+
+[node name="Brand" type="Label" parent="HUD"]
+offset_left = 30
+offset_top = 12
+offset_right = 480
+offset_bottom = 32
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+text = "U G N  /  STARTER MISSIONS"
+theme_override_colors/font_color = Color(0.49, 0.56, 0.75, 1)
+
+[node name="Title" type="Label" parent="HUD"]
+offset_left = 28
+offset_top = 34
+offset_right = 628
+offset_bottom = 76
+mouse_filter = 2
+theme_override_font_sizes/font_size = 29
+text = "ORBITAL COURSE"
+theme_override_colors/font_color = Color(0.9, 0.94, 1, 1)
+
+[node name="Objective" type="Label" parent="HUD"]
+offset_left = 30
+offset_top = 80
+offset_right = 700
+offset_bottom = 105
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "Reach three violet beacons. Jump the step and explore beyond the barrier."
+theme_override_colors/font_color = Color(0.55, 0.8, 0.94, 1)
+
+[node name="Score" type="Label" parent="HUD"]
+offset_left = 736
+offset_top = 22
+offset_right = 956
+offset_bottom = 54
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+text = "SIGNALS  0 / 3"
+theme_override_colors/font_color = Color(0.4, 0.96, 0.85, 1)
+
+[node name="Restart" type="Button" parent="HUD"]
+offset_left = 738
+offset_top = 64
+offset_right = 842
+offset_bottom = 98
+text = "Restart [R]"
+focus_mode = 0
+
+[node name="Quit" type="Button" parent="HUD"]
+offset_left = 852
+offset_top = 64
+offset_right = 932
+offset_bottom = 98
+text = "Quit [Q]"
+focus_mode = 0
+
+[node name="Footer" type="ColorRect" parent="HUD"]
+offset_top = 592
+offset_right = 960
+offset_bottom = 640
+color = Color(0.035, 0.045, 0.1, 0.98)
+mouse_filter = 2
+
+[node name="Controls" type="Label" parent="HUD"]
+offset_left = 30
+offset_top = 605
+offset_right = 930
+offset_bottom = 635
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "WASD / ARROWS move   •   SPACE jump   •   SHIFT sprint   •   M mouse look   •   ESC release   •   R reset"
+theme_override_colors/font_color = Color(0.68, 0.74, 0.87, 1)
+
+[node name="WinPanel" type="ColorRect" parent="HUD"]
+visible = false
+offset_left = 170
+offset_top = 238
+offset_right = 790
+offset_bottom = 408
+color = Color(0.055, 0.09, 0.18, 0.97)
+mouse_filter = 2
+
+[node name="Complete" type="Label" parent="HUD/WinPanel"]
+offset_left = 34
+offset_top = 22
+offset_right = 594
+offset_bottom = 70
+mouse_filter = 2
+theme_override_font_sizes/font_size = 36
+text = "MISSION COMPLETE"
+theme_override_colors/font_color = Color(0.4, 0.96, 0.85, 1)
+
+[node name="Message" type="Label" parent="HUD/WinPanel"]
+offset_left = 36
+offset_top = 78
+offset_right = 586
+offset_bottom = 110
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+text = "Every signal recovered. The route is yours."
+
+[node name="Again" type="Label" parent="HUD/WinPanel"]
+offset_left = 36
+offset_top = 121
+offset_right = 596
+offset_bottom = 149
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "Press R to replay, or open the graphs and make it your own."
+theme_override_colors/font_color = Color(0.68, 0.74, 0.87, 1)
+
+[connection signal="body_entered" from="Signal1" to="Signal1" method="_on_body_entered"]
+[connection signal="body_entered" from="Signal2" to="Signal2" method="_on_body_entered"]
+[connection signal="body_entered" from="Signal3" to="Signal3" method="_on_body_entered"]
+[connection signal="pressed" from="HUD/Restart" to="." method="restart"]
+[connection signal="pressed" from="HUD/Quit" to="." method="quit_game"]

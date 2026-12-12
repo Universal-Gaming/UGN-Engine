@@ -1,0 +1,18 @@
+[
+  {
+    "id": "cosmic-collector",
+    "name": "Cosmic Collector",
+    "executable": "CosmicCollector.exe",
+    "ready_marker": "UGN_STARTER_READY:cosmic-collector",
+    "validation_scene": "res://validation.oscn",
+    "validation_marker": "UGN_STARTER_VALIDATION_PASS:cosmic-collector"
+  },
+  {
+    "id": "orbital-course",
+    "name": "Orbital Course",
+    "executable": "OrbitalCourse.exe",
+    "ready_marker": "UGN_STARTER_READY:orbital-course",
+    "validation_scene": "res://validation.oscn",
+    "validation_marker": "UGN_STARTER_VALIDATION_PASS:orbital-course"
+  }
+]

@@ -1,0 +1,55 @@
+[orb_resource type="GraphScript" format=3]
+
+[resource]
+base_type = &"Entity2D"
+variables = [{"exported": false, "name": "score", "type": 2, "default": 0}, {"exported": false, "name": "won", "type": 1, "default": false}]
+signals = []
+functions = [
+{"name": "_start", "steps": [
+{"id": 1, "kind": "event", "position": Vector2(40, 60), "parameters": {}},
+{"id": 2, "kind": "singleton", "position": Vector2(400, 60), "parameters": {"name": "Input"}},
+{"id": 3, "kind": "call_method", "position": Vector2(760, 60), "parameters": {"class": "Input", "method": "set_mouse_mode", "argument_0": 0}},
+{"id": 4, "kind": "print", "position": Vector2(1120, 60), "parameters": {"text": "UGN_STARTER_READY:cosmic-collector"}}
+], "wires": [[2, 0, 3, 1], [1, 0, 3, 0], [3, 0, 4, 0]], "frames": []},
+{"name": "_frame", "steps": [
+{"id": 1, "kind": "event", "position": Vector2(40, 60), "parameters": {"arguments": [{"name": "delta", "type": 3}]}},
+{"id": 2, "kind": "sequence", "position": Vector2(400, 60), "parameters": {"pins": 2}},
+{"id": 3, "kind": "input_action", "position": Vector2(760, 60), "parameters": {"action": "restart", "state": "just_pressed"}},
+{"id": 4, "kind": "branch", "position": Vector2(1120, 60), "parameters": {}},
+{"id": 5, "kind": "call_function", "position": Vector2(40, 310), "parameters": {"function": "restart"}},
+{"id": 6, "kind": "input_action", "position": Vector2(400, 310), "parameters": {"action": "quit_game", "state": "just_pressed"}},
+{"id": 7, "kind": "branch", "position": Vector2(760, 310), "parameters": {}},
+{"id": 8, "kind": "call_function", "position": Vector2(1120, 310), "parameters": {"function": "quit_game"}}
+], "wires": [[1, 0, 2, 0], [2, 0, 4, 0], [3, 0, 4, 1], [4, 0, 5, 0], [2, 1, 7, 0], [6, 0, 7, 1], [7, 0, 8, 0]], "frames": []},
+{"name": "collect", "steps": [
+{"id": 1, "kind": "entry", "position": Vector2(40, 60), "parameters": {}},
+{"id": 2, "kind": "get", "position": Vector2(400, 60), "parameters": {"name": "won"}},
+{"id": 3, "kind": "branch", "position": Vector2(760, 60), "parameters": {}},
+{"id": 4, "kind": "set", "position": Vector2(1120, 60), "parameters": {"name": "score", "operator": "+", "value": 1}},
+{"id": 5, "kind": "get", "position": Vector2(40, 310), "parameters": {"name": "score"}},
+{"id": 6, "kind": "query_utility", "position": Vector2(400, 310), "parameters": {"function": "str", "pins": 1}},
+{"id": 7, "kind": "operator", "position": Vector2(760, 310), "parameters": {"operator": "+", "a": "SIGNALS  "}},
+{"id": 8, "kind": "operator", "position": Vector2(1120, 310), "parameters": {"operator": "+", "b": " / 5"}},
+{"id": 9, "kind": "entity_at_path", "position": Vector2(40, 560), "parameters": {"path": "HUD/Score"}},
+{"id": 10, "kind": "call_method", "position": Vector2(400, 560), "parameters": {"class": "Label", "method": "set_text"}},
+{"id": 11, "kind": "print", "position": Vector2(760, 560), "parameters": {}},
+{"id": 12, "kind": "operator", "position": Vector2(1120, 560), "parameters": {"operator": ">=", "b": 5}},
+{"id": 13, "kind": "branch", "position": Vector2(40, 810), "parameters": {}},
+{"id": 14, "kind": "set", "position": Vector2(400, 810), "parameters": {"name": "won", "value": true}},
+{"id": 15, "kind": "entity_at_path", "position": Vector2(760, 810), "parameters": {"path": "HUD/WinPanel"}},
+{"id": 16, "kind": "set_property", "position": Vector2(1120, 810), "parameters": {"class": "CanvasItem", "property": "visible", "value": true}},
+{"id": 17, "kind": "print", "position": Vector2(40, 1060), "parameters": {"text": "UGN_STARTER_WIN:cosmic-collector"}}
+], "wires": [[1, 0, 3, 0], [2, 0, 3, 1], [3, 1, 4, 0], [5, 0, 6, 0], [6, 0, 7, 1], [7, 0, 8, 0], [9, 0, 10, 1], [8, 0, 10, 2], [4, 0, 10, 0], [8, 0, 11, 1], [10, 0, 11, 0], [5, 0, 12, 0], [11, 0, 13, 0], [12, 0, 13, 1], [13, 0, 14, 0], [15, 0, 16, 1], [14, 0, 16, 0], [16, 0, 17, 0]], "frames": []},
+{"name": "restart", "steps": [
+{"id": 1, "kind": "entry", "position": Vector2(40, 60), "parameters": {}},
+{"id": 2, "kind": "stage", "position": Vector2(400, 60), "parameters": {}},
+{"id": 3, "kind": "call_method", "position": Vector2(760, 60), "parameters": {"class": "Stage", "method": "reload_current_scene"}}
+], "wires": [[2, 0, 3, 1], [1, 0, 3, 0]], "frames": []},
+{"name": "quit_game", "steps": [
+{"id": 1, "kind": "entry", "position": Vector2(40, 60), "parameters": {}},
+{"id": 2, "kind": "singleton", "position": Vector2(400, 60), "parameters": {"name": "Input"}},
+{"id": 3, "kind": "call_method", "position": Vector2(760, 60), "parameters": {"class": "Input", "method": "set_mouse_mode", "argument_0": 0}},
+{"id": 4, "kind": "stage", "position": Vector2(1120, 60), "parameters": {}},
+{"id": 5, "kind": "call_method", "position": Vector2(40, 310), "parameters": {"class": "Stage", "method": "quit", "argument_0": 0}}
+], "wires": [[2, 0, 3, 1], [1, 0, 3, 0], [4, 0, 5, 1], [3, 0, 5, 0]], "frames": []}
+]

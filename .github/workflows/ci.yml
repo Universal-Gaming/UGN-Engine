@@ -7,11 +7,26 @@ on:
       - 'website/**'
       - '.github/workflows/website.yml'
       - 'README.md'
+      # These Windows-preview-only files are validated by ugn-preview.yml.
+      # Engine code and shared build actions still trigger the full platform CI.
+      - '.github/workflows/ugn-preview.yml'
+      - '.github/actions/ugn-preview-artifacts/**'
+      - 'dist/scripts/ugn_windows_preview.py'
+      - 'dist/scripts/ugn_windows_gui_check.py'
+      - 'dist/ugn-preview-version.txt'
+      - 'samples/ugn-starters/**'
   pull_request:
     paths-ignore:
       - 'website/**'
       - '.github/workflows/website.yml'
       - 'README.md'
+      # The dedicated Windows workflow also validates preview pull requests.
+      - '.github/workflows/ugn-preview.yml'
+      - '.github/actions/ugn-preview-artifacts/**'
+      - 'dist/scripts/ugn_windows_preview.py'
+      - 'dist/scripts/ugn_windows_gui_check.py'
+      - 'dist/ugn-preview-version.txt'
+      - 'samples/ugn-starters/**'
   workflow_dispatch:
 
 # A new push cancels the older run of a pull request. A run on main always finishes.

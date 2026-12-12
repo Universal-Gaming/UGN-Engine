@@ -1,0 +1,774 @@
+[orb_scene load_steps=13 format=3]
+
+[ext_resource type="GraphScript" path="res://game.ograph" id="1"]
+
+[ext_resource type="GraphScript" path="res://player.ograph" id="2"]
+
+[ext_resource type="GraphScript" path="res://signal.ograph" id="3"]
+
+[sub_resource type="CircleShape2D" id="PlayerShape"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="SignalShape"]
+radius = 23.0
+
+[sub_resource type="RectangleShape2D" id="WestShape"]
+size = Vector2(16, 472)
+
+[sub_resource type="RectangleShape2D" id="EastShape"]
+size = Vector2(16, 472)
+
+[sub_resource type="RectangleShape2D" id="NorthShape"]
+size = Vector2(928, 16)
+
+[sub_resource type="RectangleShape2D" id="SouthShape"]
+size = Vector2(928, 16)
+
+[sub_resource type="RectangleShape2D" id="FirstWallShape"]
+size = Vector2(28, 216)
+
+[sub_resource type="RectangleShape2D" id="SecondWallShape"]
+size = Vector2(28, 244)
+
+[sub_resource type="RectangleShape2D" id="CrossbarShape"]
+size = Vector2(160, 26)
+
+[node name="Main" type="Entity2D"]
+script = ExtResource("1")
+
+[node name="DeepSpace" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 640, 0, 640)
+color = Color(0.018, 0.026, 0.07, 1)
+
+[node name="Star00" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(766, 348)
+
+[node name="Star01" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(894, 451)
+
+[node name="Star02" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(126, 555)
+
+[node name="Star03" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(565, 539)
+
+[node name="Star04" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(579, 255)
+
+[node name="Star05" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(416, 374)
+
+[node name="Star06" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(899, 539)
+
+[node name="Star07" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(195, 319)
+
+[node name="Star08" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(204, 372)
+
+[node name="Star09" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(180, 412)
+
+[node name="Star10" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(175, 392)
+
+[node name="Star11" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(741, 260)
+
+[node name="Star12" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(306, 509)
+
+[node name="Star13" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(451, 492)
+
+[node name="Star14" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(662, 352)
+
+[node name="Star15" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(144, 350)
+
+[node name="Star16" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(416, 299)
+
+[node name="Star17" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(633, 234)
+
+[node name="Star18" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(658, 507)
+
+[node name="Star19" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(699, 409)
+
+[node name="Star20" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(600, 273)
+
+[node name="Star21" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(649, 312)
+
+[node name="Star22" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(595, 441)
+
+[node name="Star23" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(615, 547)
+
+[node name="Star24" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(896, 427)
+
+[node name="Star25" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(656, 257)
+
+[node name="Star26" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(679, 413)
+
+[node name="Star27" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(313, 190)
+
+[node name="Star28" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(529, 381)
+
+[node name="Star29" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(701, 312)
+
+[node name="Star30" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(849, 156)
+
+[node name="Star31" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(486, 413)
+
+[node name="Star32" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(159, 447)
+
+[node name="Star33" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(234, 500)
+
+[node name="Star34" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(895, 355)
+
+[node name="Star35" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(318, 417)
+
+[node name="Star36" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(485, 525)
+
+[node name="Star37" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(420, 269)
+
+[node name="Star38" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(186, 300)
+
+[node name="Star39" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(98, 357)
+
+[node name="Star40" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(692, 268)
+
+[node name="Star41" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(362, 272)
+
+[node name="Star42" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(832, 301)
+
+[node name="Star43" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(582, 489)
+
+[node name="Star44" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(496, 466)
+
+[node name="Star45" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(624, 144)
+
+[node name="Star46" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(519, 551)
+
+[node name="Star47" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(468, 564)
+
+[node name="Star48" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(275, 425)
+
+[node name="Star49" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(338, 447)
+
+[node name="Star50" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(446, 482)
+
+[node name="Star51" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(709, 488)
+
+[node name="Star52" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(72, 354)
+
+[node name="Star53" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(843, 184)
+
+[node name="Star54" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(457, 453)
+
+[node name="Star55" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(502, 377)
+
+[node name="Star56" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(816, 186)
+
+[node name="Star57" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(875, 321)
+
+[node name="Star58" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(388, 399)
+
+[node name="Star59" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(529, 356)
+
+[node name="Star60" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(116, 342)
+
+[node name="Star61" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(495, 334)
+
+[node name="Star62" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(346, 318)
+
+[node name="Star63" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(320, 359)
+
+[node name="Star64" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(819, 224)
+
+[node name="Star65" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(782, 293)
+
+[node name="Star66" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(560, 562)
+
+[node name="Star67" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(105, 480)
+
+[node name="Star68" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(96, 469)
+
+[node name="Star69" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(607, 263)
+
+[node name="Star70" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(851, 477)
+
+[node name="Star71" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(904, 435)
+
+[node name="Star72" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(397, 211)
+
+[node name="Star73" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(625, 268)
+
+[node name="West" type="StaticBody2D" parent="."]
+position = Vector2(24, 352)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="West"]
+shape = SubResource("WestShape")
+
+[node name="Edge" type="Polygon2D" parent="West"]
+polygon = PackedVector2Array(-8.0, -236.0, 8.0, -236.0, 8.0, 236.0, -8.0, 236.0)
+color = Color(0.24, 0.39, 0.65, 1)
+
+[node name="Face" type="Polygon2D" parent="West"]
+polygon = PackedVector2Array(-6.0, -234.0, 6.0, -234.0, 6.0, 234.0, -6.0, 234.0)
+color = Color(0.07, 0.105, 0.2, 1)
+
+[node name="East" type="StaticBody2D" parent="."]
+position = Vector2(936, 352)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="East"]
+shape = SubResource("EastShape")
+
+[node name="Edge" type="Polygon2D" parent="East"]
+polygon = PackedVector2Array(-8.0, -236.0, 8.0, -236.0, 8.0, 236.0, -8.0, 236.0)
+color = Color(0.24, 0.39, 0.65, 1)
+
+[node name="Face" type="Polygon2D" parent="East"]
+polygon = PackedVector2Array(-6.0, -234.0, 6.0, -234.0, 6.0, 234.0, -6.0, 234.0)
+color = Color(0.07, 0.105, 0.2, 1)
+
+[node name="North" type="StaticBody2D" parent="."]
+position = Vector2(480, 120)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="North"]
+shape = SubResource("NorthShape")
+
+[node name="Edge" type="Polygon2D" parent="North"]
+polygon = PackedVector2Array(-464.0, -8.0, 464.0, -8.0, 464.0, 8.0, -464.0, 8.0)
+color = Color(0.24, 0.39, 0.65, 1)
+
+[node name="Face" type="Polygon2D" parent="North"]
+polygon = PackedVector2Array(-462.0, -6.0, 462.0, -6.0, 462.0, 6.0, -462.0, 6.0)
+color = Color(0.07, 0.105, 0.2, 1)
+
+[node name="South" type="StaticBody2D" parent="."]
+position = Vector2(480, 584)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="South"]
+shape = SubResource("SouthShape")
+
+[node name="Edge" type="Polygon2D" parent="South"]
+polygon = PackedVector2Array(-464.0, -8.0, 464.0, -8.0, 464.0, 8.0, -464.0, 8.0)
+color = Color(0.24, 0.39, 0.65, 1)
+
+[node name="Face" type="Polygon2D" parent="South"]
+polygon = PackedVector2Array(-462.0, -6.0, 462.0, -6.0, 462.0, 6.0, -462.0, 6.0)
+color = Color(0.07, 0.105, 0.2, 1)
+
+[node name="FirstWall" type="StaticBody2D" parent="."]
+position = Vector2(320, 320)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="FirstWall"]
+shape = SubResource("FirstWallShape")
+
+[node name="Edge" type="Polygon2D" parent="FirstWall"]
+polygon = PackedVector2Array(-14.0, -108.0, 14.0, -108.0, 14.0, 108.0, -14.0, 108.0)
+color = Color(0.24, 0.39, 0.65, 1)
+
+[node name="Face" type="Polygon2D" parent="FirstWall"]
+polygon = PackedVector2Array(-12.0, -106.0, 12.0, -106.0, 12.0, 106.0, -12.0, 106.0)
+color = Color(0.07, 0.105, 0.2, 1)
+
+[node name="SecondWall" type="StaticBody2D" parent="."]
+position = Vector2(620, 380)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="SecondWall"]
+shape = SubResource("SecondWallShape")
+
+[node name="Edge" type="Polygon2D" parent="SecondWall"]
+polygon = PackedVector2Array(-14.0, -122.0, 14.0, -122.0, 14.0, 122.0, -14.0, 122.0)
+color = Color(0.24, 0.39, 0.65, 1)
+
+[node name="Face" type="Polygon2D" parent="SecondWall"]
+polygon = PackedVector2Array(-12.0, -120.0, 12.0, -120.0, 12.0, 120.0, -12.0, 120.0)
+color = Color(0.07, 0.105, 0.2, 1)
+
+[node name="Crossbar" type="StaticBody2D" parent="."]
+position = Vector2(780, 340)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="Crossbar"]
+shape = SubResource("CrossbarShape")
+
+[node name="Edge" type="Polygon2D" parent="Crossbar"]
+polygon = PackedVector2Array(-80.0, -13.0, 80.0, -13.0, 80.0, 13.0, -80.0, 13.0)
+color = Color(0.24, 0.39, 0.65, 1)
+
+[node name="Face" type="Polygon2D" parent="Crossbar"]
+polygon = PackedVector2Array(-78.0, -11.0, 78.0, -11.0, 78.0, 11.0, -78.0, 11.0)
+color = Color(0.07, 0.105, 0.2, 1)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(120, 220)
+motion_mode = 1
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2")
+
+[node name="Shape" type="CollisionShape2D" parent="Player"]
+shape = SubResource("PlayerShape")
+
+[node name="Hull" type="Polygon2D" parent="Player"]
+polygon = PackedVector2Array(0, -20, 16, 15, 0, 9, -16, 15)
+color = Color(0.35, 0.98, 0.85, 1)
+
+[node name="Cockpit" type="Polygon2D" parent="Player"]
+polygon = PackedVector2Array(0, -12, 6, 6, -6, 6)
+color = Color(0.92, 1.0, 1.0, 1)
+
+[node name="Signal1" type="Area2D" parent="."]
+position = Vector2(140, 500)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="Signal1"]
+shape = SubResource("SignalShape")
+
+[node name="Halo" type="Polygon2D" parent="Signal1"]
+polygon = PackedVector2Array(0, -26, 26, 0, 0, 26, -26, 0)
+color = Color(0.3, 0.19, 0.57, 1)
+
+[node name="Core" type="Polygon2D" parent="Signal1"]
+polygon = PackedVector2Array(0, -17, 17, 0, 0, 17, -17, 0)
+color = Color(0.72, 0.5, 1.0, 1)
+
+[node name="Spark" type="Polygon2D" parent="Signal1"]
+polygon = PackedVector2Array(0, -8, 8, 0, 0, 8, -8, 0)
+color = Color(0.96, 0.91, 1.0, 1)
+
+[node name="Signal2" type="Area2D" parent="."]
+position = Vector2(440, 180)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="Signal2"]
+shape = SubResource("SignalShape")
+
+[node name="Halo" type="Polygon2D" parent="Signal2"]
+polygon = PackedVector2Array(0, -26, 26, 0, 0, 26, -26, 0)
+color = Color(0.3, 0.19, 0.57, 1)
+
+[node name="Core" type="Polygon2D" parent="Signal2"]
+polygon = PackedVector2Array(0, -17, 17, 0, 0, 17, -17, 0)
+color = Color(0.72, 0.5, 1.0, 1)
+
+[node name="Spark" type="Polygon2D" parent="Signal2"]
+polygon = PackedVector2Array(0, -8, 8, 0, 0, 8, -8, 0)
+color = Color(0.96, 0.91, 1.0, 1)
+
+[node name="Signal3" type="Area2D" parent="."]
+position = Vector2(540, 500)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="Signal3"]
+shape = SubResource("SignalShape")
+
+[node name="Halo" type="Polygon2D" parent="Signal3"]
+polygon = PackedVector2Array(0, -26, 26, 0, 0, 26, -26, 0)
+color = Color(0.3, 0.19, 0.57, 1)
+
+[node name="Core" type="Polygon2D" parent="Signal3"]
+polygon = PackedVector2Array(0, -17, 17, 0, 0, 17, -17, 0)
+color = Color(0.72, 0.5, 1.0, 1)
+
+[node name="Spark" type="Polygon2D" parent="Signal3"]
+polygon = PackedVector2Array(0, -8, 8, 0, 0, 8, -8, 0)
+color = Color(0.96, 0.91, 1.0, 1)
+
+[node name="Signal4" type="Area2D" parent="."]
+position = Vector2(780, 200)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="Signal4"]
+shape = SubResource("SignalShape")
+
+[node name="Halo" type="Polygon2D" parent="Signal4"]
+polygon = PackedVector2Array(0, -26, 26, 0, 0, 26, -26, 0)
+color = Color(0.3, 0.19, 0.57, 1)
+
+[node name="Core" type="Polygon2D" parent="Signal4"]
+polygon = PackedVector2Array(0, -17, 17, 0, 0, 17, -17, 0)
+color = Color(0.72, 0.5, 1.0, 1)
+
+[node name="Spark" type="Polygon2D" parent="Signal4"]
+polygon = PackedVector2Array(0, -8, 8, 0, 0, 8, -8, 0)
+color = Color(0.96, 0.91, 1.0, 1)
+
+[node name="Signal5" type="Area2D" parent="."]
+position = Vector2(840, 500)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="Signal5"]
+shape = SubResource("SignalShape")
+
+[node name="Halo" type="Polygon2D" parent="Signal5"]
+polygon = PackedVector2Array(0, -26, 26, 0, 0, 26, -26, 0)
+color = Color(0.3, 0.19, 0.57, 1)
+
+[node name="Core" type="Polygon2D" parent="Signal5"]
+polygon = PackedVector2Array(0, -17, 17, 0, 0, 17, -17, 0)
+color = Color(0.72, 0.5, 1.0, 1)
+
+[node name="Spark" type="Polygon2D" parent="Signal5"]
+polygon = PackedVector2Array(0, -8, 8, 0, 0, 8, -8, 0)
+color = Color(0.96, 0.91, 1.0, 1)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+
+[node name="Header" type="ColorRect" parent="HUD"]
+offset_right = 960
+offset_bottom = 112
+color = Color(0.035, 0.045, 0.1, 0.98)
+mouse_filter = 2
+
+[node name="Brand" type="Label" parent="HUD"]
+offset_left = 30
+offset_top = 12
+offset_right = 480
+offset_bottom = 32
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+text = "U G N  /  STARTER MISSIONS"
+theme_override_colors/font_color = Color(0.49, 0.56, 0.75, 1)
+
+[node name="Title" type="Label" parent="HUD"]
+offset_left = 28
+offset_top = 34
+offset_right = 628
+offset_bottom = 76
+mouse_filter = 2
+theme_override_font_sizes/font_size = 29
+text = "COSMIC COLLECTOR"
+theme_override_colors/font_color = Color(0.9, 0.94, 1, 1)
+
+[node name="Objective" type="Label" parent="HUD"]
+offset_left = 30
+offset_top = 80
+offset_right = 700
+offset_bottom = 105
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "Recover five violet signals. Find a path around the station walls."
+theme_override_colors/font_color = Color(0.55, 0.8, 0.94, 1)
+
+[node name="Score" type="Label" parent="HUD"]
+offset_left = 736
+offset_top = 22
+offset_right = 956
+offset_bottom = 54
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+text = "SIGNALS  0 / 5"
+theme_override_colors/font_color = Color(0.4, 0.96, 0.85, 1)
+
+[node name="Restart" type="Button" parent="HUD"]
+offset_left = 738
+offset_top = 64
+offset_right = 842
+offset_bottom = 98
+text = "Restart [R]"
+focus_mode = 0
+
+[node name="Quit" type="Button" parent="HUD"]
+offset_left = 852
+offset_top = 64
+offset_right = 932
+offset_bottom = 98
+text = "Quit [Q]"
+focus_mode = 0
+
+[node name="Footer" type="ColorRect" parent="HUD"]
+offset_top = 592
+offset_right = 960
+offset_bottom = 640
+color = Color(0.035, 0.045, 0.1, 0.98)
+mouse_filter = 2
+
+[node name="Controls" type="Label" parent="HUD"]
+offset_left = 30
+offset_top = 605
+offset_right = 930
+offset_bottom = 635
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "WASD / ARROWS  move     •     R  restart     •     Q / ESC  quit"
+theme_override_colors/font_color = Color(0.68, 0.74, 0.87, 1)
+
+[node name="WinPanel" type="ColorRect" parent="HUD"]
+visible = false
+offset_left = 170
+offset_top = 238
+offset_right = 790
+offset_bottom = 408
+color = Color(0.055, 0.09, 0.18, 0.97)
+mouse_filter = 2
+
+[node name="Complete" type="Label" parent="HUD/WinPanel"]
+offset_left = 34
+offset_top = 22
+offset_right = 594
+offset_bottom = 70
+mouse_filter = 2
+theme_override_font_sizes/font_size = 36
+text = "MISSION COMPLETE"
+theme_override_colors/font_color = Color(0.4, 0.96, 0.85, 1)
+
+[node name="Message" type="Label" parent="HUD/WinPanel"]
+offset_left = 36
+offset_top = 78
+offset_right = 586
+offset_bottom = 110
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+text = "Every signal recovered. The route is yours."
+
+[node name="Again" type="Label" parent="HUD/WinPanel"]
+offset_left = 36
+offset_top = 121
+offset_right = 596
+offset_bottom = 149
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "Press R to replay, or open the graphs and make it your own."
+theme_override_colors/font_color = Color(0.68, 0.74, 0.87, 1)
+
+[connection signal="body_entered" from="Signal1" to="Signal1" method="_on_body_entered"]
+[connection signal="body_entered" from="Signal2" to="Signal2" method="_on_body_entered"]
+[connection signal="body_entered" from="Signal3" to="Signal3" method="_on_body_entered"]
+[connection signal="body_entered" from="Signal4" to="Signal4" method="_on_body_entered"]
+[connection signal="body_entered" from="Signal5" to="Signal5" method="_on_body_entered"]
+[connection signal="pressed" from="HUD/Restart" to="." method="restart"]
+[connection signal="pressed" from="HUD/Quit" to="." method="quit_game"]

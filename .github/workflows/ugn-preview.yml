@@ -1,15 +1,34 @@
 name: UGN Windows Preview
 
 on:
+  push:
+    branches: [main]
+    # A new version publishes once. Packaging fixes can retry an unpublished
+    # version; prepare skips versions whose tag or release already exists.
+    paths:
+      - .github/workflows/ugn-preview.yml
+      - .github/actions/ugn-preview-artifacts/**
+      - dist/scripts/ugn_windows_preview.py
+      - dist/scripts/ugn_windows_gui_check.py
+      - dist/ugn-preview-version.txt
+      - samples/ugn-starters/**
+  pull_request:
+    paths:
+      - .github/workflows/ugn-preview.yml
+      - .github/actions/ugn-preview-artifacts/**
+      - dist/scripts/ugn_windows_preview.py
+      - dist/scripts/ugn_windows_gui_check.py
+      - dist/ugn-preview-version.txt
+      - samples/ugn-starters/**
   workflow_dispatch:
     inputs:
       preview_version:
-        description: UGN preview version (separate from the inherited engine version)
-        required: true
-        default: 0.1.0-preview.1
+        description: Override dist/ugn-preview-version.txt (leave empty to use the file)
+        required: false
+        default: ""
         type: string
       publish:
-        description: Publish a public prerelease (enable only after reviewing GUI quality)
+        description: Publish a new public prerelease after all editor and export checks pass
         required: true
         default: false
         type: boolean
@@ -19,34 +38,85 @@ permissions:
 
 concurrency:
   group: ugn-windows-preview-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTHONIOENCODING: utf8
+  SCONS_CACHE_MSVC_CONFIG: true
+  # Keep the editor and both runtime templates on identical module/render flags.
+  UGN_SCONS_FLAGS: >-
+    arch=x86_64
+    production=yes
+    debug_symbols=no
+    use_static_cpp=yes
+    module_text_system_fallback_enabled=yes
+    windows_subsystem=gui
+    d3d12=yes
+    angle=yes
+    accesskit=yes
 
 jobs:
-  windows:
-    name: Build and check Windows x64 editor
+  prepare:
+    name: Resolve preview version and publication
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      preview-version: ${{ steps.version.outputs.preview-version }}
+      should-build: ${{ steps.version.outputs.should-build }}
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - name: Check out this exact source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Validate the requested version and skip existing releases
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UGN_PREVIEW_OVERRIDE: ${{ inputs.preview_version }}
+          UGN_PUBLISH_REQUESTED: ${{ inputs.publish }}
+        run: python .github/actions/ugn-preview-artifacts/artifacts.py prepare
+
+  build:
+    name: Build Windows x64 ${{ matrix.target }}
+    needs: prepare
+    if: needs.prepare.outputs.should-build == 'true'
     runs-on: windows-latest
     timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          # Retain the editor cache populated by Preview 1.
+          - target: editor
+            cache-name: ugn-windows-x64-preview
+          - target: template_debug
+            cache-name: ugn-windows-x64-template-debug-preview
+          - target: template_release
+            cache-name: ugn-windows-x64-template-release-preview
     defaults:
       run:
         shell: bash
     env:
-      PYTHONIOENCODING: utf8
-      SCONS_CACHE_MSVC_CONFIG: true
-      UGN_PREVIEW_VERSION: ${{ inputs.preview_version }}
-    outputs:
-      preview-version: ${{ steps.package.outputs.preview-version }}
-      package-name: ${{ steps.package.outputs.package-name }}
+      UGN_PREVIEW_VERSION: ${{ needs.prepare.outputs.preview-version }}
+      UGN_BUILD_TARGET: ${{ matrix.target }}
     steps:
-      - name: Check out the requested source revision
+      # Separate checkouts are required: scons-build removes editor sources when
+      # building a template. No target can alter another target's source tree.
+      - name: Check out this exact source revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ github.sha }}
           submodules: recursive
           persist-credentials: false
 
-      - name: Restore preview build cache
+      - name: Restore target build cache
         uses: ./.github/actions/scons-cache-restore
         with:
-          cache-name: ugn-windows-x64-preview
+          cache-name: ${{ matrix.cache-name }}
         continue-on-error: true
 
       - name: Set up SCons
@@ -57,8 +127,8 @@ jobs:
       - name: Validate preview version and UGN source identity
         run: python ./dist/scripts/ugn_windows_preview.py --check-source
 
-      # Match the upstream release dependencies. A missing dependency fails the
-      # preview instead of silently removing a renderer or accessibility support.
+      # These dependencies are mandatory for all three targets. Do not silently
+      # remove a renderer or accessibility support when an SDK download fails.
       - name: Fetch Direct3D 12 dependencies
         timeout-minutes: 20
         run: python ./dist/scripts/install_d3d12_sdk_windows.py
@@ -74,90 +144,143 @@ jobs:
       - name: Verify required x64 SDK files
         run: python ./dist/scripts/ugn_windows_preview.py --check-dependencies
 
-      - name: Compile the Windows x64 editor
+      - name: Compile the Windows x64 target
         uses: ./.github/actions/scons-build
         with:
           platform: windows
-          target: editor
+          target: ${{ matrix.target }}
           build-name: ugn-preview
-          scons-flags: >-
-            arch=x86_64
-            production=yes
-            debug_symbols=no
-            use_static_cpp=yes
-            module_text_system_fallback_enabled=yes
-            windows_subsystem=gui
-            d3d12=yes
-            angle=yes
-            accesskit=yes
+          scons-flags: ${{ env.UGN_SCONS_FLAGS }}
 
-      - name: Save preview build cache
+      - name: Save target build cache
         if: ${{ !cancelled() && env.CACHE_TIMESTAMP != '' }}
         uses: ./.github/actions/scons-cache-save
         with:
-          cache-name: ugn-windows-x64-preview
+          cache-name: ${{ matrix.cache-name }}
         continue-on-error: true
 
-      - name: Package and smoke check the renamed editor
+      - name: Stage binaries, SDK notices and source manifest
+        run: >-
+          python .github/actions/ugn-preview-artifacts/artifacts.py stage
+          --target "$UGN_BUILD_TARGET" --output "out/ugn-build/$UGN_BUILD_TARGET"
+
+      - name: Upload the verified target inputs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ugn-windows-build-${{ matrix.target }}-${{ github.run_id }}
+          path: out/ugn-build/${{ matrix.target }}/
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 1
+          overwrite: true
+          retention-days: 7
+
+  package:
+    name: Package editor, templates and standalone starter games
+    needs: [prepare, build]
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      UGN_PREVIEW_VERSION: ${{ needs.prepare.outputs.preview-version }}
+    steps:
+      - name: Check out this exact source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Download all three target artifacts separately
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: ugn-windows-build-*-${{ github.run_id }}
+          path: out/ugn-build-input
+          merge-multiple: false
+
+      - name: Verify provenance, checksums and duplicate DLL consistency
+        run: >-
+          python .github/actions/ugn-preview-artifacts/artifacts.py merge
+          --input out/ugn-build-input
+
+      # The packaging script must fail unless editor launch, project play,
+      # template installation, export and standalone-game execution all pass.
+      - name: Package and run editor and standalone-export checks
         id: package
-        timeout-minutes: 15
+        timeout-minutes: 30
         run: python ./dist/scripts/ugn_windows_preview.py
 
-      - name: Upload the preview ZIP and headless-check results for review
+      - name: Verify every release ZIP and template archive
+        run: >-
+          python .github/actions/ugn-preview-artifacts/artifacts.py verify-release
+          --directory out/ugn-preview
+
+      - name: Upload the checked release packages
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ugn-windows-preview-${{ github.run_id }}
           path: |
             out/ugn-preview/*.zip
+            out/ugn-preview/*.tpz
             out/ugn-preview/SHA256SUMS.txt
             out/ugn-preview/release-notes.md
           if-no-files-found: error
+          compression-level: 0
           overwrite: true
           retention-days: 30
 
-      - name: Upload smoke-check logs
+      - name: Upload validation logs and input provenance
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ugn-windows-smoke-logs-${{ github.run_id }}
-          path: out/ugn-preview/logs/
+          path: |
+            out/ugn-preview/logs/
+            out/ugn-preview-inputs.json
+            out/ugn-build-input/*/build-manifest.json
           if-no-files-found: ignore
           overwrite: true
           retention-days: 30
 
   publish:
-    name: Publish the manually requested UGN prerelease
-    if: inputs.publish
-    needs: windows
+    name: Publish the checked Windows prerelease
+    needs: [prepare, package]
+    if: needs.prepare.outputs.publish == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
       REPOSITORY: ${{ github.repository }}
       SOURCE_COMMIT: ${{ github.sha }}
-      PREVIEW_VERSION: ${{ needs.windows.outputs.preview-version }}
+      PREVIEW_VERSION: ${{ needs.prepare.outputs.preview-version }}
     steps:
-      - name: Download the checked package
+      - name: Check out release verification helper
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Download only the checked release packages
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: ugn-windows-preview-${{ github.run_id }}
           path: release
 
-      - name: Verify downloaded package checksum
-        working-directory: release
-        run: sha256sum --check SHA256SUMS.txt
+      - name: Verify all downloaded payloads
+        run: >-
+          python .github/actions/ugn-preview-artifacts/artifacts.py verify-release
+          --directory release
 
-      # The ugn-v prefix deliberately avoids the upstream release.yml v* trigger.
-      # Do not overwrite an existing preview tag or release; use a new version.
-      - name: Create a prerelease for this exact source revision
-        working-directory: release
-        run: |
-          gh release create "ugn-v$PREVIEW_VERSION" ./*.zip ./SHA256SUMS.txt \
-            --repo "$REPOSITORY" \
-            --target "$SOURCE_COMMIT" \
-            --title "UGN Engine $PREVIEW_VERSION — Windows x64 preview" \
-            --notes-file release-notes.md \
-            --prerelease \
-            --latest=false
+      # Only a private draft with an unchanged same-source tag can be resumed.
+      # Existing assets must match SHA-256 and size; no tag or asset is overwritten.
+      - name: Publish or resume the checked private draft
+        run: python .github/actions/ugn-preview-artifacts/publish.py release

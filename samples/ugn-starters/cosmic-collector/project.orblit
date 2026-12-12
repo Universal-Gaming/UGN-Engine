@@ -1,0 +1,26 @@
+config_version=5
+
+[application]
+config/name="UGN / Cosmic Collector"
+run/main_scene="res://main.oscn"
+config/description="A complete native graph starter for UGN Engine. See README.md."
+
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=640
+window/size/window_width_override=960
+window/size/window_height_override=640
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.018, 0.026, 0.07, 1)
+
+[input]
+move_left={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":65), Object(InputEventKey,"physical_keycode":4194319)]}
+move_right={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":68), Object(InputEventKey,"physical_keycode":4194321)]}
+move_forward={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":87), Object(InputEventKey,"physical_keycode":4194320)]}
+move_back={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":83), Object(InputEventKey,"physical_keycode":4194322)]}
+restart={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":82)]}
+quit_game={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":81), Object(InputEventKey,"physical_keycode":4194305)]}
