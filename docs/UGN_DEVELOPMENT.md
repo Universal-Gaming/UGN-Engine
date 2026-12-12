@@ -48,6 +48,12 @@ Record the Windows version, CPU, GPU, memory, rendering settings, and package re
 
 ## 4. Make releases useful to creators
 
+The isolated [Windows export validation workflow](UGN_WINDOWS_EXPORTS.md) builds
+matched editor/debug/release targets and checks real native 2D/3D exports outside
+the editor. Its Actions artifacts and runtime report provide evidence for the
+automated portion of this stage; they do not replace the interactive acceptance
+checks above. A build-only or incomplete workflow must still be reported as such.
+
 Publish a preview only with enough information for another person to reproduce the result. Include the editor package, checksums, installation steps, source commit, and known limitations. When export templates or other runtime components are required, document and package their compatible versions.
 
 Release notes should separate these results:

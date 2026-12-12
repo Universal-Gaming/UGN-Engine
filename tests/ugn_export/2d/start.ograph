@@ -1,0 +1,12 @@
+[orb_resource type="GraphScript" format=3]
+
+[resource]
+base_type = &"Entity2D"
+functions = [{
+"name": "_start",
+"steps": [{"id": 1, "kind": "event", "position": Vector2(0, 0), "parameters": {}}, {"id": 2, "kind": "print", "position": Vector2(220, 0), "parameters": {"text": "UGN_EXPORT_SMOKE_2D_READY"}}, {"id": 3, "kind": "wait", "position": Vector2(440, 0), "parameters": {"seconds": 0.05}}, {"id": 4, "kind": "print", "position": Vector2(660, 0), "parameters": {"text": "UGN_EXPORT_SMOKE_2D_TICKED"}}],
+"wires": [[1, 0, 2, 0], [2, 0, 3, 0], [3, 0, 4, 0]],
+"frames": []
+}]
+variables = []
+signals = []

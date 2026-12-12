@@ -1,0 +1,37 @@
+[orb_scene load_steps=5 format=3]
+
+[ext_resource type="GraphScript" path="res://start.ograph" id="1_graph"]
+[ext_resource type="Texture2D" path="res://badge.svg" id="2_texture"]
+
+[sub_resource type="RectangleShape2D" id="BodyShape"]
+size = Vector2(56, 56)
+
+[sub_resource type="RectangleShape2D" id="FloorShape"]
+size = Vector2(600, 24)
+
+[node name="ExportSmoke2D" type="Entity2D"]
+script = ExtResource("1_graph")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 20.0
+text = "UGN Engine | 2D export smoke scene"
+
+[node name="Body" type="RigidBody2D" parent="."]
+position = Vector2(320, 90)
+
+[node name="Sprite" type="Sprite2D" parent="Body"]
+texture = ExtResource("2_texture")
+
+[node name="Shape" type="CollisionShape2D" parent="Body"]
+shape = SubResource("BodyShape")
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(320, 320)
+
+[node name="Shape" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("FloorShape")
+
+[node name="VisibleFloor" type="Polygon2D" parent="Floor"]
+color = Color(0.21, 0.93, 1, 1)
+polygon = PackedVector2Array(-300, -12, 300, -12, 300, 12, -300, 12)

@@ -1,0 +1,202 @@
+name: UGN Windows export validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [development/windows-export-workflow]
+
+# Development artifacts only. This workflow cannot publish a release or website.
+permissions:
+  contents: read
+
+concurrency:
+  group: ugn-windows-exports-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONIOENCODING: utf8
+  UGN_PREVIEW_VERSION: 0.1.0-preview.2
+  SCONS_CACHE_MSVC_CONFIG: true
+
+jobs:
+  build:
+    name: Windows x64 ${{ matrix.target }}
+    runs-on: windows-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [editor, template_debug, template_release]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the exact source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Restore this target's build cache
+        uses: ./.github/actions/scons-cache-restore
+        with:
+          cache-name: ugn-windows-x64-${{ matrix.target == 'editor' && 'preview' || matrix.target }}
+        continue-on-error: true
+
+      - name: Set up the pinned compiler driver
+        uses: ./.github/actions/setup-scons
+        with:
+          python-version: "3.12"
+
+      - name: Check source identity and packaging invariants
+        run: |
+          python dist/scripts/ugn_windows_preview.py --check-source
+          python -m unittest discover -s dist/scripts/tests -p test_ugn_windows_exports.py -v
+
+      - name: Fetch Direct3D 12 dependencies
+        timeout-minutes: 20
+        run: python dist/scripts/install_d3d12_sdk_windows.py
+
+      - name: Fetch ANGLE
+        timeout-minutes: 20
+        run: python dist/scripts/install_angle.py
+
+      - name: Fetch AccessKit
+        timeout-minutes: 10
+        run: python dist/scripts/install_accesskit.py
+
+      - name: Verify all required x64 dependencies
+        run: python dist/scripts/ugn_windows_preview.py --check-dependencies
+
+      # Each target has its own checkout: the upstream action removes editor/
+      # before compiling templates so editor code cannot leak into a game.
+      - name: Compile the matched Windows target
+        uses: ./.github/actions/scons-build
+        with:
+          platform: windows
+          target: ${{ matrix.target }}
+          build-name: ugn-preview
+          scons-flags: >-
+            arch=x86_64
+            precision=single
+            production=yes
+            debug_symbols=no
+            use_static_cpp=yes
+            module_text_system_fallback_enabled=yes
+            windows_subsystem=gui
+            d3d12=yes
+            angle=yes
+            accesskit=yes
+
+      - name: Save this target's build cache
+        if: ${{ !cancelled() && env.CACHE_TIMESTAMP != '' }}
+        uses: ./.github/actions/scons-cache-save
+        with:
+          cache-name: ugn-windows-x64-${{ matrix.target == 'editor' && 'preview' || matrix.target }}
+        continue-on-error: true
+
+      - name: Package and execute the renamed editor checks
+        if: matrix.target == 'editor'
+        timeout-minutes: 15
+        run: python dist/scripts/ugn_windows_preview.py
+
+      - name: Package and identify the actual compiled template
+        if: matrix.target != 'editor'
+        timeout-minutes: 5
+        env:
+          TEMPLATE_TARGET: ${{ matrix.target }}
+        run: python dist/scripts/ugn_windows_exports.py stage-template --target "$TEMPLATE_TARGET"
+
+      - name: Upload the editor input for export validation
+        if: matrix.target == 'editor'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ugn-export-input-editor-${{ github.run_id }}
+          path: |
+            out/ugn-preview/*.zip
+            out/ugn-preview/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload the template input for export validation
+        if: matrix.target != 'editor'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ugn-export-input-${{ matrix.target }}-${{ github.run_id }}
+          path: out/ugn-export-components/${{ matrix.target }}/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain process logs even if a check fails
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ugn-export-build-logs-${{ matrix.target }}-${{ github.run_id }}
+          path: |
+            out/ugn-preview/logs/
+            out/ugn-exports/logs/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  export:
+    name: Export and launch 2D and 3D standalone games
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the same source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Download the matched editor
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ugn-export-input-editor-${{ github.run_id }}
+          path: out/ugn-export-inputs/editor
+
+      - name: Download the matched debug template
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ugn-export-input-template_debug-${{ github.run_id }}
+          path: out/ugn-export-inputs/template_debug
+
+      - name: Download the matched release template
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ugn-export-input-template_release-${{ github.run_id }}
+          path: out/ugn-export-inputs/template_release
+
+      - name: Export both fixtures and run all four games outside the editor
+        timeout-minutes: 20
+        run: python dist/scripts/ugn_windows_exports.py verify
+
+      - name: Upload the verified editor, templates, examples and evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ugn-windows-editor-and-exports-${{ github.run_id }}
+          path: |
+            out/ugn-exports/*.zip
+            out/ugn-exports/*.tpz
+            out/ugn-exports/SHA256SUMS.txt
+            out/ugn-exports/export-checks.json
+            out/ugn-exports/release-notes.md
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Retain export and standalone runtime logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ugn-windows-export-logs-${{ github.run_id }}
+          path: out/ugn-exports/logs/
+          if-no-files-found: ignore
+          retention-days: 30
