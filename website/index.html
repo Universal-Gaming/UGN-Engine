@@ -22,7 +22,9 @@
   <meta name="twitter:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="enhancements.css">
   <script src="site.js" defer></script>
+  <script src="releases.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +37,7 @@
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="#overview">Overview</a>
-        <a href="#documentation">Documentation</a>
+        <a href="getting-started.html">Get started</a>
         <a href="#downloads">Downloads</a>
         <a class="nav-source" href="https://github.com/Universal-Gaming/UGN-Engine">View source <span aria-hidden="true">↗</span></a>
       </nav>
@@ -49,8 +51,8 @@
         <h1 id="hero-heading">Build your<br>next <span>universe.</span></h1>
         <p class="hero-description">An open-source engine. A creative foundation.<br class="desktop-break"> A new chapter for the worlds you want to make.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#downloads">Explore UGN Engine <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="https://github.com/Universal-Gaming/UGN-Engine">Browse the source <span aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="getting-started.html">Start creating <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#downloads">Check Windows releases <span aria-hidden="true">↓</span></a>
         </div>
         <p class="hero-note">Built on Orblit <span aria-hidden="true">·</span> MIT-licensed engine <span aria-hidden="true">·</span> Early development</p>
       </div>
@@ -105,20 +107,22 @@
       <div class="wrap download-layout">
         <div class="download-heading">
           <p class="eyebrow">02 / GET THE ENGINE</p>
-          <h2 id="downloads-heading">The first build.<br><span class="gradient-text">A new beginning.</span></h2>
-          <p>This is where you'll find UGN Engine releases, starting with a Windows desktop preview.</p>
+          <h2 id="downloads-heading">Your next step.<br><span class="gradient-text">Get the engine.</span></h2>
+          <p>Find the latest published UGN Windows editor here. Preview builds are labeled clearly, with release notes alongside each download.</p>
           <a class="text-link" href="https://github.com/Universal-Gaming/UGN-Engine/commits/main/">Follow development <span aria-hidden="true">↗</span></a>
         </div>
         <article class="release-panel" aria-labelledby="release-title">
-          <div class="release-topline"><span class="release-label">UGN ENGINE</span><span class="release-status"><span class="status-dot"></span> IN PREPARATION</span></div>
+          <div class="release-topline"><span class="release-label">UGN ENGINE</span><span class="release-status"><span class="status-dot" aria-hidden="true"></span><span id="release-status" role="status" aria-live="polite">RELEASE AVAILABILITY</span></span></div>
           <div class="release-platform">
             <svg viewBox="0 0 44 44" width="46" height="46" fill="currentColor" aria-hidden="true"><path d="M4 8.5 19 6.4V21H4zm17-2.4L40 3.5V21H21zM4 23h15v14.6L4 35.5zm17 0h19v17.5l-19-2.6z"/></svg>
-            <div><h3 id="release-title">Windows preview</h3><p>First UGN editor build</p></div>
+            <div><h3 id="release-title">Windows editor</h3><p id="release-subtitle">UGN edition · Windows x64</p></div>
           </div>
-          <p class="release-message">No UGN editor download is available yet. The first preview will be posted after the build has been compiled and checked.</p>
-          <div class="release-details"><span>Windows x64</span><span>Based on Orblit</span></div>
-          <a class="button button-secondary release-button" href="https://github.com/Universal-Gaming/UGN-Engine/releases">Check release availability <span aria-hidden="true">↗</span></a>
-          <p class="release-footnote">Comfortable building from source? <a href="https://orblitengine.com/docs/start/run-the-avalonia-editor/">Read the upstream build guide.</a></p>
+          <p class="release-message" id="release-message">Windows builds appear here once they are published. The release page always has the latest available downloads and notes.</p>
+          <div class="release-details"><span>Windows x64</span><span id="release-version">Check published releases</span></div>
+          <a class="button button-secondary release-button" id="release-button" href="https://github.com/Universal-Gaming/UGN-Engine/releases">Check release availability <span aria-hidden="true">↗</span></a>
+          <p class="release-footnote"><a id="release-notes" href="https://github.com/Universal-Gaming/UGN-Engine/releases">Release notes</a> · <a href="getting-started.html#source">Build from source</a></p>
+          <p class="release-footnote" id="release-updated">Availability is checked against UGN's published GitHub releases.</p>
+          <noscript><p class="release-footnote">Open GitHub Releases above to see current downloads.</p></noscript>
         </article>
       </div>
     </section>
@@ -126,12 +130,22 @@
     <section class="section wrap documentation" id="documentation" aria-labelledby="documentation-heading">
       <div class="docs-heading">
         <div><p class="eyebrow">03 / FIND YOUR STARTING POINT</p><h2 id="documentation-heading">A little guidance.<br><span class="muted">A lot to explore.</span></h2></div>
-        <p>Start with the upstream guides and the reference files in our fork. UGN-specific guides will grow alongside our editor.</p>
+        <p>Find your way into UGN Engine, choose the right learning resources, and understand the difference between a preview download and the source code.</p>
       </div>
       <div class="doc-links">
-        <a class="doc-link" href="https://orblitengine.com/docs/"><span class="doc-index">01 / LEARN</span><h3>Orblit documentation <span aria-hidden="true">↗</span></h3><p>Upstream guides for scenes, scripting, physics, and exporting games.</p><span class="doc-tag">UPSTREAM RESOURCE</span></a>
+        <a class="doc-link" href="getting-started.html"><span class="doc-index">01 / START</span><h3>Your UGN starting point <span aria-hidden="true">→</span></h3><p>Downloads, source setup, a focused learning path, and answers to common questions.</p><span class="doc-tag">UGN GUIDE</span></a>
         <a class="doc-link" href="https://github.com/Universal-Gaming/UGN-Engine/tree/main/docs"><span class="doc-index">02 / REFERENCE</span><h3>Engine reference <span aria-hidden="true">↗</span></h3><p>Explore the class documentation and technical reference source in UGN's repository.</p><span class="doc-tag">UGN REPOSITORY</span></a>
-        <a class="doc-link" href="https://orblitengine.com/docs/start/run-the-avalonia-editor/"><span class="doc-index">03 / BUILD</span><h3>Build from source <span aria-hidden="true">↗</span></h3><p>Understand the upstream build requirements and how the editor is compiled.</p><span class="doc-tag">UPSTREAM BUILD GUIDE</span></a>
+        <a class="doc-link" href="https://orblitengine.com/docs/start/your-first-graph-script/"><span class="doc-index">03 / LEARN</span><h3>Your first graph script <span aria-hidden="true">↗</span></h3><p>Learn visual scripting with the upstream guide to steps, values, and connections.</p><span class="doc-tag">UPSTREAM TUTORIAL</span></a>
+      </div>
+    </section>
+
+    <section class="section wrap faq-section" aria-labelledby="faq-heading">
+      <p class="eyebrow">A FEW THINGS TO KNOW</p>
+      <h2 id="faq-heading">Before you begin.</h2>
+      <div class="faq-list">
+        <details><summary>Can I use the editor in this browser?</summary><p>This website provides documentation and release downloads. UGN Engine is a separate desktop editor; check the Windows release panel above for availability.</p></details>
+        <details><summary>What is the difference between UGN Engine and Orblit?</summary><p>UGN Engine is Universal Gaming Network's fork of Orblit. The inherited engine features come from that open-source foundation, while UGN's branding and changes are developed in our own repository. <a href="getting-started.html#about">Read the project overview.</a></p></details>
+        <details><summary>Where should I start learning?</summary><p>Begin with the <a href="getting-started.html#learn">UGN learning path</a>. The current source uses graph scripting and C/C++; some older upstream tutorials still describe C# and do not match this version.</p></details>
       </div>
     </section>
 
@@ -143,7 +157,7 @@
   </main>
 
   <footer class="site-footer wrap">
-    <div class="footer-top"><a class="brand" href="./" aria-label="UGN Engine home"><img src="favicon.svg" width="32" height="32" alt=""><span>UGN<span class="brand-light">ENGINE</span></span></a><nav aria-label="Footer navigation"><a href="https://universalgaming.us/">UGN Network</a><a href="https://github.com/Universal-Gaming/UGN-Engine">GitHub</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/main/LICENSE.md">License &amp; attribution</a></nav></div>
+    <div class="footer-top"><a class="brand" href="./" aria-label="UGN Engine home"><img src="favicon.svg" width="32" height="32" alt=""><span>UGN<span class="brand-light">ENGINE</span></span></a><nav aria-label="Footer navigation"><a href="getting-started.html">Get started</a><a href="https://universalgaming.us/">UGN Network</a><a href="https://github.com/Universal-Gaming/UGN-Engine">GitHub</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/main/LICENSE.md">License &amp; attribution</a></nav></div>
     <div class="footer-bottom"><p>© <span id="year">2026</span> Universal Gaming Network.</p><p>UGN Engine is a fork of <a href="https://github.com/ChxisB/orblit">Orblit</a>. Credit to its contributors and the open-source projects it builds on.</p></div>
   </footer>
 </body>

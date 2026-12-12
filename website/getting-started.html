@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b18">
+  <title>Get started — UGN Engine</title>
+  <meta name="description" content="Get started with UGN Engine: find published Windows editor downloads, explore the source, and learn the current graph scripting workflow.">
+  <link rel="canonical" href="https://universal-gaming.github.io/UGN-Engine/getting-started.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UGN Engine">
+  <meta property="og:title" content="Get started — UGN Engine">
+  <meta property="og:description" content="Your starting point for downloads, source setup, and learning UGN Engine.">
+  <meta property="og:url" content="https://universal-gaming.github.io/UGN-Engine/getting-started.html">
+  <meta property="og:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="UGN Engine wordmark with purple and cyan orbital artwork on a deep navy background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Get started — UGN Engine">
+  <meta name="twitter:description" content="Your starting point for downloads, source setup, and learning UGN Engine.">
+  <meta name="twitter:image" content="https://universal-gaming.github.io/UGN-Engine/social-preview.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="enhancements.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="./" aria-label="UGN Engine home"><img src="favicon.svg" width="38" height="38" alt=""><span>UGN<span class="brand-light">ENGINE</span></span></a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="./#overview">Overview</a>
+        <a href="getting-started.html" aria-current="page">Get started</a>
+        <a href="./#downloads">Downloads</a>
+        <a class="nav-source" href="https://github.com/Universal-Gaming/UGN-Engine">View source <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero wrap" aria-labelledby="guide-heading">
+      <p class="eyebrow">UGN ENGINE / GET STARTED</p>
+      <h1 id="guide-heading">Start small.<br><span class="gradient-text">Build your world.</span></h1>
+      <p>Get oriented, find an editor download, and choose a useful first project. This guide connects UGN's source and releases with the learning resources that fit the current engine.</p>
+      <div class="guide-actions"><a class="button button-primary" href="./#downloads">Check Windows releases <span aria-hidden="true">→</span></a><a class="text-link" href="#source">Explore the source <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <div class="guide-layout wrap">
+      <nav class="guide-nav" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#about">01 · The project</a></li>
+          <li><a href="#download">02 · Get an editor</a></li>
+          <li><a href="#source">03 · Explore the source</a></li>
+          <li><a href="#learn">04 · Learn the basics</a></li>
+          <li><a href="#help">05 · Get help</a></li>
+        </ul>
+      </nav>
+
+      <div class="guide-content">
+        <section class="guide-section" id="about" aria-labelledby="about-heading">
+          <p class="eyebrow">01 / THE PROJECT</p>
+          <h2 id="about-heading">An open foundation, a UGN direction.</h2>
+          <p>UGN Engine is Universal Gaming Network's fork of <a href="https://github.com/ChxisB/orblit">Orblit</a>. The inherited engine and editor provide the starting point; UGN's branding and changes live in <a href="https://github.com/Universal-Gaming/UGN-Engine">our repository</a>. Upstream credit and license notices remain part of the project.</p>
+          <p>The project is in early development. Use each release's notes to see what was built and verified, which platforms it supports, and what still needs work.</p>
+          <div class="note-box"><p><strong>The website and the editor are separate.</strong> This site is your guide and download hub. The editor is a desktop application; its availability is shown in the Windows release panel.</p></div>
+        </section>
+
+        <section class="guide-section" id="download" aria-labelledby="download-heading">
+          <p class="eyebrow">02 / GET AN EDITOR</p>
+          <h2 id="download-heading">Start with a published build.</h2>
+          <ol class="step-list">
+            <li><strong>Check the Windows release panel.</strong> It looks for a published UGN Windows x64 editor package and links to the download when one is available. If the automatic check cannot finish, use GitHub Releases directly.</li>
+            <li><strong>Read the release notes.</strong> Confirm the platform, version, installation steps, and known limitations. Preview builds are labeled separately from stable releases.</li>
+            <li><strong>Try a small project first.</strong> Once a build is available, follow its installation instructions. Make a copy of any existing project before trying it with a preview editor.</li>
+          </ol>
+          <div class="guide-actions"><a class="button button-secondary" href="./#downloads">View Windows availability <span aria-hidden="true">→</span></a><a class="text-link" href="https://github.com/Universal-Gaming/UGN-Engine/releases">All UGN releases <span aria-hidden="true">↗</span></a></div>
+        </section>
+
+        <section class="guide-section" id="source" aria-labelledby="source-heading">
+          <p class="eyebrow">03 / EXPLORE THE SOURCE</p>
+          <h2 id="source-heading">See how the engine works.</h2>
+          <p>You can browse the code on GitHub or download a working copy with Git. These commands retrieve the repository; compiling the editor is a separate step.</p>
+          <div class="code-block">
+            <pre><code id="clone-command">git clone https://github.com/Universal-Gaming/UGN-Engine.git
+cd UGN-Engine</code></pre>
+            <button class="copy-button" type="button" data-copy-target="clone-command">Copy commands</button>
+            <p class="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <ul>
+            <li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/main/engine"><strong>Engine source</strong></a> — the engine and editor implementation.</li>
+            <li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/main/docs"><strong>Reference documentation</strong></a> — technical documentation kept with the source.</li>
+            <li><a href="https://github.com/Universal-Gaming/UGN-Engine/tree/main/website"><strong>Website source</strong></a> — the pages you are reading now.</li>
+          </ul>
+          <h3>Build from source</h3>
+          <p>The upstream build guide uses Python 3, SCons, and a C++ toolchain. On Windows, it calls for Visual Studio with the C++ workload. Start with the <a href="https://orblitengine.com/docs/start/run-the-avalonia-editor/">upstream build instructions</a>, then check UGN's <a href="https://github.com/Universal-Gaming/UGN-Engine/actions">build results</a> and release notes for the revision you are using.</p>
+          <div class="note-box"><p><strong>Build verification matters.</strong> The upstream guide says its Windows and Linux commands have not been run as written. Treat that guide as a starting point, and consult the actual build result before assuming a UGN binary is ready.</p></div>
+        </section>
+
+        <section class="guide-section" id="learn" aria-labelledby="learn-heading">
+          <p class="eyebrow">04 / LEARN THE BASICS</p>
+          <h2 id="learn-heading">Make one thing happen.</h2>
+          <p>Keep your first experiment small: one scene, one object, and one visible change. That gives you a useful way to learn the editor and recognize when something is working.</p>
+          <ol class="step-list">
+            <li><strong>Get oriented.</strong> Read the <a href="https://orblitengine.com/docs/">upstream documentation overview</a> to understand the engine's scene, asset, and scripting workflow.</li>
+            <li><strong>Try a graph script.</strong> Follow <a href="https://orblitengine.com/docs/start/your-first-graph-script/">Your first graph script</a> to learn how steps and values connect. Some screenshots show an older editor layout, so follow the accompanying text as well.</li>
+            <li><strong>Test your change.</strong> Run the scene, save the project, and reopen it. When the small example works, move on to the <a href="https://orblitengine.com/docs/start/export-a-game/">upstream game export guide</a> and check the export support provided by your editor build.</li>
+          </ol>
+          <div class="note-box"><p><strong>Choose tutorials for the current engine.</strong> Orblit 2.0 removed C#. Its older <a href="https://orblitengine.com/docs/start/your-first-project/">first-project tutorial</a> explicitly says it is awaiting a rewrite. Start with graph scripting and the current C/C++ documentation instead of following that older C# example.</p></div>
+        </section>
+
+        <section class="guide-section" id="help" aria-labelledby="help-heading">
+          <p class="eyebrow">05 / GET HELP</p>
+          <h2 id="help-heading">Bring the details with you.</h2>
+          <p>When asking for help, include your operating system, the release version or source commit, the exact error, and the steps that reproduce it. A small example project or screenshot can make a problem much easier to understand.</p>
+          <div class="guide-actions"><a class="button button-primary" href="https://discord.universalgaming.us">Join UGN on Discord <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/Universal-Gaming/UGN-Engine/actions">View build results <span aria-hidden="true">↗</span></a></div>
+          <h3>Project credit</h3>
+          <p>UGN Engine builds on Orblit and its open-source dependencies. See the repository's <a href="https://github.com/Universal-Gaming/UGN-Engine/blob/main/LICENSE.md">license and attribution</a> when modifying or distributing the project.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <div class="footer-top"><a class="brand" href="./" aria-label="UGN Engine home"><img src="favicon.svg" width="32" height="32" alt=""><span>UGN<span class="brand-light">ENGINE</span></span></a><nav aria-label="Footer navigation"><a href="./">UGN Engine home</a><a href="https://universalgaming.us/">UGN Network</a><a href="https://github.com/Universal-Gaming/UGN-Engine">GitHub</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/main/LICENSE.md">License &amp; attribution</a></nav></div>
+    <div class="footer-bottom"><p>© <span id="year">2026</span> Universal Gaming Network.</p><p>UGN Engine is a fork of <a href="https://github.com/ChxisB/orblit">Orblit</a>. Credit to its contributors and the open-source projects it builds on.</p></div>
+  </footer>
+</body>
+</html>

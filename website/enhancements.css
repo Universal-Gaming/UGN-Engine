@@ -1,0 +1,391 @@
+/* Shared accessibility and guide styles, layered over the original cosmic design. */
+:root {
+  scroll-padding-top: 110px;
+}
+
+main, .guide-content, .guide-section, .code-block {
+  min-width: 0;
+}
+
+:where(a, button, summary):focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.site-nav > a, .footer-top nav > a, .text-link, .guide-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.site-nav > a {
+  white-space: nowrap;
+}
+
+.site-nav a[aria-current], .guide-nav a[aria-current] {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+
+.menu-toggle {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.hero-description {
+  font-size: clamp(16px, 1.3vw, 17px);
+}
+
+.hero-note, .release-footnote, .release-details span,
+.footer-top nav, .footer-bottom {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.release-message, .feature p, .doc-link p,
+.community-section p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.release-topline {
+  flex-wrap: wrap;
+}
+
+.release-label, .release-status {
+  font-size: 11px;
+}
+
+.release-platform p {
+  font-size: 13px;
+}
+
+.doc-index, .doc-tag {
+  font-size: 11px;
+}
+
+.release-footnote a, .footer-bottom a,
+.guide-content a:not(.button):not(.text-link) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.guide-hero {
+  padding-block: clamp(54px, 7vw, 90px) 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-hero h1 {
+  max-width: 920px;
+  margin: 0 0 24px;
+  font-size: clamp(38px, 5.6vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.guide-hero > p:not(.eyebrow) {
+  max-width: 720px;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.8;
+}
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+  padding-block: 52px 80px;
+}
+
+.guide-nav {
+  position: sticky;
+  top: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: calc(100svh - 140px);
+  overflow-y: auto;
+  padding: 5px;
+}
+
+.guide-nav h2, .guide-nav > p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.guide-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-nav a {
+  width: 100%;
+  padding: 10px 12px;
+  color: #c2cbe2;
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.guide-nav a:hover, .guide-nav a[aria-current] {
+  border-left-color: var(--purple);
+  background: rgba(167, 139, 250, .09);
+  color: var(--cyan);
+}
+
+.guide-content {
+  max-width: 840px;
+}
+
+.guide-section {
+  margin: 0 0 40px;
+  padding: 0 0 40px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 16px;
+}
+
+.guide-section:last-child {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.guide-section h2 {
+  margin: 0 0 20px;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+
+.guide-section h3 {
+  margin: 28px 0 12px;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.guide-section p, .guide-section li {
+  color: #bac4dc;
+  font-size: 16px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.guide-section strong {
+  color: var(--text);
+}
+
+.guide-section p {
+  margin: 0 0 18px;
+}
+
+.guide-section ul, .guide-section ol {
+  padding-left: 24px;
+}
+
+.guide-section li + li {
+  margin-top: 10px;
+}
+
+.step-list {
+  margin-block: 24px;
+}
+
+.step-list > li {
+  padding-left: 7px;
+}
+
+.step-list > li::marker {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.note-box {
+  margin-block: 24px;
+  padding: 22px 24px;
+  border: 1px solid rgba(167, 139, 250, .24);
+  border-left: 3px solid var(--purple);
+  border-radius: 0 8px 8px 0;
+  background: rgba(167, 139, 250, .06);
+}
+
+.note-box > :first-child {
+  margin-top: 0;
+}
+
+.note-box > :last-child {
+  margin-bottom: 0;
+}
+
+.guide-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 26px;
+}
+
+.guide-content :not(pre) > code {
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(167, 139, 250, .07);
+  color: #ded2ff;
+  font-size: .875em;
+  overflow-wrap: anywhere;
+}
+
+.code-block {
+  margin-block: 24px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #070b16;
+}
+
+.code-block pre {
+  max-width: 100%;
+  margin: 0 0 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  color: #d3f5fa;
+  font-size: 14px;
+  line-height: 1.8;
+  tab-size: 2;
+}
+
+.code-block code {
+  font-family: Consolas, "Liberation Mono", monospace;
+  user-select: text;
+}
+
+.copy-button {
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid rgba(167, 139, 250, .4);
+  border-radius: 5px;
+  background: rgba(167, 139, 250, .1);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  border-color: var(--cyan);
+}
+
+.copy-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+:root:not(.js) .copy-button {
+  display: none;
+}
+
+.guide-section .copy-status {
+  min-height: 24px;
+  margin: 10px 0 0;
+  color: var(--cyan);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.faq-section h2 {
+  margin: 0 0 28px;
+  font-size: clamp(30px, 3.5vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--line);
+  padding-block: 8px;
+}
+
+.faq-list summary {
+  min-height: 48px;
+  padding: 12px 4px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.faq-list summary::marker {
+  color: var(--purple);
+}
+
+.faq-list details > p {
+  margin: 4px 0 18px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.faq-list a {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 801px) and (max-width: 1100px) {
+  .header-inner { gap: 18px; }
+  .site-nav { gap: 16px; font-size: 12px; }
+  .site-nav .nav-source { margin-left: 0; padding-inline: 12px; }
+  .header-inner .brand { font-size: 17px; }
+  .header-inner .brand-light { font-size: 11px; margin-left: 7px; }
+}
+
+@media (max-width: 960px) {
+  .guide-layout { grid-template-columns: 180px minmax(0, 1fr); gap: 28px; }
+}
+
+@media (max-width: 800px) {
+  .site-nav, .js .site-nav[data-open="true"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+    padding-block: 12px 18px;
+  }
+  .site-nav { display: grid; }
+  .js .site-nav { display: none; }
+  .js .site-nav[data-open="true"] { display: grid; }
+  .site-nav > a { min-height: 48px; padding: 10px 8px; white-space: normal; }
+  .site-nav .nav-source { margin: 0; padding: 10px 12px; }
+  .guide-layout { grid-template-columns: 1fr; gap: 36px; padding-block: 32px 52px; }
+  .guide-nav { position: static; max-height: none; padding: 0 0 24px; border-bottom: 1px solid var(--line); }
+  .guide-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+  .guide-content { max-width: none; }
+  .guide-section { margin-bottom: 32px; padding-bottom: 32px; }
+  .footer-top nav { gap: 8px 20px; }
+  .community-section .button { white-space: normal; }
+}
+
+@media (max-width: 480px) {
+  .guide-hero { padding-block: 42px 32px; }
+  .guide-nav ul { grid-template-columns: 1fr; }
+  .guide-section p, .guide-section li { font-size: 15px; }
+  .guide-actions { align-items: stretch; flex-direction: column; }
+  .guide-actions .button { justify-content: space-between; }
+  .note-box { padding: 18px; }
+  .code-block { padding: 16px; }
+  .code-block pre { font-size: 13px; }
+  .release-button { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
