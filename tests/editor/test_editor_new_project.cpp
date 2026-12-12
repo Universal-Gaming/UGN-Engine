@@ -450,13 +450,13 @@ static void check_starter_project_creation(const char *p_id, bool p_is_3d) {
 	Entity *scene = prefab->instantiate(Prefab::GEN_EDIT_STATE_DISABLED);
 	REQUIRE(scene != nullptr);
 	CHECK(scene->is_class(p_is_3d ? "Entity3D" : "Entity2D"));
-	Entity *player = scene->get_entity_or_null("Player");
+	Entity *player = scene->get_entity_or_null(EntityPath("Player"));
 	CHECK(player != nullptr);
 	if (player) {
 		CHECK(player->is_class(p_is_3d ? "CharacterBody3D" : "CharacterBody2D"));
 	}
-	CHECK(scene->get_entity_or_null("HUD/WinPanel") != nullptr);
-	CHECK(scene->get_entity_or_null(p_is_3d ? "Signal3" : "Signal5") != nullptr);
+	CHECK(scene->get_entity_or_null(EntityPath("HUD/WinPanel")) != nullptr);
+	CHECK(scene->get_entity_or_null(EntityPath(p_is_3d ? "Signal3" : "Signal5")) != nullptr);
 	memdelete(scene);
 	if (folder.retain) {
 		print_line("UGN_WIZARD_PROJECT_CREATED:" + String(p_id).replace("_", "-"));
