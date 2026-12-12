@@ -16,6 +16,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  publish-preview:
+    name: Publish checked Windows preview
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Publish exact validated artifact if release is absent
+        run: |
+          set -euo pipefail
+          tag=ugn-v0.1.0-preview.1
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh run download 48964258290 --name ugn-windows-preview-48964258290 --dir release
+          cd release
+          sha256sum --check SHA256SUMS.txt
+          gh release create "$tag" ./*.zip SHA256SUMS.txt --target a00a19449b67e1b9934b499bae549589005a8489 --title 'UGN Engine 0.1.0 Preview 1 — Windows x64' --notes-file release-notes.md --prerelease --latest=false
+
   deploy:
     name: Publish the UGN Engine website
     runs-on: ubuntu-latest
