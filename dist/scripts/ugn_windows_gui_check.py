@@ -474,7 +474,9 @@ def check_game(binary: Path, output: Path, expected_marker: str) -> dict[str, An
             paths = sorted(frame_directory.glob("frame*.png"))
             result["captured_frame_count"] = len(paths)
             # Last frame is most useful after scene startup; retain all originals.
-            if paths:
+            # A timeout can interrupt the final PNG write. Preserve its
+            # inconclusive outcome instead of decoding a possibly partial file.
+            if paths and not execution["timed_out"]:
                 result["frames"].append(_png_stats(paths[-1]))
             visible = any(frame["nonuniform"] for frame in result["frames"])
             result["rendering_observed"] = visible
