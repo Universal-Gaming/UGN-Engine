@@ -78,7 +78,7 @@ android {
 
     defaultConfig {
         // The 'applicationId' suffix allows to install Orblit 3.x(v3) and 4.x(v4) on the same device
-        applicationId "org.orblitengine.editor.v4"
+        applicationId "us.universalgaming.ugnengine.editor"
         versionCode generateVersionCode()
         versionName generateVersionName()
         minSdkVersion versions.minSdk
@@ -86,7 +86,7 @@ android {
 
         missingDimensionStrategy 'products', 'editor'
         manifestPlaceholders += [
-            editorAppName: "Orblit Engine 4",
+            editorAppName: "UGN Engine",
             editorBuildSuffix: ""
         ]
 

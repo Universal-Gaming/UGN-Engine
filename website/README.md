@@ -62,3 +62,9 @@ The direct HTML download link works without JavaScript and remains available if 
 The screenshot gallery and wiki interactions should also receive browser checks at desktop and mobile widths: keyboard tabs, search opening/results/close, mobile topics navigation, direct download fallback, and printing. A headless editor build is not a browser check of this website.
 
 Keep canonical and sharing URLs absolute, and maintain required license and upstream attribution in the footer and the package.
+
+## Android editor preview
+
+The homepage has a separate Android arm64 editor preview panel. It only becomes a direct APK download when `releases.js` finds a published `ugn-android-v*` prerelease in this repository with a nonempty `UGN-Engine-*-android-arm64-editor-debug.apk` asset at the matching release URL. If no such asset exists or the GitHub API is unavailable, the panel links to the build workflow instead of making a broken download promise. It never links to temporary GitHub Actions artifacts as if they were public releases.
+
+The `.github/workflows/ugn-android-preview.yml` workflow compiles the Android editor with the UGN package name and approved UGN logo, verifies its debug signature and Android manifest, emits a checksum, and publishes its own experimental Android prerelease. This does not validate runtime behavior on an Android device or enable direct on-device game export.

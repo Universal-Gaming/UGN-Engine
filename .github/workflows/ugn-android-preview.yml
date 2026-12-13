@@ -1,0 +1,192 @@
+name: UGN Android Editor Preview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ugn-android-preview.yml'
+      - 'dist/ugn-android-preview-version.txt'
+      - 'engine/platform/android/java/editor/build.gradle'
+      - 'engine/platform/android/java/editor/src/main/**'
+      - 'engine/platform/android/java/lib/src/main/res/values/strings.xml'
+      - 'website/assets/ugn-approved-logo.png'
+  pull_request:
+    paths:
+      - '.github/workflows/ugn-android-preview.yml'
+      - 'dist/ugn-android-preview-version.txt'
+      - 'engine/platform/android/java/editor/build.gradle'
+      - 'engine/platform/android/java/editor/src/main/**'
+      - 'engine/platform/android/java/lib/src/main/res/values/strings.xml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ugn-android-editor-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    name: Build and verify UGN-branded Android arm64 editor
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      SCONS_FLAGS: dev_mode=yes module_text_system_fallback_enabled=yes arch=arm64 production=yes
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Check out exact source revision
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Resolve preview version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(cat dist/ugn-android-preview-version.txt)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+$ ]] || exit 1
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=ugn-android-v$version" >> "$GITHUB_OUTPUT"
+
+      - name: Check for an existing published preview
+        id: existing
+        if: github.event_name != 'pull_request'
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "Android release already exists; never overwrite its assets."
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Java
+        if: steps.existing.outputs.published != 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Restore SCons cache
+        if: steps.existing.outputs.published != 'true'
+        uses: ./.github/actions/scons-cache-restore
+        with:
+          cache-name: android-editor
+        continue-on-error: true
+
+      - name: Set up SCons
+        if: steps.existing.outputs.published != 'true'
+        uses: ./.github/actions/setup-scons
+
+      - name: Fetch AccessKit
+        if: steps.existing.outputs.published != 'true'
+        id: accesskit
+        uses: ./.github/actions/fetch-sdk
+        with:
+          name: AccessKit
+          command: python ./dist/scripts/install_accesskit.py
+
+      - name: Fetch Swappy
+        if: steps.existing.outputs.published != 'true'
+        id: swappy
+        uses: ./.github/actions/fetch-sdk
+        with:
+          name: Swappy
+          command: python ./dist/scripts/install_swappy_android.py
+
+      - name: Fetch Perfetto
+        if: steps.existing.outputs.published != 'true'
+        id: perfetto
+        uses: ./.github/actions/fetch-sdk
+        with:
+          name: Perfetto
+          command: python ./dist/scripts/install_perfetto.py
+
+      - name: Compile Android arm64 editor
+        if: steps.existing.outputs.published != 'true'
+        uses: ./.github/actions/scons-build
+        with:
+          platform: android
+          target: editor
+          scons-flags: ${{ env.SCONS_FLAGS }} profiler=${{ steps.perfetto.outputs.enabled == 'yes' && 'perfetto' || 'none' }} swappy=${{ steps.swappy.outputs.enabled }} accesskit=${{ steps.accesskit.outputs.enabled }}
+
+      - name: Save SCons cache
+        if: steps.existing.outputs.published != 'true' && !cancelled()
+        uses: ./.github/actions/scons-cache-save
+        with:
+          cache-name: android-editor
+        continue-on-error: true
+
+      - name: Build and package editor APK
+        if: steps.existing.outputs.published != 'true'
+        working-directory: engine/platform/android/java
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew generateOrblitEditor
+          test -s "$GITHUB_WORKSPACE/bin/android_editor_builds/android_editor-android-debug.apk"
+
+      - name: Verify package, branding, signature and archive
+        if: steps.existing.outputs.published != 'true'
+        shell: bash
+        env:
+          PREVIEW_VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          set -euo pipefail
+          mkdir -p out/ugn-android-preview
+          dest="out/ugn-android-preview/UGN-Engine-${PREVIEW_VERSION}-android-arm64-editor-debug.apk"
+          cp bin/android_editor_builds/android_editor-android-debug.apk "$dest"
+          test "$(stat -c%s "$dest")" -gt 10000000
+          unzip -tq "$dest" > /dev/null
+          aapt="$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name aapt | sort -V | tail -1)"
+          apksigner="$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name apksigner | sort -V | tail -1)"
+          test -x "$aapt" && test -x "$apksigner"
+          "$apksigner" verify --verbose "$dest"
+          "$aapt" dump badging "$dest" | tee out/ugn-android-preview/android-badging.txt
+          grep -F "package: name='us.universalgaming.ugnengine.editor.debug'" out/ugn-android-preview/android-badging.txt
+          grep -F "application-label:'UGN Engine (debug)'" out/ugn-android-preview/android-badging.txt
+          unzip -Z1 "$dest" | grep -Fx 'lib/arm64-v8a/liborblit_android.so'
+          (cd out/ugn-android-preview && sha256sum "$(basename "$dest")" > SHA256SUMS-android.txt)
+          printf '%s\n' \
+            "# UGN Engine ${PREVIEW_VERSION} — Android arm64 editor preview" \
+            "" \
+            "- UGN-branded Android editor APK with unique application ID and approved UGN logo." \
+            "- Android arm64. APK is debug-signed for sideload testing, not a Play Store production package." \
+            "- Built from source revision $GITHUB_SHA. ZIP integrity, signature, package ID, app label and SHA-256 checked." \
+            "- Android graphics, touchscreen editing, device behavior and on-device game exporting have not been verified on a physical device." \
+            "- Original upstream engine notices and license are preserved." \
+            > out/ugn-android-preview/release-notes.md
+          cat out/ugn-android-preview/SHA256SUMS-android.txt
+
+      - name: Retain verified APK and audit files
+        if: steps.existing.outputs.published != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ugn-android-editor-preview-${{ github.run_id }}
+          path: out/ugn-android-preview/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+      - name: Publish Android Preview 5 after verification
+        if: github.event_name != 'pull_request' && steps.existing.outputs.published != 'true'
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release create "$RELEASE_TAG" \
+            out/ugn-android-preview/*.apk \
+            out/ugn-android-preview/SHA256SUMS-android.txt \
+            --target "$GITHUB_SHA" \
+            --title "UGN Engine Android ${RELEASE_TAG#ugn-android-v} — experimental arm64 editor APK" \
+            --notes-file out/ugn-android-preview/release-notes.md \
+            --prerelease --latest=false

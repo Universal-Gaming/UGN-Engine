@@ -48,6 +48,69 @@
         || (Date.parse(b.release.published_at) || 0) - (Date.parse(a.release.published_at) || 0))[0] || null;
   }
 
+
+  // Android APKs are published independently of the Windows editor ZIP.
+  // A CI artifact is not a public download and must never be linked as one.
+  function androidAsset(release) {
+    if (!release || !Array.isArray(release.assets)
+        || !/^ugn-android-v[0-9][\w.-]*$/.test(release.tag_name || "")
+        || release.draft !== false || release.prerelease !== true) return null;
+    return release.assets
+      .filter((asset) => asset && typeof asset.name === "string"
+        && /^UGN-Engine-[0-9][\w.-]*-android-arm64-editor-debug\.apk$/.test(asset.name)
+        && asset.state === "uploaded" && Number.isSafeInteger(asset.size)
+        && asset.size > 10000000)
+      .map((asset) => ({
+        ...asset,
+        url: repositoryUrl(asset.browser_download_url,
+          "/Universal-Gaming/UGN-Engine/releases/download/" + release.tag_name + "/" + asset.name),
+      }))
+      .find((asset) => asset.url) || null;
+  }
+
+  function updateAndroidPanel(releases) {
+    const panel = document.getElementById("android-release-panel");
+    if (!panel) return;
+    const choices = releases
+      .map((release) => ({ release, asset: androidAsset(release) }))
+      .filter((entry) => entry.asset)
+      .sort((a, b) => (Date.parse(b.release.published_at) || 0)
+        - (Date.parse(a.release.published_at) || 0));
+    const selected = choices[0];
+    if (!selected) return; // Keep the truthful "not published" fallback.
+    const { release, asset } = selected;
+    const version = release.tag_name.replace(/^ugn-android-v/, "")
+      .replace(/-preview\.(\d+)$/, " Preview $1").slice(0, 80);
+    const notesUrl = repositoryUrl(release.html_url,
+      "/Universal-Gaming/UGN-Engine/releases/tag/" + release.tag_name);
+    const checksumAsset = release.assets.find((item) => item
+      && item.name === "SHA256SUMS-android.txt" && item.state === "uploaded"
+      && Number.isSafeInteger(item.size) && item.size > 0);
+    const checksumUrl = checksumAsset && repositoryUrl(checksumAsset.browser_download_url,
+      "/Universal-Gaming/UGN-Engine/releases/download/" + release.tag_name + "/SHA256SUMS-android.txt");
+    document.getElementById("android-release-status").textContent = "APK PREVIEW AVAILABLE";
+    document.getElementById("android-release-message").textContent =
+      "A debug-signed Android editor APK is available for testing on compatible arm64 devices. Read the release notes before sideloading.";
+    document.getElementById("android-release-version").textContent = version;
+    const button = document.getElementById("android-release-button");
+    button.textContent = "Download Android APK ↓";
+    button.href = asset.url;
+    button.classList.remove("button-secondary");
+    button.classList.add("button-primary");
+    const notes = document.getElementById("android-release-notes");
+    notes.textContent = "Release notes";
+    notes.href = notesUrl || releasesUrl;
+    const checksum = document.getElementById("android-release-checksum");
+    checksum.hidden = !checksumUrl;
+    if (checksumUrl) checksum.href = checksumUrl;
+    const date = Date.parse(release.published_at);
+    const stamp = Number.isFinite(date) ? new Date(date).toLocaleDateString(undefined,
+      { year: "numeric", month: "short", day: "numeric" }) : "date unavailable";
+    document.getElementById("android-release-updated").textContent = "Published " + stamp +
+      " · " + (asset.size / (1024 * 1024)).toFixed(1) + " MiB · Device testing not yet confirmed";
+    panel.dataset.releaseState = "preview";
+  }
+
   async function updateReleasePanel() {
     const ids = ["status", "title", "subtitle", "message", "button", "version", "updated"];
     const elements = Object.fromEntries(ids.map((id) => [id, document.getElementById(`release-${id}`)]));
@@ -104,6 +167,7 @@
       if (!response.ok) throw new Error("Release information is unavailable");
       const releases = await response.json();
       if (!Array.isArray(releases)) throw new Error("Unexpected release information");
+      updateAndroidPanel(releases);
       const selected = selectRelease(releases);
 
       if (!selected) {

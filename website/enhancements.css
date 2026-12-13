@@ -655,3 +655,9 @@ main, .guide-content, .guide-section, .code-block {
 .product-home [hidden] { display: none !important; }
 .wiki-active .site-nav a[aria-current="page"],.mobile-wiki-tab[aria-current="page"] { background: #2b2142; border: 1px solid #715494; color: #e7d0ff; padding: 8px 15px; border-radius: 6px; }
 @media(max-width:800px) { .mobile-wiki-tab { display: block; margin-left: auto; margin-right: 12px; padding: 7px 12px; color: #dfc4ff; border: 1px solid #5c497a; border-radius: 6px; font-size: 12px; } }
+
+/* The Android editor has an independently verified release path. */
+.android-release-panel{margin-top:20px}
+.android-device-glyph{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:none;border:2px solid var(--cyan);border-radius:12px;color:var(--cyan);font-size:28px;line-height:1}
+.android-release-panel[data-release-state="pending"] .release-status{color:var(--muted)}
+.android-release-caveat{margin:12px 0 0;font-size:11px;line-height:1.8;color:var(--muted)}

@@ -45,7 +45,7 @@
 
     <application
         android:allowBackup="false"
-        android:icon="@mipmap/themed_icon"
+        android:icon="@drawable/ugn_engine_logo"
         android:label="${editorAppName}${editorBuildSuffix}"
         android:requestLegacyExternalStorage="true"
         android:theme="@style/OrblitEditorSplashScreenTheme"
@@ -59,7 +59,7 @@
             android:name=".OrblitEditor"
             android:configChanges="layoutDirection|locale|orientation|keyboardHidden|screenSize|smallestScreenSize|density|keyboard|navigation|screenLayout|uiMode|fontScale|fontWeightAdjustment"
             android:exported="false"
-            android:icon="@mipmap/themed_icon"
+            android:icon="@drawable/ugn_engine_logo"
             android:launchMode="singleInstancePerTask"
             android:screenOrientation="user">
             <layout
@@ -93,7 +93,7 @@
         <activity-alias
             android:name=".ProjectManager"
             android:exported="true"
-            android:icon="@mipmap/themed_icon"
+            android:icon="@drawable/ugn_engine_logo"
             android:targetActivity=".OrblitEditor">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
