@@ -30,5 +30,11 @@
     "ready_marker": "UGN_STARTER_READY:afterlight-district",
     "validation_scene": "res://validation.oscn",
     "validation_marker": "UGN_STARTER_VALIDATION_PASS:afterlight-district"
+  },
+  {
+    "id": "explore-city",
+    "name": "Explore City — Free Roam (High-End 3D)",
+    "executable": "ExploreCity.exe",
+    "ready_marker": "UGN_STARTER_READY:explore-city"
   }
 ]

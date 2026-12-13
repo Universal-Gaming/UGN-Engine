@@ -1,0 +1,84 @@
+# Original UGN materials. Imported by native Wavefront PBR parser.
+newmtl limestone
+Kd 0.92 0.89 0.82
+Ks 0.02 0.02 0.02
+map_Kd ../textures/concrete.svg
+map_Ns ../textures/roughness.svg
+map_bump ../textures/concrete_normal.svg
+
+newmtl brick
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+map_Kd ../textures/brick.svg
+map_Ns ../textures/roughness.svg
+
+newmtl concrete
+Kd 0.68 0.7 0.69
+Ks 0.02 0.02 0.02
+map_Kd ../textures/concrete.svg
+map_Ns ../textures/roughness.svg
+map_bump ../textures/concrete_normal.svg
+
+newmtl asphalt
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+map_Kd ../textures/asphalt.svg
+map_Ns ../textures/roughness.svg
+
+newmtl paving
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+map_Kd ../textures/paving.svg
+map_Ns ../textures/roughness.svg
+
+newmtl glass
+Kd 0.15 0.3 0.36
+Ks 0.72 0.72 0.72
+
+newmtl glass_light
+Kd 0.33 0.47 0.5
+Ks 0.6 0.6 0.6
+
+newmtl frame
+Kd 0.16 0.2 0.22
+Ks 0.75 0.75 0.75
+
+newmtl metal
+Kd 0.42 0.46 0.46
+Ks 0.7 0.7 0.7
+
+newmtl white
+Kd 0.88 0.87 0.8
+Ks 0.02 0.02 0.02
+
+newmtl dark
+Kd 0.055 0.065 0.07
+Ks 0.04 0.04 0.04
+
+newmtl wood
+Kd 0.34 0.2 0.11
+Ks 0.02 0.02 0.02
+
+newmtl leaf
+Kd 0.19 0.34 0.17
+Ks 0.01 0.01 0.01
+
+newmtl leaf_light
+Kd 0.3 0.43 0.22
+Ks 0.01 0.01 0.01
+
+newmtl red
+Kd 0.53 0.15 0.1
+Ks 0.3 0.3 0.3
+
+newmtl car
+Kd 0.16 0.38 0.4
+Ks 0.65 0.65 0.65
+
+newmtl yellow
+Kd 0.94 0.68 0.18
+Ks 0.02 0.02 0.02
+
+newmtl signal_red
+Kd 0.85 0.08 0.04
+Ks 0.02 0.02 0.02

@@ -1,0 +1,21 @@
+[orb_scene load_steps=3 format=3]
+
+[ext_resource type="Mesh" path="res://assets/meshes/limestone_arcade.obj" id="Mesh_limestone_arcade"]
+
+[sub_resource type="BoxShape3D" id="Hull"]
+size = Vector3(22, 20, 18)
+
+[node name="LimestoneArcade" type="Entity3D"]
+
+
+[node name="Facade" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Mesh_limestone_arcade")
+position = Vector3(0, 0, 0)
+
+[node name="Structure" type="StaticBody3D" parent="."]
+position = Vector3(0, 10.0, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Structure"]
+shape = SubResource("Hull")

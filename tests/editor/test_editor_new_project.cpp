@@ -367,10 +367,10 @@ struct StarterProjectFolder {
 	}
 };
 
-TEST_CASE("[Editor][NewProject][UGNStarter] All four starter games can be chosen from the template cards") {
+TEST_CASE("[Editor][NewProject][UGNStarter] Every bundled starter can be chosen from the template cards") {
 	ProjectForm *form = memnew(ProjectForm);
 	form->set_mode(ProjectForm::MODE_NEW);
-	for (const char *id : { ProjectTemplates::COSMIC_COLLECTOR_ID, ProjectTemplates::ORBITAL_COURSE_ID, ProjectTemplates::NEON_DISTRICT_ID, ProjectTemplates::AFTERLIGHT_DISTRICT_ID }) {
+	for (const char *id : { ProjectTemplates::COSMIC_COLLECTOR_ID, ProjectTemplates::ORBITAL_COURSE_ID, ProjectTemplates::NEON_DISTRICT_ID, ProjectTemplates::AFTERLIGHT_DISTRICT_ID, ProjectTemplates::EXPLORE_CITY_ID }) {
 		const int index = ProjectTemplates::find_index(id);
 		REQUIRE(index >= 0);
 		form->choose_template(id);
@@ -477,6 +477,150 @@ TEST_CASE("[Editor][NewProject][UGNStarter] New Project creates the advanced 2D 
 
 TEST_CASE("[Editor][NewProject][UGNStarter] New Project creates the advanced 3D game with a real scene") {
 	check_starter_project_creation(ProjectTemplates::AFTERLIGHT_DISTRICT_ID, true);
+}
+
+static void collect_project_files(const String &p_root, const String &p_relative, PackedStringArray &r_files) {
+	const String path = p_root.path_join(p_relative);
+	for (const String &name : DirAccess::get_files_at(path)) {
+		r_files.push_back(p_relative.path_join(name));
+	}
+	for (const String &name : DirAccess::get_directories_at(path)) {
+		collect_project_files(p_root, p_relative.path_join(name), r_files);
+	}
+}
+
+TEST_CASE("[Editor][NewProject][UGNStarter][ExploreCity] The wizard copies an editable city with the chosen name and renderer") {
+	REQUIRE(ClassRegistry::can_instantiate("ExploreCityController3D"));
+	REQUIRE(ClassRegistry::can_instantiate("ExploreCityLayout"));
+	REQUIRE(ClassRegistry::can_instantiate("ExploreCityMap"));
+	StarterProjectFolder folder("explore-city", true);
+	folder.form = memnew(ProjectForm);
+	ProjectForm *form = folder.form;
+	form->set_mode(ProjectForm::MODE_NEW);
+	form->choose_template(ProjectTemplates::EXPLORE_CITY_ID);
+	REQUIRE(form->get_template_id() == ProjectTemplates::EXPLORE_CITY_ID);
+	TestProjectFormAccessor::disable_git(form);
+	TestProjectFormAccessor::set_name(form, "Harbour City Studio");
+	TestProjectFormAccessor::set_path(form, folder.path);
+	REQUIRE(TestProjectFormAccessor::choose_renderer(form, "mobile"));
+	for (int step = ProjectForm::STEP_TEMPLATE; step <= ProjectForm::STEP_CREATE; step++) {
+		REQUIRE(form->get_step() == step);
+		REQUIRE(form->is_ready());
+		form->next();
+	}
+
+	Ref<ConfigFile> config;
+	config.instantiate();
+	REQUIRE(config->load(folder.path.path_join("project.orblit")) == OK);
+	CHECK(String(config->get_value("application", "config/name")) == "Harbour City Studio");
+	CHECK(String(config->get_value("application", "run/main_scene")) == "res://main.oscn");
+	CHECK(String(config->get_value("rendering", "renderer/rendering_method")) == "mobile");
+	for (const char *action : { "move_forward", "move_back", "move_left", "move_right", "jump", "sprint", "city_map", "city_walk", "city_car", "city_bicycle", "city_fly", "brake", "descend" }) {
+		REQUIRE(config->has_section_key("input", action));
+		const Dictionary mapping = config->get_value("input", action);
+		CHECK_FALSE(Array(mapping["events"]).is_empty());
+	}
+	REQUIRE(config->load(folder.path.path_join("export_presets.cfg")) == OK);
+	CHECK(String(config->get_value("preset.0", "platform")) == "Windows Desktop");
+
+	PackedStringArray files;
+	collect_project_files(folder.path, "", files);
+	int mesh_count = 0;
+	int texture_count = 0;
+	int scene_count = 0;
+	String native_resources;
+	for (const String &file : files) {
+		mesh_count += file.ends_with(".obj");
+		texture_count += file.ends_with(".svg");
+		scene_count += file.ends_with(".oscn");
+		if (!file.ends_with(".oscn") && !file.ends_with(".ores")) {
+			continue;
+		}
+		const String source = FileAccess::get_file_as_string(folder.path.path_join(file));
+		native_resources += source;
+		// Verify references in the copied project, without asking the resource
+		// loader to resolve OBJ/SVG files before the editor has imported them.
+		int offset = 0;
+		while ((offset = source.find("res://", offset)) >= 0) {
+			const int end = source.find("\"", offset);
+			REQUIRE_MESSAGE(end > offset, file);
+			const String referenced = source.substr(offset + 6, end - offset - 6);
+			CHECK_MESSAGE(FileAccess::exists(folder.path.path_join(referenced)), file, ": ", referenced);
+			offset = end + 1;
+		}
+	}
+	CHECK(mesh_count > 0);
+	CHECK(texture_count > 1);
+	CHECK(scene_count > 1);
+	CHECK(native_resources.contains("ExploreCityController3D"));
+	CHECK(native_resources.contains("ExploreCityMap"));
+	CHECK(native_resources.contains("ExploreCityLayout"));
+	CHECK(FileAccess::exists(folder.path.path_join("README.md")));
+	CHECK(FileAccess::exists(folder.path.path_join("icon.svg")));
+	if (folder.retain) {
+		print_line("UGN_WIZARD_PROJECT_CREATED:explore-city");
+	}
+}
+
+TEST_CASE("[Editor][NewProject][UGNStarter][ExploreCity] Nested asset conflicts preserve existing work without partial output") {
+	StarterProjectFolder source("explore_city_inventory");
+	ProjectSettings::CustomMap source_settings;
+	REQUIRE(ProjectTemplates::apply(ProjectTemplates::EXPLORE_CITY_ID, source.path, source_settings) == OK);
+	PackedStringArray files;
+	collect_project_files(source.path, "", files);
+	String nested_asset;
+	for (const String &file : files) {
+		if (file.contains("/") && file.ends_with(".obj")) {
+			nested_asset = file;
+			break;
+		}
+	}
+	REQUIRE_FALSE(nested_asset.is_empty());
+	for (const String &name : { String("main.oscn"), nested_asset, nested_asset.get_slice("/", 0) }) {
+		StarterProjectFolder folder("explore_city_conflict_" + name.replace("/", "_"));
+		REQUIRE(DirAccess::make_dir_recursive_absolute(folder.path.path_join(name).get_base_dir()) == OK);
+		const String sentinel = "Existing city asset must survive.\n";
+		Ref<FileAccess> file = FileAccess::open(folder.path.path_join(name), FileAccess::WRITE);
+		REQUIRE(file.is_valid());
+		REQUIRE(file->store_string(sentinel));
+		file.unref();
+		ProjectSettings::CustomMap settings;
+		settings["application/config/name"] = "Existing City";
+		ERR_PRINT_OFF;
+		const Error result = ProjectTemplates::apply(ProjectTemplates::EXPLORE_CITY_ID, folder.path, settings);
+		ERR_PRINT_ON;
+		CHECK(result != OK);
+		CHECK(settings.size() == 1);
+		CHECK(String(settings["application/config/name"]) == "Existing City");
+		CHECK(FileAccess::get_file_as_string(folder.path.path_join(name)) == sentinel);
+		PackedStringArray after;
+		collect_project_files(folder.path, "", after);
+		CHECK(after.size() == 1);
+	}
+
+	StarterProjectFolder target("explore_city_symlink_target");
+	StarterProjectFolder linked("explore_city_symlink_parent");
+	Ref<DirAccess> directory = DirAccess::open(linked.path);
+	REQUIRE(directory.is_valid());
+	const String parent = nested_asset.get_slice("/", 0);
+	ERR_PRINT_OFF;
+	const Error link_result = directory->create_link(target.path, linked.path.path_join(parent));
+	ERR_PRINT_ON;
+	if (link_result != OK) {
+		MESSAGE("Directory symlinks are unavailable on this host; nested file conflict checks passed.");
+		return;
+	}
+	ProjectSettings::CustomMap settings;
+	ERR_PRINT_OFF;
+	const Error result = ProjectTemplates::apply(ProjectTemplates::EXPLORE_CITY_ID, linked.path, settings);
+	ERR_PRINT_ON;
+	CHECK(result != OK);
+	CHECK(settings.is_empty());
+	CHECK(DirAccess::get_files_at(target.path).is_empty());
+	CHECK(DirAccess::get_directories_at(target.path).is_empty());
+	CHECK(DirAccess::get_files_at(linked.path).is_empty());
+	// Remove the link explicitly before either temporary directory is cleaned.
+	CHECK(directory->remove(parent) == OK);
 }
 
 TEST_CASE("[Editor][NewProject][UGNStarter] A conflicting starter file is preserved and no partial project is written") {

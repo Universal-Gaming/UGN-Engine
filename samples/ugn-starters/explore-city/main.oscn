@@ -1,0 +1,77 @@
+[orb_scene load_steps=8 format=3]
+
+[ext_resource type="Prefab" path="res://city/world.oscn" id="World"]
+
+[ext_resource type="Prefab" path="res://actors/player.oscn" id="Player"]
+
+[ext_resource type="Prefab" path="res://actors/parked_car.oscn" id="ParkedCar"]
+
+[ext_resource type="GraphScript" path="res://game.ograph" id="Game"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
+sky_top_color = Color(0.22, 0.39, 0.57, 1)
+sky_horizon_color = Color(0.73, 0.77, 0.77, 1)
+ground_horizon_color = Color(0.65, 0.68, 0.66, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.67, 0.73, 0.8, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.68, 0.74, 0.76, 1)
+fog_density = 0.0018
+
+[node name="ExploreCity" type="Entity3D"]
+
+script = ExtResource("Game")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.78, -0.55, 0)
+light_color = Color(1, 0.89, 0.74, 1)
+light_energy = 1.4
+shadow_enabled = true
+directional_shadow_max_distance = 100.0
+
+[node name="City" parent="." instance=ExtResource("World")]
+
+[node name="Player" parent="." instance=ExtResource("Player")]
+position = Vector3(0, 0.1, -24)
+
+[node name="ParkedCar0" parent="." instance=ExtResource("ParkedCar")]
+position = Vector3(6, 0, -46)
+
+[node name="ParkedCar1" parent="." instance=ExtResource("ParkedCar")]
+position = Vector3(6, 0, 39)
+
+[node name="ParkedCar2" parent="." instance=ExtResource("ParkedCar")]
+position = Vector3(-6, 0, 58)
+
+[node name="ParkedCar3" parent="." instance=ExtResource("ParkedCar")]
+position = Vector3(94, 0, -35)
+
+[node name="ParkedCar4" parent="." instance=ExtResource("ParkedCar")]
+position = Vector3(-94, 0, 31)
+
+[node name="ParkedCar5" parent="." instance=ExtResource("ParkedCar")]
+position = Vector3(106, 0, 60)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+
+[node name="Map" type="ExploreCityMap" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+controller_path = EntityPath("../../Player")

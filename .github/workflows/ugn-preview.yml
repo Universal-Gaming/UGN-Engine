@@ -2,7 +2,7 @@ name: UGN Windows Preview
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/explore-city-showcase]
     # A new version publishes once. Packaging fixes can retry an unpublished
     # version; prepare skips versions whose tag or release already exists.
     paths:
@@ -13,6 +13,7 @@ on:
       - dist/ugn-preview-version.txt
       - samples/ugn-starters/**
       - engine/editor/project_manager/**
+      - engine/modules/world/controllers/**
       - tests/editor/test_editor_new_project.cpp
       - tests/editor/test_editor_project_template.cpp
   pull_request:
@@ -24,6 +25,7 @@ on:
       - dist/ugn-preview-version.txt
       - samples/ugn-starters/**
       - engine/editor/project_manager/**
+      - engine/modules/world/controllers/**
       - tests/editor/test_editor_new_project.cpp
       - tests/editor/test_editor_project_template.cpp
   workflow_dispatch:
@@ -81,6 +83,9 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+
+      - name: Verify deterministic native city resources
+        run: python samples/ugn-starters/generate_explore_city.py --check
 
       # Run before the existing-release shortcut, so maintenance changes remain
       # checked even when an already published version needs no new binaries.

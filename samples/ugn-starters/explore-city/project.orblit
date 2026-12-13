@@ -1,0 +1,45 @@
+config_version=5
+
+[application]
+config/name="Explore City — Free Roam (High-End 3D)"
+run/main_scene="res://main.oscn"
+config/description="Original fictional city with native walking, driving, cycling, flight and interactive map. Development preview; visual acceptance pending."
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+textures/default_filters/use_nearest_mipmap_filter=false
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/size.mobile=1024
+scaling_3d/scale.mobile=0.75
+textures/default_filters/anisotropic_filtering_level=2
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.018, 0.026, 0.07, 1)
+
+[input]
+move_left={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":65), Object(InputEventKey,"physical_keycode":4194319)]}
+move_right={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":68), Object(InputEventKey,"physical_keycode":4194321)]}
+move_forward={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":87), Object(InputEventKey,"physical_keycode":4194320)]}
+move_back={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":83), Object(InputEventKey,"physical_keycode":4194322)]}
+restart={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":82)]}
+quit_game={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":81)]}
+jump={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":32)]}
+sprint={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":4194325)]}
+crouch={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":67)]}
+toggle_capture={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":4194308)]}
+city_map={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":77)]}
+city_walk={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":49)]}
+city_car={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":50)]}
+city_bicycle={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":51)]}
+city_fly={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":52)]}
+brake={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":32)]}
+descend={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":4194326)]}
+
+[input_devices]
+pointing/emulate_touch_from_mouse=false
