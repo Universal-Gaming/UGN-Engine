@@ -1,6 +1,6 @@
 # Original UGN materials. Imported by native Wavefront PBR parser.
 newmtl limestone
-Kd 0.92 0.89 0.82
+Kd 0.7 0.69 0.65
 Ks 0.02 0.02 0.02
 map_Kd ../textures/concrete.svg
 map_Ns ../textures/roughness.svg
@@ -13,7 +13,7 @@ map_Kd ../textures/brick.svg
 map_Ns ../textures/roughness.svg
 
 newmtl concrete
-Kd 0.68 0.7 0.69
+Kd 0.48 0.5 0.5
 Ks 0.02 0.02 0.02
 map_Kd ../textures/concrete.svg
 map_Ns ../textures/roughness.svg
@@ -48,7 +48,7 @@ Kd 0.42 0.46 0.46
 Ks 0.7 0.7 0.7
 
 newmtl white
-Kd 0.88 0.87 0.8
+Kd 0.65 0.65 0.61
 Ks 0.02 0.02 0.02
 
 newmtl dark
@@ -60,11 +60,11 @@ Kd 0.34 0.2 0.11
 Ks 0.02 0.02 0.02
 
 newmtl leaf
-Kd 0.19 0.34 0.17
+Kd 0.08 0.2 0.07
 Ks 0.01 0.01 0.01
 
 newmtl leaf_light
-Kd 0.3 0.43 0.22
+Kd 0.15 0.29 0.1
 Ks 0.01 0.01 0.01
 
 newmtl red

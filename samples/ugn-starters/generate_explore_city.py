@@ -21,7 +21,9 @@ from tempfile import TemporaryDirectory
 from generate_starters import Function, Raw, color, ext, path, project, vector, write_graph
 from generate_starters import Scene as NativeScene
 
-ROOT = Path(__file__).resolve().parent / "explore-city"
+SCRIPT = Path(__file__).resolve()
+BUNDLED = SCRIPT.parent.name == "tools"
+ROOT = SCRIPT.parent.parent if BUNDLED else SCRIPT.parent / "explore-city"
 
 
 def resource_identifier(identifier):
@@ -151,6 +153,35 @@ class Mesh:
                 material,
             )
 
+    def ellipsoid(self, center, radii, material, segments=16, rings=10):
+        """Smooth, UV-mapped canopy lobe with explicit ellipsoid normals."""
+
+        def point(row, column):
+            latitude = math.pi * row / rings
+            longitude = math.tau * column / segments
+            unit = (
+                math.sin(latitude) * math.cos(longitude),
+                math.cos(latitude),
+                math.sin(latitude) * math.sin(longitude),
+            )
+            vertex = tuple(center[i] + radii[i] * unit[i] for i in range(3))
+            normal = tuple(unit[i] / radii[i] for i in range(3))
+            length = math.sqrt(sum(component * component for component in normal))
+            return vertex, tuple(component / length for component in normal), (column / segments, row / rings)
+
+        for row in range(rings):
+            for column in range(segments):
+                corners = [(row, column), (row, column + 1), (row + 1, column + 1), (row + 1, column)]
+                if row == 0:
+                    corners.pop(1)
+                elif row == rings - 1:
+                    corners.pop(2)
+                samples = [point(r, c) for r, c in corners]
+                self.polygon(
+                    [sample[0] for sample in samples], samples[0][1], material, [sample[2] for sample in samples]
+                )
+                self.normals[-len(samples) :] = [sample[1] for sample in samples]
+
     def beam(self, a, b, radius, material, segments=8):
         delta = [b[i] - a[i] for i in range(3)]
         length = math.sqrt(sum(v * v for v in delta))
@@ -231,20 +262,20 @@ def textures():
         '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="#8080ff"/><path d="M0 0H8 M0 4H8" stroke="#7e82ff"/></svg>\n',
     )
     materials = {
-        "limestone": ((0.92, 0.89, 0.82), "concrete", 0.02),
+        "limestone": ((0.7, 0.69, 0.65), "concrete", 0.02),
         "brick": ((1, 1, 1), "brick", 0.02),
-        "concrete": ((0.68, 0.7, 0.69), "concrete", 0.02),
+        "concrete": ((0.48, 0.5, 0.5), "concrete", 0.02),
         "asphalt": ((1, 1, 1), "asphalt", 0.02),
         "paving": ((1, 1, 1), "paving", 0.02),
         "glass": ((0.15, 0.3, 0.36), None, 0.72),
         "glass_light": ((0.33, 0.47, 0.5), None, 0.6),
         "frame": ((0.16, 0.2, 0.22), None, 0.75),
         "metal": ((0.42, 0.46, 0.46), None, 0.7),
-        "white": ((0.88, 0.87, 0.8), None, 0.02),
+        "white": ((0.65, 0.65, 0.61), None, 0.02),
         "dark": ((0.055, 0.065, 0.07), None, 0.04),
         "wood": ((0.34, 0.2, 0.11), None, 0.02),
-        "leaf": ((0.19, 0.34, 0.17), None, 0.01),
-        "leaf_light": ((0.3, 0.43, 0.22), None, 0.01),
+        "leaf": ((0.08, 0.2, 0.07), None, 0.01),
+        "leaf_light": ((0.15, 0.29, 0.1), None, 0.01),
         "red": ((0.53, 0.15, 0.1), None, 0.3),
         "car": ((0.16, 0.38, 0.4), None, 0.65),
         "yellow": ((0.94, 0.68, 0.18), None, 0.02),
@@ -333,8 +364,15 @@ def building_mesh(name, spec):
 def props_meshes():
     tree = Mesh()
     tree.cylinder((0, 1.6, 0), 0.2, 3.2, "wood", 10, 0.13)
-    for y, r in ((3.3, 1.8), (4.4, 1.65), (5.35, 1.1)):
-        tree.cylinder((0, y, 0), r, 1.7, "leaf" if y < 4 else "leaf_light", 10, r * 0.6)
+    for x, z in ((-0.85, 0.1), (0.75, -0.4), (0.3, 0.85)):
+        tree.beam((0, 2.2, 0), (x, 4, z), 0.08, "wood")
+    for position, size, material in (
+        ((-0.7, 4.0, -0.1), (1.3, 1.5, 1.25), "leaf"),
+        ((0.8, 4.3, -0.3), (1.3, 1.6, 1.25), "leaf_light"),
+        ((0.25, 4.2, 0.85), (1.4, 1.4, 1.15), "leaf"),
+        ((-0.1, 5.15, -0.2), (1.45, 1.35, 1.3), "leaf_light"),
+    ):
+        tree.ellipsoid(position, size, material)
     tree.save("street_tree")
     bench = Mesh()
     for z in (-0.2, 0, 0.2):
@@ -423,20 +461,25 @@ def block(scene, name, size, position, material, parent=".", collision=False):
     mat_id = "Material_" + material
     if not any(f'id="{mat_id}"' in r for r in scene.resources):
         colors = {
-            "paving": (0.65, 0.65, 0.61),
+            "paving": (0.5, 0.5, 0.48),
             "grass": (0.19, 0.3, 0.15),
             "white": (0.9, 0.87, 0.76),
             "yellow": (0.84, 0.65, 0.2),
-            "asphalt": (0.12, 0.15, 0.16),
+            "asphalt": (0.55, 0.57, 0.59),
             "stone": (0.6, 0.58, 0.51),
-            "dark": (0.12, 0.15, 0.16),
+            "dark": (0.025, 0.03, 0.035),
             "water": (0.18, 0.4, 0.44),
         }
         props = {"albedo_color": color(*colors[material]), "roughness": 0.86}
         if material in ("asphalt", "paving"):
             tid = "Texture_" + material
             scene.external_resource("Texture2D", f"assets/textures/{material}.svg", tid)
-            props.update(albedo_texture=ext(tid), uv1_scale=vector(3, 3, 3))
+            # Metre-scaled triplanar UVs keep grain and slab joints visible on
+            # both 280m terrain and smaller sidewalk meshes.
+            scale = 0.5 if material == "paving" else 0.35
+            props.update(
+                albedo_texture=ext(tid), uv1_triplanar=True, uv1_scale=vector(scale, scale, scale), texture_filter=5
+            )
         scene.resource("StandardMaterial3D", mat_id, **props)
     scene.resource("BoxMesh", mesh_id, size=vector(*size), material=sub(mat_id))
     if collision:
@@ -724,13 +767,36 @@ def vehicles():
     )
     for visual in ("WalkVisual", "CarVisual", "BicycleVisual", "HelicopterVisual"):
         scene.node(visual, "Entity3D", ".", visible=visual == "WalkVisual")
+    for material, tint in (
+        ("Jacket", (0.07, 0.15, 0.22)),
+        ("Trousers", (0.045, 0.06, 0.075)),
+        ("Skin", (0.48, 0.3, 0.19)),
+        ("Hair", (0.035, 0.025, 0.02)),
+        ("Boot", (0.02, 0.024, 0.027)),
+    ):
+        scene.resource("StandardMaterial3D", "Visitor" + material, albedo_color=color(*tint), roughness=0.9)
+
+    def rounded_part(parent, name, radius, height, position, material, **props):
+        identifier = "VisitorPart" + str(len(scene.resources))
+        scene.resource(
+            "CapsuleMesh",
+            identifier,
+            radius=radius,
+            height=height,
+            radial_segments=20,
+            rings=6,
+            material=sub("Visitor" + material),
+        )
+        scene.node(name, "MeshInstance3D", parent, mesh=sub(identifier), position=vector(*position), **props)
+
     # A modeled articulated visitor; replace any limb mesh without controller edits.
     for root, base_y, lean in (("WalkVisual", 0, 0), ("BicycleVisual/Rider", 0.2, -0.3)):
         if "/" in root:
             scene.node(
                 "Rider", "Entity3D", "BicycleVisual", position=vector(0, base_y, 0.12), rotation=vector(lean, 0, 0)
             )
-        block(scene, "Torso", (0.48, 0.65, 0.28), (0, 1.12, 0), "dark", root)
+        rounded_part(root, "Torso", 0.24, 0.7, (0, 1.17, 0), "Jacket", scale=vector(1, 1, 0.68))
+        rounded_part(root, "Pelvis", 0.21, 0.33, (0, 0.86, 0), "Trousers", scale=vector(1, 1, 0.7))
         scene.resource(
             "SphereMesh",
             "Head" + str(len(scene.resources)),
@@ -738,16 +804,27 @@ def vehicles():
             height=0.34,
             radial_segments=16,
             rings=8,
-            material=sub("Material_dark"),
+            material=sub("VisitorSkin"),
         )
         head_id = "Head" + str(len(scene.resources) - 1)
         scene.node("Head", "MeshInstance3D", root, position=vector(0, 1.65, 0), mesh=sub(head_id))
+        rounded_part(root, "Hair", 0.175, 0.35, (0, 1.73, 0.025), "Hair", scale=vector(1, 0.65, 1))
         for side, x in (("Left", -0.15), ("Right", 0.15)):
             scene.node(side + "Leg", "Entity3D", root, position=vector(x, 0.85, 0))
-            block(scene, "Limb", (0.19, 0.72, 0.2), (0, -0.36, 0), "dark", root + "/" + side + "Leg")
-            block(scene, "Shoe", (0.22, 0.12, 0.38), (0, -0.76, -0.06), "dark", root + "/" + side + "Leg")
+            rounded_part(root + "/" + side + "Leg", "Limb", 0.095, 0.72, (0, -0.36, 0), "Trousers")
+            rounded_part(
+                root + "/" + side + "Leg",
+                "Shoe",
+                0.095,
+                0.34,
+                (0, -0.75, -0.065),
+                "Boot",
+                rotation=vector(math.pi / 2, 0, 0),
+                scale=vector(1, 0.95, 0.7),
+            )
             scene.node(side + "Arm", "Entity3D", root, position=vector(x * 1.9, 1.4, 0))
-            block(scene, "Limb", (0.14, 0.57, 0.15), (0, -0.26, 0), "stone", root + "/" + side + "Arm")
+            rounded_part(root + "/" + side + "Arm", "Limb", 0.075, 0.52, (0, -0.22, 0), "Jacket")
+            rounded_part(root + "/" + side + "Arm", "Hand", 0.07, 0.17, (0, -0.49, 0), "Skin")
     mesh_node(scene, "Mesh", "car_body", "CarVisual")
     mesh_node(scene, "Mesh", "bicycle_frame", "BicycleVisual")
     mesh_node(scene, "Mesh", "helicopter_body", "HelicopterVisual")
@@ -819,8 +896,16 @@ def vehicles():
     parked.resource("BoxShape3D", "Hull", size=vector(2.1, 1.6, 4.4))
     parked.node("Collision", "StaticBody3D", ".", position=vector(0, 0.8, 0), collision_layer=2, collision_mask=0)
     parked.node("Shape", "CollisionShape3D", "Collision", shape=sub("Hull"))
+    parked.resource("StandardMaterial3D", "Tire", albedo_color=color(0.02, 0.025, 0.028), roughness=0.95)
     parked.resource(
-        "CylinderMesh", "Wheel", top_radius=0.36, bottom_radius=0.36, height=0.22, radial_segments=16, rings=1
+        "CylinderMesh",
+        "Wheel",
+        top_radius=0.36,
+        bottom_radius=0.36,
+        height=0.22,
+        radial_segments=20,
+        rings=1,
+        material=sub("Tire"),
     )
     for i, (x, z) in enumerate([(-0.95, -1.22), (0.95, -1.22), (-0.95, 1.22), (0.95, 1.22)]):
         parked.node(
@@ -856,7 +941,7 @@ def main_scene():
         sky=sub("Sky"),
         ambient_light_source=3,
         ambient_light_color=color(0.67, 0.73, 0.8),
-        ambient_light_energy=0.65,
+        ambient_light_energy=0.35,
         tonemap_mode=2,
         fog_enabled=True,
         fog_light_color=color(0.68, 0.74, 0.76),
@@ -869,7 +954,7 @@ def main_scene():
         ".",
         rotation=vector(-0.78, -0.55, 0),
         light_color=color(1, 0.89, 0.74),
-        light_energy=1.4,
+        light_energy=0.85,
         shadow_enabled=True,
         directional_shadow_max_distance=100.0,
     )
@@ -898,11 +983,16 @@ def main_scene():
     start = Function("_start", event=True)
     ready = start.add("print", text="UGN_STARTER_READY:explore-city")
     start.then(start.entry, ready)
-    write_graph(ROOT, "game.ograph", "Entity3D", [start])
-    write("game.ograph", (ROOT / "game.ograph").read_text(encoding="utf-8").rstrip() + "\n")
+    if not (ROOT / "game.ograph").exists():
+        write_graph(ROOT, "game.ograph", "Entity3D", [start])
+        write("game.ograph", (ROOT / "game.ograph").read_text(encoding="utf-8").rstrip() + "\n")
 
 
 def configuration():
+    names = ("project.orblit", "export_presets.cfg")
+    preserved = {name: (ROOT / name).read_bytes() for name in names if (ROOT / name).is_file()}
+    if len(preserved) == len(names):
+        return
     project(ROOT, "Explore City — Free Roam (High-End 3D)", three_d=True)
     write("export_presets.cfg", (ROOT / "export_presets.cfg").read_text(encoding="utf-8").rstrip() + "\n")
     config = (ROOT / "project.orblit").read_text(encoding="utf-8")
@@ -933,10 +1023,12 @@ def configuration():
         config += name + '={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":' + str(key) + ")]}\n"
     config = config.replace(
         "[rendering]\n",
-        "[rendering]\ntextures/default_filters/use_nearest_mipmap_filter=false\nlights_and_shadows/directional_shadow/size=2048\nlights_and_shadows/directional_shadow/size.mobile=1024\nscaling_3d/scale.mobile=0.75\ntextures/default_filters/anisotropic_filtering_level=2\n",
+        "[rendering]\ntextures/default_filters/use_nearest_mipmap_filter=false\nlights_and_shadows/directional_shadow/size=2048\nlights_and_shadows/directional_shadow/size.mobile=1024\nscaling_spatial/scale.mobile=0.75\nanti_aliasing/quality/msaa_spatial=2\nanti_aliasing/quality/msaa_spatial.mobile=0\ntextures/default_filters/anisotropic_filtering_level=2\n",
     )
     config += "\n[input_devices]\npointing/emulate_touch_from_mouse=false\n"
     write("project.orblit", config)
+    for name, content in preserved.items():
+        (ROOT / name).write_bytes(content)
 
 
 def documentation():
@@ -978,12 +1070,22 @@ bounded nearby area, and leaves the actor in place if no safe arrival is found.
 - actors/player.oscn: four replaceable visual rigs and editable collision shape.
 - actors/parked_car.oscn: environmental vehicles with static collision.
 - game.ograph: editable native startup graph; gameplay is in reusable C++ nodes.
+- tools/generate_city.py and tools/generate_starters.py: offline layout tools.
 
 ## Change the city
 
 Edit city/layout.json to move, remove or add a building, change street centers
-or width, or add named destinations. Run `python samples/ugn-starters/generate_explore_city.py`
-from the engine checkout. Generation replaces generated files, so preserve
+or width, or add named destinations. From your created project folder run
+`python tools/generate_city.py`. This uses only Python's standard library and
+updates that project's world and map together. Run it with `--check` to verify
+generated resources without changing them. Your project name, input settings
+and export configuration are preserved. Existing project.orblit, game.ograph
+and export_presets.cfg are authored inputs and remain unchanged.
+
+From an engine checkout you can alternatively run
+`python samples/ugn-starters/generate_explore_city.py --project "PATH_TO_YOUR_PROJECT"`.
+Without --project the checkout tool regenerates only the checked-in sample.
+Generation replaces generated geometry and scenes, so preserve
 manual scene edits first. Layout JSON and existing SVG textures remain unchanged.
 World roads, footprints, map and destinations are regenerated together. Missing
 texture files receive the generator's original default artwork.
@@ -1113,8 +1215,16 @@ def generate():
     main_scene()
     configuration()
     documentation()
+    write("tools/generate_city.py", SCRIPT.read_text(encoding="utf-8"))
+    write("tools/generate_starters.py", SCRIPT.with_name("generate_starters.py").read_text(encoding="utf-8"))
     validate_source_references()
-    files = [p for p in ROOT.rglob("*") if p.is_file()]
+    files = [
+        p
+        for p in ROOT.rglob("*")
+        if p.is_file()
+        and "__pycache__" not in p.parts
+        and not any(part.startswith(".") for part in p.relative_to(ROOT).parts)
+    ]
     print(
         f"Generated {len(files)} native source assets; {sum(p.stat().st_size for p in files):,} bytes; {len(layout['buildings'])} buildings."
     )
@@ -1124,11 +1234,18 @@ def main():
     global ROOT
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--project", type=Path, help="Update an existing created project instead of the checkout sample"
+    )
+    parser.add_argument(
         "--check",
         action="store_true",
         help="Verify generated resources in a temporary directory, without changing the checkout",
     )
     args = parser.parse_args()
+    if args.project is not None:
+        ROOT = args.project.resolve()
+        if not (ROOT / "city/layout.json").is_file():
+            parser.error("--project must contain city/layout.json from an Explore City project")
     if not args.check:
         generate()
         return
@@ -1137,6 +1254,10 @@ def main():
     with TemporaryDirectory(prefix="ugn-explore-city-") as scratch:
         ROOT = Path(scratch)
         write("city/layout.json", layout)
+        for name in ("project.orblit", "export_presets.cfg", "game.ograph"):
+            source = original / name
+            if source.is_file():
+                (ROOT / name).write_bytes(source.read_bytes())
         for texture in (original / "assets/textures").glob("*.svg"):
             target = ROOT / texture.relative_to(original)
             target.parent.mkdir(parents=True, exist_ok=True)

@@ -2,12 +2,13 @@ name: UGN Android Editor Preview
 
 on:
   push:
-    branches: [main, feature/explore-city-showcase]
+    branches: [main]
     paths:
       - '.github/workflows/ugn-android-preview.yml'
       - 'dist/ugn-android-preview-version.txt'
       - 'samples/ugn-starters/**'
       - 'engine/editor/project_manager/**'
+      - 'engine/editor/editor_node.cpp'
       - 'engine/modules/world/controllers/**'
       - 'engine/platform/android/java/editor/build.gradle'
       - 'engine/platform/android/java/editor/src/main/**'
@@ -19,6 +20,7 @@ on:
       - 'dist/ugn-android-preview-version.txt'
       - 'samples/ugn-starters/**'
       - 'engine/editor/project_manager/**'
+      - 'engine/editor/editor_node.cpp'
       - 'engine/modules/world/controllers/**'
       - 'engine/platform/android/java/editor/build.gradle'
       - 'engine/platform/android/java/editor/src/main/**'
@@ -36,7 +38,7 @@ permissions:
 
 concurrency:
   group: ugn-android-editor-preview-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   preview:

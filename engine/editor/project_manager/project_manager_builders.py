@@ -55,6 +55,8 @@ UGN_STARTERS = {
             "city/park.oscn",
             "city/residential.oscn",
             "city/world.oscn",
+            "tools/generate_city.py",
+            "tools/generate_starters.py",
         ),
     ),
     "cosmic_collector": (

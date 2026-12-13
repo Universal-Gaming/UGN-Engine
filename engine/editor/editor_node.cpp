@@ -5117,16 +5117,20 @@ Error EditorNode::open_scene(const String &p_scene, bool p_ignore_broken_deps, b
 		}
 	}
 
-	bool ignore_state = !editor_data.get_edited_scene_root();
+	Entity *previous_scene_root = editor_data.get_edited_scene_root();
+	bool ignore_state = previous_scene_root == nullptr;
 
 	const int scene_count = editor_data.get_edited_scene_count();
 	RETURN_IF_ERROR(load_scene(p_scene, p_ignore_broken_deps, p_set_inherited, p_force_open_imported));
-	if (editor_data.get_edited_scene_count() == scene_count) {
+	const bool reused_scene_slot = editor_data.get_edited_scene_count() == scene_count;
+	if (reused_scene_slot && editor_data.get_edited_scene_root() == previous_scene_root) {
 		// An automatically imported scene waits for the dialog, so no tab changes.
 		return OK;
 	}
 
-	int current_scene_idx = editor_data.get_edited_scene_count() - 1;
+	// Loading into the current blank tab replaces its root without adding a tab.
+	// Activate that slot too, including when it is not the last open scene.
+	int current_scene_idx = reused_scene_slot ? editor_data.get_edited_scene() : editor_data.get_edited_scene_count() - 1;
 	Entity *new_scene = editor_data.get_edited_scene_root(current_scene_idx);
 	ERR_FAIL_NULL_V(new_scene, ERR_BUG);
 

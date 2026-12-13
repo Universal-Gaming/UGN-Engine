@@ -233,7 +233,7 @@ void ExploreCityMap::_pointer(const Vector2 &p_at, int p_index, bool p_pressed, 
 	}
 	if (_up_button().has_point(p_at)) {
 		up_pointer = p_index;
-	} else if (_down_button().has_point(p_at)) {
+	} else if (_down_button().has_point(p_at) && (actor->get_travel_mode() == 0 || actor->get_travel_mode() == 3)) {
 		down_pointer = p_index;
 	} else if (p_at.x < get_size().x * 0.42 && p_at.y > get_size().y * 0.45 && move_pointer == -1) {
 		move_pointer = p_index;
@@ -377,8 +377,11 @@ void ExploreCityMap::_notification(int p_what) {
 				_button(_zoom_button(false), "-");
 				_text(Vector2(20, get_size().y - 82), status, 15);
 			} else {
-				_text(Vector2(20, 80), "WASD move   Shift run   Space jump / brake / rise   Ctrl descend", 14);
-				_text(Vector2(20, 101), "Hold right mouse and drag to look   M opens the map", 14);
+				if (!touch_visible) {
+					draw_rect(Rect2(18, 66, MIN(740.0f, MAX(1.0f, get_size().x - 272)), 50), Color(0.025, 0.05, 0.075, 0.9));
+					_text(Vector2(28, 85), "WASD move   Shift run   Space jump / brake / rise   Ctrl descend", 14);
+					_text(Vector2(28, 106), "Hold right mouse and drag to look   M opens the map", 14);
+				}
 				if (actor) {
 					_text(Vector2(20, get_size().y - 26), vformat("MERIDIAN  /  %d km/h", int(actor->get_velocity().length() * 3.6)), 15);
 				}
@@ -386,8 +389,11 @@ void ExploreCityMap::_notification(int p_what) {
 					const Vector2 stick = move_pointer == -1 ? Vector2(100, get_size().y - 110) : stick_origin;
 					draw_circle(stick, 65, Color(0.12, 0.27, 0.31, 0.65));
 					draw_circle(stick + stick_value * 45, 25, Color(0.38, 0.8, 0.8, 0.85));
-					_button(_up_button(), actor && actor->get_travel_mode() == 3 ? "RISE" : "JUMP / STOP");
-					_button(_down_button(), actor && actor->get_travel_mode() == 3 ? "DESCEND" : "RUN");
+					const int mode = actor ? actor->get_travel_mode() : 0;
+					_button(_up_button(), mode == 3 ? "RISE" : (mode == 0 ? "JUMP" : "BRAKE"));
+					if (mode == 0 || mode == 3) {
+						_button(_down_button(), mode == 3 ? "DESCEND" : "RUN");
+					}
 				}
 			}
 		} break;

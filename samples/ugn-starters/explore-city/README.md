@@ -34,12 +34,22 @@ bounded nearby area, and leaves the actor in place if no safe arrival is found.
 - actors/player.oscn: four replaceable visual rigs and editable collision shape.
 - actors/parked_car.oscn: environmental vehicles with static collision.
 - game.ograph: editable native startup graph; gameplay is in reusable C++ nodes.
+- tools/generate_city.py and tools/generate_starters.py: offline layout tools.
 
 ## Change the city
 
 Edit city/layout.json to move, remove or add a building, change street centers
-or width, or add named destinations. Run `python samples/ugn-starters/generate_explore_city.py`
-from the engine checkout. Generation replaces generated files, so preserve
+or width, or add named destinations. From your created project folder run
+`python tools/generate_city.py`. This uses only Python's standard library and
+updates that project's world and map together. Run it with `--check` to verify
+generated resources without changing them. Your project name, input settings
+and export configuration are preserved. Existing project.orblit, game.ograph
+and export_presets.cfg are authored inputs and remain unchanged.
+
+From an engine checkout you can alternatively run
+`python samples/ugn-starters/generate_explore_city.py --project "PATH_TO_YOUR_PROJECT"`.
+Without --project the checkout tool regenerates only the checked-in sample.
+Generation replaces generated geometry and scenes, so preserve
 manual scene edits first. Layout JSON and existing SVG textures remain unchanged.
 World roads, footprints, map and destinations are regenerated together. Missing
 texture files receive the generator's original default artwork.

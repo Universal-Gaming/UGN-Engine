@@ -21,10 +21,12 @@
 [ext_resource type="Mesh" path="res://assets/meshes/bus_shelter.obj" id="Mesh_bus_shelter"]
 
 [sub_resource type="StandardMaterial3D" id="Material_paving"]
-albedo_color = Color(0.65, 0.65, 0.61, 1)
+albedo_color = Color(0.5, 0.5, 0.48, 1)
 roughness = 0.86
 albedo_texture = ExtResource("Texture_paving")
-uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+texture_filter = 5
 
 [sub_resource type="BoxMesh" id="SidewalkMesh0"]
 size = Vector3(84, 0.16, 84)

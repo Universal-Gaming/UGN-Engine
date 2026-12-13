@@ -556,6 +556,8 @@ TEST_CASE("[Editor][NewProject][UGNStarter][ExploreCity] The wizard copies an ed
 	CHECK(native_resources.contains("ExploreCityMap"));
 	CHECK(native_resources.contains("ExploreCityLayout"));
 	CHECK(FileAccess::exists(folder.path.path_join("README.md")));
+	CHECK(FileAccess::exists(folder.path.path_join("tools/generate_city.py")));
+	CHECK(FileAccess::exists(folder.path.path_join("tools/generate_starters.py")));
 	CHECK(FileAccess::exists(folder.path.path_join("icon.svg")));
 	if (folder.retain) {
 		print_line("UGN_WIZARD_PROJECT_CREATED:explore-city");
