@@ -354,8 +354,8 @@ def main():
     gui_checks = []
     headless_args = ["--headless", "--fixed-fps", "60", "--quit-after", "180"]
 
-    def record(binary, name, args, marker=None, timeout=120, env=None):
-        result, output = smoke(binary, name, args, timeout, env=env)
+    def record(binary, name, args, marker=None, timeout=120, env=None, cwd=None):
+        result, output = smoke(binary, name, args, timeout, env=env, cwd=cwd)
         if marker:
             require(marker in output, f"{name} never reached its required marker: {marker}")
             result["required_marker"] = marker
@@ -373,6 +373,7 @@ def main():
                 "explore-city-native-physics-map-and-save",
                 ["--headless", "--test", "--test-case=*[ExploreCity]*"],
                 env={**os.environ, "UGN_CITY_IMPORTED_PROJECT": str(working.resolve())},
+                cwd=ROOT,
             )
         record(runner, f"{starter_id}-play-editor", ["--path", str(working), *headless_args], starter["ready_marker"])
         if starter.get("validation_scene"):
