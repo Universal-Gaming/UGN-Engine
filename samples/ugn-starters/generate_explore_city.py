@@ -13,14 +13,25 @@ import json
 import math
 import random
 import re
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from generate_starters import Function, Raw, color, ext, path, project, sub, vector, write_graph
+from generate_starters import Function, Raw, color, ext, path, project, vector, write_graph
 from generate_starters import Scene as NativeScene
 
 ROOT = Path(__file__).resolve().parent / "explore-city"
+
+
+def resource_identifier(identifier):
+    # Resource scene IDs permit ASCII letters, digits and underscores only.
+    # Escape signed coordinates and decimal points instead of losing their sign.
+    return re.sub(r"[^A-Za-z0-9_]", lambda match: f"_u{ord(match.group()):04x}_", identifier)
+
+
+def sub(identifier):
+    return Raw(f'SubResource("{resource_identifier(identifier)}")')
 
 
 class Scene(NativeScene):
@@ -30,6 +41,9 @@ class Scene(NativeScene):
         super().write(folder, filename)
         target = folder / filename
         target.write_text(target.read_text(encoding="utf-8").rstrip() + "\n", encoding="utf-8", newline="\n")
+
+    def resource(self, resource_type, identifier, **props):
+        return super().resource(resource_type, resource_identifier(identifier), **props)
 
 
 def write(relative, content):
@@ -177,6 +191,12 @@ class Mesh:
 
 
 def textures():
+    def create_default(relative, content):
+        # Checked-in textures are editable source artwork, like layout.json.
+        # Preserve optimized/customized SVGs during geometry regeneration.
+        if not (ROOT / relative).exists():
+            write(relative, content)
+
     rng = random.Random(713)
     for name, background, accents in (
         ("concrete", "#c9c3b4", ["#bcb5a6", "#d6d1c5"]),
@@ -201,12 +221,12 @@ def textures():
                 '<path d="M0 0H128V128H0Z M64 0V128 M0 64H128" fill="none" stroke="#8b897f" stroke-width="1"/>'
             )
         elements.append("</svg>")
-        write(f"assets/textures/{name}.svg", "\n".join(elements) + "\n")
-    write(
+        create_default(f"assets/textures/{name}.svg", "\n".join(elements) + "\n")
+    create_default(
         "assets/textures/roughness.svg",
         '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="#d0d0d0"/></svg>\n',
     )
-    write(
+    create_default(
         "assets/textures/concrete_normal.svg",
         '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="#8080ff"/><path d="M0 0H8 M0 4H8" stroke="#7e82ff"/></svg>\n',
     )
@@ -964,8 +984,9 @@ bounded nearby area, and leaves the actor in place if no safe arrival is found.
 Edit city/layout.json to move, remove or add a building, change street centers
 or width, or add named destinations. Run `python samples/ugn-starters/generate_explore_city.py`
 from the engine checkout. Generation replaces generated files, so preserve
-manual scene edits first. Layout JSON remains unchanged. World roads,
-footprints, map and destinations are regenerated together.
+manual scene edits first. Layout JSON and existing SVG textures remain unchanged.
+World roads, footprints, map and destinations are regenerated together. Missing
+texture files receive the generator's original default artwork.
 
 Buildings use the six assets listed in ARCHETYPES in the generator. Add an asset
 there to create a new reusable facade and scene; the layout width/depth/height
@@ -975,8 +996,11 @@ table. Extend bounds and street_centers together to grow the connected world.
 Do not move world sections independently without updating the authoritative
 layout, or their map footprints will no longer match.
 
-To change materials, edit assets/meshes/city.mtl or the original SVG surface
-textures, then reimport. SVG normal/roughness maps demonstrate the native PBR
+To change materials, edit the material table in the generator or edit
+assets/meshes/city.mtl directly, then reimport. Geometry regeneration rebuilds
+city.mtl from that table. Original SVG surface textures are editable source
+inputs; regeneration preserves texture edits and optimized SVG formatting.
+SVG normal/roughness maps demonstrate the native PBR
 import path; they are deliberately small original surfaces, not scanned assets.
 Replace a vehicle Mesh under its named visual root and retain the wheel/rotor
 pivots, or adjust the controller's animation paths. Collision hulls must cover
@@ -1035,10 +1059,17 @@ def validate(layout):
 
 def validate_source_references():
     """Catch absent copied dependencies and malformed source mesh indices early."""
+    for filename in (ROOT / "assets/textures").glob("*.svg"):
+        assert ET.parse(filename).getroot().tag == "{http://www.w3.org/2000/svg}svg", (
+            f"Invalid SVG source artwork in {filename}"
+        )
     for filename in ROOT.rglob("*.oscn"):
         text = filename.read_text(encoding="utf-8")
         resources = re.findall(r'\[(?:ext|sub)_resource[^\n]*id="([^"]+)"', text)
         assert len(resources) == len(set(resources)), f"Duplicate resource ID in {filename}"
+        assert all(re.fullmatch(r"[A-Za-z0-9_]+", identifier) for identifier in resources), (
+            f"Invalid native resource ID in {filename}"
+        )
         for reference in re.findall(r'(?:ExtResource|SubResource)\("([^"]+)"\)', text):
             assert reference in resources, f"Missing resource {reference} in {filename}"
         for relative in re.findall(r'path="res://([^"]+)"', text):
@@ -1106,6 +1137,10 @@ def main():
     with TemporaryDirectory(prefix="ugn-explore-city-") as scratch:
         ROOT = Path(scratch)
         write("city/layout.json", layout)
+        for texture in (original / "assets/textures").glob("*.svg"):
+            target = ROOT / texture.relative_to(original)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(texture.read_bytes())
         generate()
         expected = {p.relative_to(ROOT) for p in ROOT.rglob("*") if p.is_file()}
         changed = [

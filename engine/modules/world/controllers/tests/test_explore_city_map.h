@@ -12,7 +12,9 @@ TEST_CASE("[ExploreCity][Map] World XZ and map coordinates round trip at every z
 	for (real_t zoom : { real_t(0.5), real_t(1.7), real_t(12) }) {
 		for (const Vector2 &world : { Vector2(-149, 149), Vector2(), Vector2(53, -28) }) {
 			const Vector2 screen = ExploreCityLayout::project(world, center, zoom, view);
-			CHECK(ExploreCityLayout::unproject(screen, center, zoom, view).is_equal_approx(world));
+			// Pixel transforms use real_t floats. At city scale, sub-millimetre
+			// round-trip error is expected, including around the world origin.
+			CHECK(ExploreCityLayout::unproject(screen, center, zoom, view).distance_to(world) < 0.001);
 		}
 		CHECK(ExploreCityLayout::project(center, center, zoom, view).is_equal_approx(view.get_center()));
 	}

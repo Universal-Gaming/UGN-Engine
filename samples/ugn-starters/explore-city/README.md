@@ -40,8 +40,9 @@ bounded nearby area, and leaves the actor in place if no safe arrival is found.
 Edit city/layout.json to move, remove or add a building, change street centers
 or width, or add named destinations. Run `python samples/ugn-starters/generate_explore_city.py`
 from the engine checkout. Generation replaces generated files, so preserve
-manual scene edits first. Layout JSON remains unchanged. World roads,
-footprints, map and destinations are regenerated together.
+manual scene edits first. Layout JSON and existing SVG textures remain unchanged.
+World roads, footprints, map and destinations are regenerated together. Missing
+texture files receive the generator's original default artwork.
 
 Buildings use the six assets listed in ARCHETYPES in the generator. Add an asset
 there to create a new reusable facade and scene; the layout width/depth/height
@@ -51,8 +52,11 @@ table. Extend bounds and street_centers together to grow the connected world.
 Do not move world sections independently without updating the authoritative
 layout, or their map footprints will no longer match.
 
-To change materials, edit assets/meshes/city.mtl or the original SVG surface
-textures, then reimport. SVG normal/roughness maps demonstrate the native PBR
+To change materials, edit the material table in the generator or edit
+assets/meshes/city.mtl directly, then reimport. Geometry regeneration rebuilds
+city.mtl from that table. Original SVG surface textures are editable source
+inputs; regeneration preserves texture edits and optimized SVG formatting.
+SVG normal/roughness maps demonstrate the native PBR
 import path; they are deliberately small original surfaces, not scanned assets.
 Replace a vehicle Mesh under its named visual root and retain the wheel/rotor
 pivots, or adjust the controller's animation paths. Collision hulls must cover

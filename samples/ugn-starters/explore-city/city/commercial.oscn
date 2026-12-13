@@ -37,11 +37,11 @@ size = Vector3(84, 0.16, 84)
 albedo_color = Color(0.6, 0.58, 0.51, 1)
 roughness = 0.86
 
-[sub_resource type="BoxMesh" id="Curb_0_-1Mesh3"]
+[sub_resource type="BoxMesh" id="Curb_0__u002d_1Mesh3"]
 size = Vector3(0.28, 0.16, 84)
 material = SubResource("Material_stone")
 
-[sub_resource type="BoxMesh" id="Curb_2_-1Mesh5"]
+[sub_resource type="BoxMesh" id="Curb_2__u002d_1Mesh5"]
 size = Vector3(84, 0.16, 0.28)
 material = SubResource("Material_stone")
 
@@ -138,11 +138,11 @@ shape = SubResource("SidewalkMesh0Shape")
 
 [node name="Curb_0_-1" type="MeshInstance3D" parent="."]
 position = Vector3(8.149999999999999, 0.08, -50)
-mesh = SubResource("Curb_0_-1Mesh3")
+mesh = SubResource("Curb_0__u002d_1Mesh3")
 
 [node name="Curb_2_-1" type="MeshInstance3D" parent="."]
 position = Vector3(50, 0.08, -91.85)
-mesh = SubResource("Curb_2_-1Mesh5")
+mesh = SubResource("Curb_2__u002d_1Mesh5")
 
 [node name="Curb_0_1" type="MeshInstance3D" parent="."]
 position = Vector3(91.85, 0.08, -50)
