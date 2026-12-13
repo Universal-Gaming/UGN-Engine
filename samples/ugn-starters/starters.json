@@ -14,5 +14,21 @@
     "ready_marker": "UGN_STARTER_READY:orbital-course",
     "validation_scene": "res://validation.oscn",
     "validation_marker": "UGN_STARTER_VALIDATION_PASS:orbital-course"
+  },
+  {
+    "id": "neon-district",
+    "name": "Neon District",
+    "executable": "NeonDistrict.exe",
+    "ready_marker": "UGN_STARTER_READY:neon-district",
+    "validation_scene": "res://validation.oscn",
+    "validation_marker": "UGN_STARTER_VALIDATION_PASS:neon-district"
+  },
+  {
+    "id": "afterlight-district",
+    "name": "Afterlight District",
+    "executable": "AfterlightDistrict.exe",
+    "ready_marker": "UGN_STARTER_READY:afterlight-district",
+    "validation_scene": "res://validation.oscn",
+    "validation_marker": "UGN_STARTER_VALIDATION_PASS:afterlight-district"
   }
 ]

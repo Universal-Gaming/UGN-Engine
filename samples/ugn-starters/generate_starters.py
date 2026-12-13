@@ -931,7 +931,12 @@ These are original UGN starter examples. Their native format and APIs were check
 
 def main():
     starters = [cosmic_collector(), orbital_course()]
-    (ROOT / "starters.json").write_text(json.dumps(starters, indent=2) + "\n", encoding="utf-8")
+    manifest = ROOT / "starters.json"
+    if manifest.exists():
+        existing = json.loads(manifest.read_text(encoding="utf-8"))
+        advanced_ids = {"neon-district", "afterlight-district"}
+        starters.extend(starter for starter in existing if starter["id"] in advanced_ids)
+    manifest.write_text(json.dumps(starters, indent=2) + "\n", encoding="utf-8")
     print("Generated: " + ", ".join(starter["id"] for starter in starters))
 
 

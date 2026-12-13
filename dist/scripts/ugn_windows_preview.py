@@ -307,7 +307,7 @@ def main():
     # bypass it with custom template paths, even in the CI copies.
     starter_source = ROOT / "samples" / "ugn-starters"
     starters = json.loads((starter_source / "starters.json").read_text(encoding="utf-8"))
-    require(isinstance(starters, list) and len(starters) >= 2, "Expected at least two playable starter projects")
+    require(isinstance(starters, list) and len(starters) >= 4, "Expected four playable starter projects")
     seen_ids = set()
     for starter in starters:
         require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", starter["id"]), "Invalid starter folder name")

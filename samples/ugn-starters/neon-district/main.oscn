@@ -1,0 +1,3654 @@
+[orb_scene load_steps=13 format=3]
+
+[ext_resource type="GraphScript" path="res://game.ograph" id="1"]
+
+[ext_resource type="GraphScript" path="res://player.ograph" id="2"]
+
+[ext_resource type="GraphScript" path="res://signal.ograph" id="3"]
+
+[sub_resource type="CircleShape2D" id="PlayerShape"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="SignalShape"]
+radius = 23.0
+
+[sub_resource type="RectangleShape2D" id="WestShape"]
+size = Vector2(16, 472)
+
+[sub_resource type="RectangleShape2D" id="EastShape"]
+size = Vector2(16, 472)
+
+[sub_resource type="RectangleShape2D" id="NorthShape"]
+size = Vector2(928, 16)
+
+[sub_resource type="RectangleShape2D" id="SouthShape"]
+size = Vector2(928, 16)
+
+[sub_resource type="RectangleShape2D" id="FirstWallShape"]
+size = Vector2(28, 216)
+
+[sub_resource type="RectangleShape2D" id="SecondWallShape"]
+size = Vector2(28, 244)
+
+[sub_resource type="RectangleShape2D" id="CrossbarShape"]
+size = Vector2(160, 26)
+
+[node name="Main" type="Entity2D"]
+script = ExtResource("1")
+
+[node name="DeepSpace" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 640, 0, 640)
+color = Color(0.018, 0.026, 0.07, 1)
+
+[node name="ND0000" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 480, 0, 480)
+color = Color(0.025, 0.04, 0.065, 1)
+position = Vector2(0, 115)
+
+[node name="ND0001" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(0, 116)
+
+[node name="ND0002" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(20, 116)
+
+[node name="ND0003" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(40, 116)
+
+[node name="ND0004" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(60, 116)
+
+[node name="ND0005" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(80, 116)
+
+[node name="ND0006" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(100, 116)
+
+[node name="ND0007" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(120, 116)
+
+[node name="ND0008" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(140, 116)
+
+[node name="ND0009" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(160, 116)
+
+[node name="ND0010" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(180, 116)
+
+[node name="ND0011" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(200, 116)
+
+[node name="ND0012" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(220, 116)
+
+[node name="ND0013" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(240, 116)
+
+[node name="ND0014" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(260, 116)
+
+[node name="ND0015" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(280, 116)
+
+[node name="ND0016" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(300, 116)
+
+[node name="ND0017" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(320, 116)
+
+[node name="ND0018" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(340, 116)
+
+[node name="ND0019" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(360, 116)
+
+[node name="ND0020" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(380, 116)
+
+[node name="ND0021" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(400, 116)
+
+[node name="ND0022" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(420, 116)
+
+[node name="ND0023" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(440, 116)
+
+[node name="ND0024" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(460, 116)
+
+[node name="ND0025" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(480, 116)
+
+[node name="ND0026" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(500, 116)
+
+[node name="ND0027" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(520, 116)
+
+[node name="ND0028" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(540, 116)
+
+[node name="ND0029" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(560, 116)
+
+[node name="ND0030" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(580, 116)
+
+[node name="ND0031" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(600, 116)
+
+[node name="ND0032" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(620, 116)
+
+[node name="ND0033" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(640, 116)
+
+[node name="ND0034" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(660, 116)
+
+[node name="ND0035" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(680, 116)
+
+[node name="ND0036" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(700, 116)
+
+[node name="ND0037" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(720, 116)
+
+[node name="ND0038" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(740, 116)
+
+[node name="ND0039" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(760, 116)
+
+[node name="ND0040" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(780, 116)
+
+[node name="ND0041" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(800, 116)
+
+[node name="ND0042" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(820, 116)
+
+[node name="ND0043" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(840, 116)
+
+[node name="ND0044" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(860, 116)
+
+[node name="ND0045" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(880, 116)
+
+[node name="ND0046" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(900, 116)
+
+[node name="ND0047" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(920, 116)
+
+[node name="ND0048" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 470, 0, 470)
+color = Color(0.14, 0.2, 0.28, 0.18)
+position = Vector2(940, 116)
+
+[node name="ND0049" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 125)
+
+[node name="ND0050" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 145)
+
+[node name="ND0051" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 165)
+
+[node name="ND0052" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 185)
+
+[node name="ND0053" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 205)
+
+[node name="ND0054" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 225)
+
+[node name="ND0055" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 245)
+
+[node name="ND0056" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 265)
+
+[node name="ND0057" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 285)
+
+[node name="ND0058" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 305)
+
+[node name="ND0059" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 325)
+
+[node name="ND0060" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 345)
+
+[node name="ND0061" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 365)
+
+[node name="ND0062" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 385)
+
+[node name="ND0063" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 405)
+
+[node name="ND0064" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 425)
+
+[node name="ND0065" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 445)
+
+[node name="ND0066" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 465)
+
+[node name="ND0067" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 485)
+
+[node name="ND0068" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 505)
+
+[node name="ND0069" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 525)
+
+[node name="ND0070" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 545)
+
+[node name="ND0071" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 1, 0, 1)
+color = Color(0.14, 0.19, 0.27, 0.16)
+position = Vector2(0, 565)
+
+[node name="ND0072" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 490, 0, 490, 424, 0, 424)
+color = Color(0.06, 0.077, 0.105, 0.86)
+position = Vector2(235, 127)
+
+[node name="ND0073" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 3, 0, 3, 418, 0, 418)
+color = Color(0.17, 0.71, 0.77, 0.59)
+position = Vector2(235, 128)
+
+[node name="ND0074" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 3, 0, 3, 418, 0, 418)
+color = Color(0.61, 0.3, 0.91, 0.58)
+position = Vector2(722, 128)
+
+[node name="ND0075" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 151)
+
+[node name="ND0076" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 174)
+
+[node name="ND0077" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 197)
+
+[node name="ND0078" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 220)
+
+[node name="ND0079" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 243)
+
+[node name="ND0080" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 266)
+
+[node name="ND0081" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 289)
+
+[node name="ND0082" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 312)
+
+[node name="ND0083" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 335)
+
+[node name="ND0084" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 358)
+
+[node name="ND0085" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 381)
+
+[node name="ND0086" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 404)
+
+[node name="ND0087" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 427)
+
+[node name="ND0088" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 450)
+
+[node name="ND0089" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 473)
+
+[node name="ND0090" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 496)
+
+[node name="ND0091" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 475, 0, 475, 1, 0, 1)
+color = Color(0.22, 0.32, 0.39, 0.22)
+position = Vector2(241, 519)
+
+[node name="ND0092" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 412, 0, 412)
+color = Color(0.21, 0.31, 0.41, 0.21)
+position = Vector2(266, 133)
+
+[node name="ND0093" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 412, 0, 412)
+color = Color(0.21, 0.31, 0.41, 0.21)
+position = Vector2(320, 133)
+
+[node name="ND0094" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 412, 0, 412)
+color = Color(0.21, 0.31, 0.41, 0.21)
+position = Vector2(374, 133)
+
+[node name="ND0095" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 412, 0, 412)
+color = Color(0.21, 0.31, 0.41, 0.21)
+position = Vector2(428, 133)
+
+[node name="ND0096" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 412, 0, 412)
+color = Color(0.21, 0.31, 0.41, 0.21)
+position = Vector2(482, 133)
+
+[node name="ND0097" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 412, 0, 412)
+color = Color(0.21, 0.31, 0.41, 0.21)
+position = Vector2(536, 133)
+
+[node name="ND0098" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 412, 0, 412)
+color = Color(0.21, 0.31, 0.41, 0.21)
+position = Vector2(590, 133)
+
+[node name="ND0099" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 412, 0, 412)
+color = Color(0.21, 0.31, 0.41, 0.21)
+position = Vector2(644, 133)
+
+[node name="ND0100" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1, 0, 1, 412, 0, 412)
+color = Color(0.21, 0.31, 0.41, 0.21)
+position = Vector2(698, 133)
+
+[node name="ND0101" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 173, 0, 173, 55, 0, 55)
+color = Color(0.004, 0.011, 0.022, 0.78)
+position = Vector2(32, 136)
+
+[node name="ND0102" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 54, 0, 54)
+color = Color(0.09, 0.125, 0.17, 0.97)
+position = Vector2(25, 130)
+
+[node name="ND0103" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 3, 0, 3)
+color = Color(0.3, 0.45, 0.52, 0.7)
+position = Vector2(25, 130)
+
+[node name="ND0104" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 2, 0, 2)
+color = Color(0.12, 0.22, 0.3, 0.8)
+position = Vector2(25, 181)
+
+[node name="ND0105" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(39, 141)
+
+[node name="ND0106" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(40, 142)
+
+[node name="ND0107" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(39, 164)
+
+[node name="ND0108" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(58, 141)
+
+[node name="ND0109" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(59, 142)
+
+[node name="ND0110" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(58, 164)
+
+[node name="ND0111" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(77, 141)
+
+[node name="ND0112" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(78, 142)
+
+[node name="ND0113" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(77, 164)
+
+[node name="ND0114" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(96, 141)
+
+[node name="ND0115" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(97, 142)
+
+[node name="ND0116" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(96, 164)
+
+[node name="ND0117" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(115, 141)
+
+[node name="ND0118" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(116, 142)
+
+[node name="ND0119" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(115, 164)
+
+[node name="ND0120" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(134, 141)
+
+[node name="ND0121" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(135, 142)
+
+[node name="ND0122" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(134, 164)
+
+[node name="ND0123" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(153, 141)
+
+[node name="ND0124" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(154, 142)
+
+[node name="ND0125" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(153, 164)
+
+[node name="ND0126" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(172, 141)
+
+[node name="ND0127" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(173, 142)
+
+[node name="ND0128" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(172, 164)
+
+[node name="ND0129" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 150, 0, 150, 3, 0, 3)
+color = Color(0.18, 0.76, 0.79, 0.94)
+position = Vector2(35, 175)
+
+[node name="ND0130" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 173, 0, 173, 55, 0, 55)
+color = Color(0.004, 0.011, 0.022, 0.78)
+position = Vector2(32, 200)
+
+[node name="ND0131" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 54, 0, 54)
+color = Color(0.09, 0.125, 0.17, 0.97)
+position = Vector2(25, 194)
+
+[node name="ND0132" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 3, 0, 3)
+color = Color(0.3, 0.45, 0.52, 0.7)
+position = Vector2(25, 194)
+
+[node name="ND0133" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 2, 0, 2)
+color = Color(0.12, 0.22, 0.3, 0.8)
+position = Vector2(25, 245)
+
+[node name="ND0134" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(39, 205)
+
+[node name="ND0135" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(40, 206)
+
+[node name="ND0136" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(39, 228)
+
+[node name="ND0137" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(58, 205)
+
+[node name="ND0138" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(59, 206)
+
+[node name="ND0139" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(58, 228)
+
+[node name="ND0140" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(77, 205)
+
+[node name="ND0141" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(78, 206)
+
+[node name="ND0142" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(77, 228)
+
+[node name="ND0143" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(96, 205)
+
+[node name="ND0144" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(97, 206)
+
+[node name="ND0145" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(96, 228)
+
+[node name="ND0146" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(115, 205)
+
+[node name="ND0147" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(116, 206)
+
+[node name="ND0148" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(115, 228)
+
+[node name="ND0149" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(134, 205)
+
+[node name="ND0150" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(135, 206)
+
+[node name="ND0151" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(134, 228)
+
+[node name="ND0152" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(153, 205)
+
+[node name="ND0153" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(154, 206)
+
+[node name="ND0154" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(153, 228)
+
+[node name="ND0155" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(172, 205)
+
+[node name="ND0156" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(173, 206)
+
+[node name="ND0157" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(172, 228)
+
+[node name="ND0158" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 173, 0, 173, 55, 0, 55)
+color = Color(0.004, 0.011, 0.022, 0.78)
+position = Vector2(32, 264)
+
+[node name="ND0159" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 54, 0, 54)
+color = Color(0.09, 0.125, 0.17, 0.97)
+position = Vector2(25, 258)
+
+[node name="ND0160" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 3, 0, 3)
+color = Color(0.3, 0.45, 0.52, 0.7)
+position = Vector2(25, 258)
+
+[node name="ND0161" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 2, 0, 2)
+color = Color(0.12, 0.22, 0.3, 0.8)
+position = Vector2(25, 309)
+
+[node name="ND0162" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(39, 269)
+
+[node name="ND0163" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(40, 270)
+
+[node name="ND0164" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(39, 292)
+
+[node name="ND0165" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(58, 269)
+
+[node name="ND0166" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(59, 270)
+
+[node name="ND0167" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(58, 292)
+
+[node name="ND0168" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(77, 269)
+
+[node name="ND0169" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(78, 270)
+
+[node name="ND0170" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(77, 292)
+
+[node name="ND0171" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(96, 269)
+
+[node name="ND0172" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(97, 270)
+
+[node name="ND0173" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(96, 292)
+
+[node name="ND0174" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(115, 269)
+
+[node name="ND0175" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(116, 270)
+
+[node name="ND0176" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(115, 292)
+
+[node name="ND0177" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(134, 269)
+
+[node name="ND0178" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(135, 270)
+
+[node name="ND0179" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(134, 292)
+
+[node name="ND0180" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(153, 269)
+
+[node name="ND0181" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(154, 270)
+
+[node name="ND0182" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(153, 292)
+
+[node name="ND0183" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(172, 269)
+
+[node name="ND0184" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(173, 270)
+
+[node name="ND0185" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(172, 292)
+
+[node name="ND0186" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 150, 0, 150, 3, 0, 3)
+color = Color(0.18, 0.76, 0.79, 0.94)
+position = Vector2(35, 303)
+
+[node name="ND0187" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 173, 0, 173, 55, 0, 55)
+color = Color(0.004, 0.011, 0.022, 0.78)
+position = Vector2(32, 328)
+
+[node name="ND0188" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 54, 0, 54)
+color = Color(0.09, 0.125, 0.17, 0.97)
+position = Vector2(25, 322)
+
+[node name="ND0189" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 3, 0, 3)
+color = Color(0.3, 0.45, 0.52, 0.7)
+position = Vector2(25, 322)
+
+[node name="ND0190" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 2, 0, 2)
+color = Color(0.12, 0.22, 0.3, 0.8)
+position = Vector2(25, 373)
+
+[node name="ND0191" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(39, 333)
+
+[node name="ND0192" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(40, 334)
+
+[node name="ND0193" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(39, 356)
+
+[node name="ND0194" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(58, 333)
+
+[node name="ND0195" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(59, 334)
+
+[node name="ND0196" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(58, 356)
+
+[node name="ND0197" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(77, 333)
+
+[node name="ND0198" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(78, 334)
+
+[node name="ND0199" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(77, 356)
+
+[node name="ND0200" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(96, 333)
+
+[node name="ND0201" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(97, 334)
+
+[node name="ND0202" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(96, 356)
+
+[node name="ND0203" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(115, 333)
+
+[node name="ND0204" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(116, 334)
+
+[node name="ND0205" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(115, 356)
+
+[node name="ND0206" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(134, 333)
+
+[node name="ND0207" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(135, 334)
+
+[node name="ND0208" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(134, 356)
+
+[node name="ND0209" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(153, 333)
+
+[node name="ND0210" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(154, 334)
+
+[node name="ND0211" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(153, 356)
+
+[node name="ND0212" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(172, 333)
+
+[node name="ND0213" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(173, 334)
+
+[node name="ND0214" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(172, 356)
+
+[node name="ND0215" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 173, 0, 173, 55, 0, 55)
+color = Color(0.004, 0.011, 0.022, 0.78)
+position = Vector2(32, 392)
+
+[node name="ND0216" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 54, 0, 54)
+color = Color(0.09, 0.125, 0.17, 0.97)
+position = Vector2(25, 386)
+
+[node name="ND0217" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 3, 0, 3)
+color = Color(0.3, 0.45, 0.52, 0.7)
+position = Vector2(25, 386)
+
+[node name="ND0218" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 2, 0, 2)
+color = Color(0.12, 0.22, 0.3, 0.8)
+position = Vector2(25, 437)
+
+[node name="ND0219" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(39, 397)
+
+[node name="ND0220" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(40, 398)
+
+[node name="ND0221" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(39, 420)
+
+[node name="ND0222" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(58, 397)
+
+[node name="ND0223" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(59, 398)
+
+[node name="ND0224" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(58, 420)
+
+[node name="ND0225" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(77, 397)
+
+[node name="ND0226" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(78, 398)
+
+[node name="ND0227" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(77, 420)
+
+[node name="ND0228" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(96, 397)
+
+[node name="ND0229" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(97, 398)
+
+[node name="ND0230" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(96, 420)
+
+[node name="ND0231" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(115, 397)
+
+[node name="ND0232" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(116, 398)
+
+[node name="ND0233" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(115, 420)
+
+[node name="ND0234" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(134, 397)
+
+[node name="ND0235" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(135, 398)
+
+[node name="ND0236" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(134, 420)
+
+[node name="ND0237" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(153, 397)
+
+[node name="ND0238" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(154, 398)
+
+[node name="ND0239" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(153, 420)
+
+[node name="ND0240" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(172, 397)
+
+[node name="ND0241" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(173, 398)
+
+[node name="ND0242" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(172, 420)
+
+[node name="ND0243" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 150, 0, 150, 3, 0, 3)
+color = Color(0.18, 0.76, 0.79, 0.94)
+position = Vector2(35, 431)
+
+[node name="ND0244" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 173, 0, 173, 55, 0, 55)
+color = Color(0.004, 0.011, 0.022, 0.78)
+position = Vector2(32, 456)
+
+[node name="ND0245" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 54, 0, 54)
+color = Color(0.09, 0.125, 0.17, 0.97)
+position = Vector2(25, 450)
+
+[node name="ND0246" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 3, 0, 3)
+color = Color(0.3, 0.45, 0.52, 0.7)
+position = Vector2(25, 450)
+
+[node name="ND0247" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 2, 0, 2)
+color = Color(0.12, 0.22, 0.3, 0.8)
+position = Vector2(25, 501)
+
+[node name="ND0248" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(39, 461)
+
+[node name="ND0249" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(40, 462)
+
+[node name="ND0250" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(39, 484)
+
+[node name="ND0251" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(58, 461)
+
+[node name="ND0252" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(59, 462)
+
+[node name="ND0253" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(58, 484)
+
+[node name="ND0254" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(77, 461)
+
+[node name="ND0255" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(78, 462)
+
+[node name="ND0256" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(77, 484)
+
+[node name="ND0257" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(96, 461)
+
+[node name="ND0258" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(97, 462)
+
+[node name="ND0259" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(96, 484)
+
+[node name="ND0260" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(115, 461)
+
+[node name="ND0261" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(116, 462)
+
+[node name="ND0262" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(115, 484)
+
+[node name="ND0263" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(134, 461)
+
+[node name="ND0264" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(135, 462)
+
+[node name="ND0265" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(134, 484)
+
+[node name="ND0266" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(153, 461)
+
+[node name="ND0267" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(154, 462)
+
+[node name="ND0268" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(153, 484)
+
+[node name="ND0269" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(172, 461)
+
+[node name="ND0270" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(173, 462)
+
+[node name="ND0271" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(172, 484)
+
+[node name="ND0272" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 173, 0, 173, 55, 0, 55)
+color = Color(0.004, 0.011, 0.022, 0.78)
+position = Vector2(32, 520)
+
+[node name="ND0273" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 54, 0, 54)
+color = Color(0.09, 0.125, 0.17, 0.97)
+position = Vector2(25, 514)
+
+[node name="ND0274" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 3, 0, 3)
+color = Color(0.3, 0.45, 0.52, 0.7)
+position = Vector2(25, 514)
+
+[node name="ND0275" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 2, 0, 2)
+color = Color(0.12, 0.22, 0.3, 0.8)
+position = Vector2(25, 565)
+
+[node name="ND0276" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(39, 525)
+
+[node name="ND0277" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(40, 526)
+
+[node name="ND0278" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(39, 548)
+
+[node name="ND0279" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(58, 525)
+
+[node name="ND0280" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(59, 526)
+
+[node name="ND0281" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(58, 548)
+
+[node name="ND0282" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(77, 525)
+
+[node name="ND0283" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(78, 526)
+
+[node name="ND0284" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(77, 548)
+
+[node name="ND0285" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(96, 525)
+
+[node name="ND0286" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(97, 526)
+
+[node name="ND0287" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(96, 548)
+
+[node name="ND0288" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(115, 525)
+
+[node name="ND0289" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(116, 526)
+
+[node name="ND0290" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(115, 548)
+
+[node name="ND0291" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(134, 525)
+
+[node name="ND0292" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(135, 526)
+
+[node name="ND0293" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(134, 548)
+
+[node name="ND0294" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(153, 525)
+
+[node name="ND0295" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(154, 526)
+
+[node name="ND0296" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(153, 548)
+
+[node name="ND0297" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(172, 525)
+
+[node name="ND0298" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(173, 526)
+
+[node name="ND0299" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(172, 548)
+
+[node name="ND0300" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 150, 0, 150, 3, 0, 3)
+color = Color(0.18, 0.76, 0.79, 0.94)
+position = Vector2(35, 559)
+
+[node name="ND0301" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 173, 0, 173, 55, 0, 55)
+color = Color(0.004, 0.011, 0.022, 0.78)
+position = Vector2(758, 136)
+
+[node name="ND0302" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 54, 0, 54)
+color = Color(0.09, 0.125, 0.17, 0.97)
+position = Vector2(751, 130)
+
+[node name="ND0303" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 3, 0, 3)
+color = Color(0.3, 0.45, 0.52, 0.7)
+position = Vector2(751, 130)
+
+[node name="ND0304" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 2, 0, 2)
+color = Color(0.12, 0.22, 0.3, 0.8)
+position = Vector2(751, 181)
+
+[node name="ND0305" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(765, 141)
+
+[node name="ND0306" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(766, 142)
+
+[node name="ND0307" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(765, 164)
+
+[node name="ND0308" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(784, 141)
+
+[node name="ND0309" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(785, 142)
+
+[node name="ND0310" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(784, 164)
+
+[node name="ND0311" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(803, 141)
+
+[node name="ND0312" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(804, 142)
+
+[node name="ND0313" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(803, 164)
+
+[node name="ND0314" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(822, 141)
+
+[node name="ND0315" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(823, 142)
+
+[node name="ND0316" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(822, 164)
+
+[node name="ND0317" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(841, 141)
+
+[node name="ND0318" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(842, 142)
+
+[node name="ND0319" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(841, 164)
+
+[node name="ND0320" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(860, 141)
+
+[node name="ND0321" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(861, 142)
+
+[node name="ND0322" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(860, 164)
+
+[node name="ND0323" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(879, 141)
+
+[node name="ND0324" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(880, 142)
+
+[node name="ND0325" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(879, 164)
+
+[node name="ND0326" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(898, 141)
+
+[node name="ND0327" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(899, 142)
+
+[node name="ND0328" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(898, 164)
+
+[node name="ND0329" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 150, 0, 150, 3, 0, 3)
+color = Color(0.55, 0.24, 0.87, 0.94)
+position = Vector2(761, 175)
+
+[node name="ND0330" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 173, 0, 173, 55, 0, 55)
+color = Color(0.004, 0.011, 0.022, 0.78)
+position = Vector2(758, 200)
+
+[node name="ND0331" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 54, 0, 54)
+color = Color(0.09, 0.125, 0.17, 0.97)
+position = Vector2(751, 194)
+
+[node name="ND0332" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 3, 0, 3)
+color = Color(0.3, 0.45, 0.52, 0.7)
+position = Vector2(751, 194)
+
+[node name="ND0333" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 2, 0, 2)
+color = Color(0.12, 0.22, 0.3, 0.8)
+position = Vector2(751, 245)
+
+[node name="ND0334" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(765, 205)
+
+[node name="ND0335" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(766, 206)
+
+[node name="ND0336" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(765, 228)
+
+[node name="ND0337" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(784, 205)
+
+[node name="ND0338" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(785, 206)
+
+[node name="ND0339" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(784, 228)
+
+[node name="ND0340" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(803, 205)
+
+[node name="ND0341" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(804, 206)
+
+[node name="ND0342" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(803, 228)
+
+[node name="ND0343" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(822, 205)
+
+[node name="ND0344" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(823, 206)
+
+[node name="ND0345" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(822, 228)
+
+[node name="ND0346" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(841, 205)
+
+[node name="ND0347" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(842, 206)
+
+[node name="ND0348" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(841, 228)
+
+[node name="ND0349" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(860, 205)
+
+[node name="ND0350" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(861, 206)
+
+[node name="ND0351" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(860, 228)
+
+[node name="ND0352" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(879, 205)
+
+[node name="ND0353" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(880, 206)
+
+[node name="ND0354" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(879, 228)
+
+[node name="ND0355" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(898, 205)
+
+[node name="ND0356" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(899, 206)
+
+[node name="ND0357" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(898, 228)
+
+[node name="ND0358" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 173, 0, 173, 55, 0, 55)
+color = Color(0.004, 0.011, 0.022, 0.78)
+position = Vector2(758, 264)
+
+[node name="ND0359" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 54, 0, 54)
+color = Color(0.09, 0.125, 0.17, 0.97)
+position = Vector2(751, 258)
+
+[node name="ND0360" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 3, 0, 3)
+color = Color(0.3, 0.45, 0.52, 0.7)
+position = Vector2(751, 258)
+
+[node name="ND0361" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 2, 0, 2)
+color = Color(0.12, 0.22, 0.3, 0.8)
+position = Vector2(751, 309)
+
+[node name="ND0362" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(765, 269)
+
+[node name="ND0363" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(766, 270)
+
+[node name="ND0364" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(765, 292)
+
+[node name="ND0365" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(784, 269)
+
+[node name="ND0366" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(785, 270)
+
+[node name="ND0367" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(784, 292)
+
+[node name="ND0368" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(803, 269)
+
+[node name="ND0369" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(804, 270)
+
+[node name="ND0370" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(803, 292)
+
+[node name="ND0371" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(822, 269)
+
+[node name="ND0372" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(823, 270)
+
+[node name="ND0373" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(822, 292)
+
+[node name="ND0374" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(841, 269)
+
+[node name="ND0375" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(842, 270)
+
+[node name="ND0376" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(841, 292)
+
+[node name="ND0377" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(860, 269)
+
+[node name="ND0378" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(861, 270)
+
+[node name="ND0379" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(860, 292)
+
+[node name="ND0380" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(879, 269)
+
+[node name="ND0381" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(880, 270)
+
+[node name="ND0382" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(879, 292)
+
+[node name="ND0383" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(898, 269)
+
+[node name="ND0384" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(899, 270)
+
+[node name="ND0385" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(898, 292)
+
+[node name="ND0386" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 150, 0, 150, 3, 0, 3)
+color = Color(0.55, 0.24, 0.87, 0.94)
+position = Vector2(761, 303)
+
+[node name="ND0387" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 173, 0, 173, 55, 0, 55)
+color = Color(0.004, 0.011, 0.022, 0.78)
+position = Vector2(758, 328)
+
+[node name="ND0388" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 54, 0, 54)
+color = Color(0.09, 0.125, 0.17, 0.97)
+position = Vector2(751, 322)
+
+[node name="ND0389" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 3, 0, 3)
+color = Color(0.3, 0.45, 0.52, 0.7)
+position = Vector2(751, 322)
+
+[node name="ND0390" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 2, 0, 2)
+color = Color(0.12, 0.22, 0.3, 0.8)
+position = Vector2(751, 373)
+
+[node name="ND0391" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(765, 333)
+
+[node name="ND0392" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(766, 334)
+
+[node name="ND0393" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(765, 356)
+
+[node name="ND0394" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(784, 333)
+
+[node name="ND0395" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(785, 334)
+
+[node name="ND0396" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(784, 356)
+
+[node name="ND0397" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(803, 333)
+
+[node name="ND0398" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(804, 334)
+
+[node name="ND0399" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(803, 356)
+
+[node name="ND0400" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(822, 333)
+
+[node name="ND0401" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(823, 334)
+
+[node name="ND0402" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(822, 356)
+
+[node name="ND0403" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(841, 333)
+
+[node name="ND0404" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(842, 334)
+
+[node name="ND0405" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(841, 356)
+
+[node name="ND0406" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(860, 333)
+
+[node name="ND0407" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(861, 334)
+
+[node name="ND0408" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(860, 356)
+
+[node name="ND0409" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(879, 333)
+
+[node name="ND0410" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(880, 334)
+
+[node name="ND0411" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(879, 356)
+
+[node name="ND0412" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(898, 333)
+
+[node name="ND0413" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(899, 334)
+
+[node name="ND0414" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(898, 356)
+
+[node name="ND0415" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 173, 0, 173, 55, 0, 55)
+color = Color(0.004, 0.011, 0.022, 0.78)
+position = Vector2(758, 392)
+
+[node name="ND0416" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 54, 0, 54)
+color = Color(0.09, 0.125, 0.17, 0.97)
+position = Vector2(751, 386)
+
+[node name="ND0417" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 3, 0, 3)
+color = Color(0.3, 0.45, 0.52, 0.7)
+position = Vector2(751, 386)
+
+[node name="ND0418" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 2, 0, 2)
+color = Color(0.12, 0.22, 0.3, 0.8)
+position = Vector2(751, 437)
+
+[node name="ND0419" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(765, 397)
+
+[node name="ND0420" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(766, 398)
+
+[node name="ND0421" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(765, 420)
+
+[node name="ND0422" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(784, 397)
+
+[node name="ND0423" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(785, 398)
+
+[node name="ND0424" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(784, 420)
+
+[node name="ND0425" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(803, 397)
+
+[node name="ND0426" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(804, 398)
+
+[node name="ND0427" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(803, 420)
+
+[node name="ND0428" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(822, 397)
+
+[node name="ND0429" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(823, 398)
+
+[node name="ND0430" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(822, 420)
+
+[node name="ND0431" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(841, 397)
+
+[node name="ND0432" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(842, 398)
+
+[node name="ND0433" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(841, 420)
+
+[node name="ND0434" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(860, 397)
+
+[node name="ND0435" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(861, 398)
+
+[node name="ND0436" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(860, 420)
+
+[node name="ND0437" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(879, 397)
+
+[node name="ND0438" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(880, 398)
+
+[node name="ND0439" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(879, 420)
+
+[node name="ND0440" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(898, 397)
+
+[node name="ND0441" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(899, 398)
+
+[node name="ND0442" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(898, 420)
+
+[node name="ND0443" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 150, 0, 150, 3, 0, 3)
+color = Color(0.55, 0.24, 0.87, 0.94)
+position = Vector2(761, 431)
+
+[node name="ND0444" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 173, 0, 173, 55, 0, 55)
+color = Color(0.004, 0.011, 0.022, 0.78)
+position = Vector2(758, 456)
+
+[node name="ND0445" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 54, 0, 54)
+color = Color(0.09, 0.125, 0.17, 0.97)
+position = Vector2(751, 450)
+
+[node name="ND0446" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 3, 0, 3)
+color = Color(0.3, 0.45, 0.52, 0.7)
+position = Vector2(751, 450)
+
+[node name="ND0447" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 2, 0, 2)
+color = Color(0.12, 0.22, 0.3, 0.8)
+position = Vector2(751, 501)
+
+[node name="ND0448" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(765, 461)
+
+[node name="ND0449" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(766, 462)
+
+[node name="ND0450" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(765, 484)
+
+[node name="ND0451" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(784, 461)
+
+[node name="ND0452" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(785, 462)
+
+[node name="ND0453" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(784, 484)
+
+[node name="ND0454" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(803, 461)
+
+[node name="ND0455" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(804, 462)
+
+[node name="ND0456" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(803, 484)
+
+[node name="ND0457" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(822, 461)
+
+[node name="ND0458" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(823, 462)
+
+[node name="ND0459" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(822, 484)
+
+[node name="ND0460" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(841, 461)
+
+[node name="ND0461" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(842, 462)
+
+[node name="ND0462" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(841, 484)
+
+[node name="ND0463" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(860, 461)
+
+[node name="ND0464" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(861, 462)
+
+[node name="ND0465" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(860, 484)
+
+[node name="ND0466" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(879, 461)
+
+[node name="ND0467" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(880, 462)
+
+[node name="ND0468" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(879, 484)
+
+[node name="ND0469" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(898, 461)
+
+[node name="ND0470" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(899, 462)
+
+[node name="ND0471" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(898, 484)
+
+[node name="ND0472" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 173, 0, 173, 55, 0, 55)
+color = Color(0.004, 0.011, 0.022, 0.78)
+position = Vector2(758, 520)
+
+[node name="ND0473" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 54, 0, 54)
+color = Color(0.09, 0.125, 0.17, 0.97)
+position = Vector2(751, 514)
+
+[node name="ND0474" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 3, 0, 3)
+color = Color(0.3, 0.45, 0.52, 0.7)
+position = Vector2(751, 514)
+
+[node name="ND0475" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 174, 0, 174, 2, 0, 2)
+color = Color(0.12, 0.22, 0.3, 0.8)
+position = Vector2(751, 565)
+
+[node name="ND0476" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(765, 525)
+
+[node name="ND0477" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(766, 526)
+
+[node name="ND0478" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(765, 548)
+
+[node name="ND0479" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(784, 525)
+
+[node name="ND0480" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(785, 526)
+
+[node name="ND0481" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(784, 548)
+
+[node name="ND0482" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(803, 525)
+
+[node name="ND0483" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(804, 526)
+
+[node name="ND0484" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(803, 548)
+
+[node name="ND0485" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(822, 525)
+
+[node name="ND0486" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(823, 526)
+
+[node name="ND0487" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(822, 548)
+
+[node name="ND0488" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(841, 525)
+
+[node name="ND0489" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(842, 526)
+
+[node name="ND0490" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(841, 548)
+
+[node name="ND0491" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(860, 525)
+
+[node name="ND0492" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(861, 526)
+
+[node name="ND0493" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(860, 548)
+
+[node name="ND0494" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(879, 525)
+
+[node name="ND0495" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(880, 526)
+
+[node name="ND0496" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(879, 548)
+
+[node name="ND0497" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 15, 0, 15)
+color = Color(0.12, 0.26, 0.33, 0.91)
+position = Vector2(898, 525)
+
+[node name="ND0498" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 9, 0, 9, 2, 0, 2)
+color = Color(0.52, 0.78, 0.82, 0.64)
+position = Vector2(899, 526)
+
+[node name="ND0499" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 11, 0, 11, 10, 0, 10)
+color = Color(0.07, 0.15, 0.21, 0.95)
+position = Vector2(898, 548)
+
+[node name="ND0500" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 150, 0, 150, 3, 0, 3)
+color = Color(0.55, 0.24, 0.87, 0.94)
+position = Vector2(761, 559)
+
+[node name="ND0501" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.79)
+position = Vector2(474, 143)
+
+[node name="ND0502" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.39)
+position = Vector2(474, 163)
+
+[node name="ND0503" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.39)
+position = Vector2(474, 183)
+
+[node name="ND0504" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.79)
+position = Vector2(474, 203)
+
+[node name="ND0505" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.39)
+position = Vector2(474, 223)
+
+[node name="ND0506" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.39)
+position = Vector2(474, 243)
+
+[node name="ND0507" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.79)
+position = Vector2(474, 263)
+
+[node name="ND0508" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.39)
+position = Vector2(474, 283)
+
+[node name="ND0509" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.39)
+position = Vector2(474, 303)
+
+[node name="ND0510" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.79)
+position = Vector2(474, 323)
+
+[node name="ND0511" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.39)
+position = Vector2(474, 343)
+
+[node name="ND0512" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.39)
+position = Vector2(474, 363)
+
+[node name="ND0513" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.79)
+position = Vector2(474, 383)
+
+[node name="ND0514" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.39)
+position = Vector2(474, 403)
+
+[node name="ND0515" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.39)
+position = Vector2(474, 423)
+
+[node name="ND0516" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.79)
+position = Vector2(474, 443)
+
+[node name="ND0517" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.39)
+position = Vector2(474, 463)
+
+[node name="ND0518" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.39)
+position = Vector2(474, 483)
+
+[node name="ND0519" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 10, 0, 10, 6, 0, 6)
+color = Color(0.13, 0.53, 0.61, 0.79)
+position = Vector2(474, 503)
+
+[node name="ND0520" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(264, 149)
+
+[node name="ND0521" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 21, 0, 21, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(337, 266)
+
+[node name="ND0522" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 28, 0, 28, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(410, 383)
+
+[node name="ND0523" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 35, 0, 35, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(483, 150)
+
+[node name="ND0524" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(556, 267)
+
+[node name="ND0525" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 21, 0, 21, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(629, 384)
+
+[node name="ND0526" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 28, 0, 28, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(281, 151)
+
+[node name="ND0527" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 35, 0, 35, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(354, 268)
+
+[node name="ND0528" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(427, 385)
+
+[node name="ND0529" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 21, 0, 21, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(500, 152)
+
+[node name="ND0530" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 28, 0, 28, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(573, 269)
+
+[node name="ND0531" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 35, 0, 35, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(646, 386)
+
+[node name="ND0532" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(298, 153)
+
+[node name="ND0533" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 21, 0, 21, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(371, 270)
+
+[node name="ND0534" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 28, 0, 28, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(444, 387)
+
+[node name="ND0535" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 35, 0, 35, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(517, 154)
+
+[node name="ND0536" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(590, 271)
+
+[node name="ND0537" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 21, 0, 21, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(663, 388)
+
+[node name="ND0538" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 28, 0, 28, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(315, 155)
+
+[node name="ND0539" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 35, 0, 35, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(388, 272)
+
+[node name="ND0540" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(461, 389)
+
+[node name="ND0541" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 21, 0, 21, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(534, 156)
+
+[node name="ND0542" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 28, 0, 28, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(607, 273)
+
+[node name="ND0543" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 35, 0, 35, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(680, 390)
+
+[node name="ND0544" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(332, 157)
+
+[node name="ND0545" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 21, 0, 21, 2, 0, 2)
+color = Color(0.13, 0.61, 0.66, 0.25)
+position = Vector2(405, 274)
+
+[node name="Star00" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(766, 348)
+
+[node name="Star01" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(894, 451)
+
+[node name="Star02" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(126, 555)
+
+[node name="Star03" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(565, 539)
+
+[node name="Star04" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(579, 255)
+
+[node name="Star05" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(416, 374)
+
+[node name="Star06" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(899, 539)
+
+[node name="Star07" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(195, 319)
+
+[node name="Star08" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(204, 372)
+
+[node name="Star09" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(180, 412)
+
+[node name="Star10" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(175, 392)
+
+[node name="Star11" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(741, 260)
+
+[node name="Star12" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(306, 509)
+
+[node name="Star13" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(451, 492)
+
+[node name="Star14" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(662, 352)
+
+[node name="Star15" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(144, 350)
+
+[node name="Star16" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(416, 299)
+
+[node name="Star17" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(633, 234)
+
+[node name="Star18" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(658, 507)
+
+[node name="Star19" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(699, 409)
+
+[node name="Star20" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(600, 273)
+
+[node name="Star21" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(649, 312)
+
+[node name="Star22" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(595, 441)
+
+[node name="Star23" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(615, 547)
+
+[node name="Star24" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(896, 427)
+
+[node name="Star25" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(656, 257)
+
+[node name="Star26" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(679, 413)
+
+[node name="Star27" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(313, 190)
+
+[node name="Star28" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(529, 381)
+
+[node name="Star29" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(701, 312)
+
+[node name="Star30" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(849, 156)
+
+[node name="Star31" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(486, 413)
+
+[node name="Star32" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(159, 447)
+
+[node name="Star33" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(234, 500)
+
+[node name="Star34" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(895, 355)
+
+[node name="Star35" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(318, 417)
+
+[node name="Star36" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(485, 525)
+
+[node name="Star37" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(420, 269)
+
+[node name="Star38" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(186, 300)
+
+[node name="Star39" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(98, 357)
+
+[node name="Star40" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(692, 268)
+
+[node name="Star41" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(362, 272)
+
+[node name="Star42" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(832, 301)
+
+[node name="Star43" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(582, 489)
+
+[node name="Star44" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(496, 466)
+
+[node name="Star45" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(624, 144)
+
+[node name="Star46" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(519, 551)
+
+[node name="Star47" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(468, 564)
+
+[node name="Star48" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(275, 425)
+
+[node name="Star49" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(338, 447)
+
+[node name="Star50" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(446, 482)
+
+[node name="Star51" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(709, 488)
+
+[node name="Star52" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(72, 354)
+
+[node name="Star53" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(843, 184)
+
+[node name="Star54" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(457, 453)
+
+[node name="Star55" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(502, 377)
+
+[node name="Star56" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(816, 186)
+
+[node name="Star57" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(875, 321)
+
+[node name="Star58" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(388, 399)
+
+[node name="Star59" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(529, 356)
+
+[node name="Star60" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(116, 342)
+
+[node name="Star61" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(495, 334)
+
+[node name="Star62" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(346, 318)
+
+[node name="Star63" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(320, 359)
+
+[node name="Star64" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(819, 224)
+
+[node name="Star65" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(782, 293)
+
+[node name="Star66" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(560, 562)
+
+[node name="Star67" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(105, 480)
+
+[node name="Star68" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(96, 469)
+
+[node name="Star69" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(607, 263)
+
+[node name="Star70" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-2.0, 0, 0, -2.0, 2.0, 0, 0, 2.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(851, 477)
+
+[node name="Star71" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(904, 435)
+
+[node name="Star72" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(397, 211)
+
+[node name="Star73" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1.0, 0, 0, -1.0, 1.0, 0, 0, 1.0)
+color = Color(0.32, 0.42, 0.65, 0.8)
+position = Vector2(625, 268)
+
+[node name="West" type="StaticBody2D" parent="."]
+position = Vector2(24, 352)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="West"]
+shape = SubResource("WestShape")
+
+[node name="Edge" type="Polygon2D" parent="West"]
+polygon = PackedVector2Array(-8.0, -236.0, 8.0, -236.0, 8.0, 236.0, -8.0, 236.0)
+color = Color(0.24, 0.39, 0.65, 1)
+
+[node name="Face" type="Polygon2D" parent="West"]
+polygon = PackedVector2Array(-6.0, -234.0, 6.0, -234.0, 6.0, 234.0, -6.0, 234.0)
+color = Color(0.07, 0.105, 0.2, 1)
+
+[node name="East" type="StaticBody2D" parent="."]
+position = Vector2(936, 352)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="East"]
+shape = SubResource("EastShape")
+
+[node name="Edge" type="Polygon2D" parent="East"]
+polygon = PackedVector2Array(-8.0, -236.0, 8.0, -236.0, 8.0, 236.0, -8.0, 236.0)
+color = Color(0.24, 0.39, 0.65, 1)
+
+[node name="Face" type="Polygon2D" parent="East"]
+polygon = PackedVector2Array(-6.0, -234.0, 6.0, -234.0, 6.0, 234.0, -6.0, 234.0)
+color = Color(0.07, 0.105, 0.2, 1)
+
+[node name="North" type="StaticBody2D" parent="."]
+position = Vector2(480, 120)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="North"]
+shape = SubResource("NorthShape")
+
+[node name="Edge" type="Polygon2D" parent="North"]
+polygon = PackedVector2Array(-464.0, -8.0, 464.0, -8.0, 464.0, 8.0, -464.0, 8.0)
+color = Color(0.24, 0.39, 0.65, 1)
+
+[node name="Face" type="Polygon2D" parent="North"]
+polygon = PackedVector2Array(-462.0, -6.0, 462.0, -6.0, 462.0, 6.0, -462.0, 6.0)
+color = Color(0.07, 0.105, 0.2, 1)
+
+[node name="South" type="StaticBody2D" parent="."]
+position = Vector2(480, 584)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="South"]
+shape = SubResource("SouthShape")
+
+[node name="Edge" type="Polygon2D" parent="South"]
+polygon = PackedVector2Array(-464.0, -8.0, 464.0, -8.0, 464.0, 8.0, -464.0, 8.0)
+color = Color(0.24, 0.39, 0.65, 1)
+
+[node name="Face" type="Polygon2D" parent="South"]
+polygon = PackedVector2Array(-462.0, -6.0, 462.0, -6.0, 462.0, 6.0, -462.0, 6.0)
+color = Color(0.07, 0.105, 0.2, 1)
+
+[node name="FirstWall" type="StaticBody2D" parent="."]
+position = Vector2(320, 320)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="FirstWall"]
+shape = SubResource("FirstWallShape")
+
+[node name="Edge" type="Polygon2D" parent="FirstWall"]
+polygon = PackedVector2Array(-14.0, -108.0, 14.0, -108.0, 14.0, 108.0, -14.0, 108.0)
+color = Color(0.24, 0.39, 0.65, 1)
+
+[node name="Face" type="Polygon2D" parent="FirstWall"]
+polygon = PackedVector2Array(-12.0, -106.0, 12.0, -106.0, 12.0, 106.0, -12.0, 106.0)
+color = Color(0.07, 0.105, 0.2, 1)
+
+[node name="SecondWall" type="StaticBody2D" parent="."]
+position = Vector2(620, 380)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="SecondWall"]
+shape = SubResource("SecondWallShape")
+
+[node name="Edge" type="Polygon2D" parent="SecondWall"]
+polygon = PackedVector2Array(-14.0, -122.0, 14.0, -122.0, 14.0, 122.0, -14.0, 122.0)
+color = Color(0.24, 0.39, 0.65, 1)
+
+[node name="Face" type="Polygon2D" parent="SecondWall"]
+polygon = PackedVector2Array(-12.0, -120.0, 12.0, -120.0, 12.0, 120.0, -12.0, 120.0)
+color = Color(0.07, 0.105, 0.2, 1)
+
+[node name="Crossbar" type="StaticBody2D" parent="."]
+position = Vector2(780, 340)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="Crossbar"]
+shape = SubResource("CrossbarShape")
+
+[node name="Edge" type="Polygon2D" parent="Crossbar"]
+polygon = PackedVector2Array(-80.0, -13.0, 80.0, -13.0, 80.0, 13.0, -80.0, 13.0)
+color = Color(0.24, 0.39, 0.65, 1)
+
+[node name="Face" type="Polygon2D" parent="Crossbar"]
+polygon = PackedVector2Array(-78.0, -11.0, 78.0, -11.0, 78.0, 11.0, -78.0, 11.0)
+color = Color(0.07, 0.105, 0.2, 1)
+
+[node name="DistrictHalo_1_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(77, 0, 71.14, 23.57, 54.45, 43.56, 29.47, 56.91, 0, 61.6, -29.47, 56.91, -54.45, 43.56, -71.14, 23.57, -77, 0, -71.14, -23.57, -54.45, -43.56, -29.47, -56.91, 0, -61.6, 29.47, -56.91, 54.45, -43.56, 71.14, -23.57)
+color = Color(0.21, 0.76, 0.85, 0.035)
+position = Vector2(140, 500)
+
+[node name="DistrictHalo_1_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(49, 0, 45.27, 15, 34.65, 27.72, 18.75, 36.22, 0, 39.2, -18.75, 36.22, -34.65, 27.72, -45.27, 15, -49, 0, -45.27, -15, -34.65, -27.72, -18.75, -36.22, 0, -39.2, 18.75, -36.22, 34.65, -27.72, 45.27, -15)
+color = Color(0.21, 0.76, 0.85, 0.052)
+position = Vector2(140, 500)
+
+[node name="DistrictHalo_1_3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(26, 0, 24.02, 7.96, 18.38, 14.71, 9.95, 19.22, 0, 20.8, -9.95, 19.22, -18.38, 14.71, -24.02, 7.96, -26, 0, -24.02, -7.96, -18.38, -14.71, -9.95, -19.22, 0, -20.8, 9.95, -19.22, 18.38, -14.71, 24.02, -7.96)
+color = Color(0.21, 0.76, 0.85, 0.075)
+position = Vector2(140, 500)
+
+[node name="PavementReflection_1_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-24, 0, -11.52, -2, 24, -1, 16.32, 2)
+color = Color(0.25, 0.84, 0.9, 0.075)
+position = Vector2(132, 528)
+
+[node name="PavementReflection_1_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-35, 0, -16.8, -2, 35, -1, 23.8, 2)
+color = Color(0.25, 0.84, 0.9, 0.075)
+position = Vector2(145, 535)
+
+[node name="PavementReflection_1_3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-46, 0, -22.08, -2, 46, -1, 31.28, 2)
+color = Color(0.25, 0.84, 0.9, 0.075)
+position = Vector2(141, 542)
+
+[node name="DistrictHalo_2_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(77, 0, 71.14, 23.57, 54.45, 43.56, 29.47, 56.91, 0, 61.6, -29.47, 56.91, -54.45, 43.56, -71.14, 23.57, -77, 0, -71.14, -23.57, -54.45, -43.56, -29.47, -56.91, 0, -61.6, 29.47, -56.91, 54.45, -43.56, 71.14, -23.57)
+color = Color(0.64, 0.32, 0.89, 0.035)
+position = Vector2(440, 180)
+
+[node name="DistrictHalo_2_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(49, 0, 45.27, 15, 34.65, 27.72, 18.75, 36.22, 0, 39.2, -18.75, 36.22, -34.65, 27.72, -45.27, 15, -49, 0, -45.27, -15, -34.65, -27.72, -18.75, -36.22, 0, -39.2, 18.75, -36.22, 34.65, -27.72, 45.27, -15)
+color = Color(0.64, 0.32, 0.89, 0.052)
+position = Vector2(440, 180)
+
+[node name="DistrictHalo_2_3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(26, 0, 24.02, 7.96, 18.38, 14.71, 9.95, 19.22, 0, 20.8, -9.95, 19.22, -18.38, 14.71, -24.02, 7.96, -26, 0, -24.02, -7.96, -18.38, -14.71, -9.95, -19.22, 0, -20.8, 9.95, -19.22, 18.38, -14.71, 24.02, -7.96)
+color = Color(0.64, 0.32, 0.89, 0.075)
+position = Vector2(440, 180)
+
+[node name="PavementReflection_2_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-24, 0, -11.52, -2, 24, -1, 16.32, 2)
+color = Color(0.7, 0.49, 0.95, 0.08)
+position = Vector2(439, 208)
+
+[node name="PavementReflection_2_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-35, 0, -16.8, -2, 35, -1, 23.8, 2)
+color = Color(0.7, 0.49, 0.95, 0.08)
+position = Vector2(435, 215)
+
+[node name="PavementReflection_2_3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-46, 0, -22.08, -2, 46, -1, 31.28, 2)
+color = Color(0.7, 0.49, 0.95, 0.08)
+position = Vector2(448, 222)
+
+[node name="DistrictHalo_3_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(77, 0, 71.14, 23.57, 54.45, 43.56, 29.47, 56.91, 0, 61.6, -29.47, 56.91, -54.45, 43.56, -71.14, 23.57, -77, 0, -71.14, -23.57, -54.45, -43.56, -29.47, -56.91, 0, -61.6, 29.47, -56.91, 54.45, -43.56, 71.14, -23.57)
+color = Color(0.21, 0.76, 0.85, 0.035)
+position = Vector2(540, 500)
+
+[node name="DistrictHalo_3_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(49, 0, 45.27, 15, 34.65, 27.72, 18.75, 36.22, 0, 39.2, -18.75, 36.22, -34.65, 27.72, -45.27, 15, -49, 0, -45.27, -15, -34.65, -27.72, -18.75, -36.22, 0, -39.2, 18.75, -36.22, 34.65, -27.72, 45.27, -15)
+color = Color(0.21, 0.76, 0.85, 0.052)
+position = Vector2(540, 500)
+
+[node name="DistrictHalo_3_3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(26, 0, 24.02, 7.96, 18.38, 14.71, 9.95, 19.22, 0, 20.8, -9.95, 19.22, -18.38, 14.71, -24.02, 7.96, -26, 0, -24.02, -7.96, -18.38, -14.71, -9.95, -19.22, 0, -20.8, 9.95, -19.22, 18.38, -14.71, 24.02, -7.96)
+color = Color(0.21, 0.76, 0.85, 0.075)
+position = Vector2(540, 500)
+
+[node name="PavementReflection_3_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-24, 0, -11.52, -2, 24, -1, 16.32, 2)
+color = Color(0.25, 0.84, 0.9, 0.075)
+position = Vector2(546, 528)
+
+[node name="PavementReflection_3_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-35, 0, -16.8, -2, 35, -1, 23.8, 2)
+color = Color(0.25, 0.84, 0.9, 0.075)
+position = Vector2(542, 535)
+
+[node name="PavementReflection_3_3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-46, 0, -22.08, -2, 46, -1, 31.28, 2)
+color = Color(0.25, 0.84, 0.9, 0.075)
+position = Vector2(538, 542)
+
+[node name="DistrictHalo_4_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(77, 0, 71.14, 23.57, 54.45, 43.56, 29.47, 56.91, 0, 61.6, -29.47, 56.91, -54.45, 43.56, -71.14, 23.57, -77, 0, -71.14, -23.57, -54.45, -43.56, -29.47, -56.91, 0, -61.6, 29.47, -56.91, 54.45, -43.56, 71.14, -23.57)
+color = Color(0.64, 0.32, 0.89, 0.035)
+position = Vector2(780, 200)
+
+[node name="DistrictHalo_4_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(49, 0, 45.27, 15, 34.65, 27.72, 18.75, 36.22, 0, 39.2, -18.75, 36.22, -34.65, 27.72, -45.27, 15, -49, 0, -45.27, -15, -34.65, -27.72, -18.75, -36.22, 0, -39.2, 18.75, -36.22, 34.65, -27.72, 45.27, -15)
+color = Color(0.64, 0.32, 0.89, 0.052)
+position = Vector2(780, 200)
+
+[node name="DistrictHalo_4_3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(26, 0, 24.02, 7.96, 18.38, 14.71, 9.95, 19.22, 0, 20.8, -9.95, 19.22, -18.38, 14.71, -24.02, 7.96, -26, 0, -24.02, -7.96, -18.38, -14.71, -9.95, -19.22, 0, -20.8, 9.95, -19.22, 18.38, -14.71, 24.02, -7.96)
+color = Color(0.64, 0.32, 0.89, 0.075)
+position = Vector2(780, 200)
+
+[node name="PavementReflection_4_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-24, 0, -11.52, -2, 24, -1, 16.32, 2)
+color = Color(0.7, 0.49, 0.95, 0.08)
+position = Vector2(776, 228)
+
+[node name="PavementReflection_4_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-35, 0, -16.8, -2, 35, -1, 23.8, 2)
+color = Color(0.7, 0.49, 0.95, 0.08)
+position = Vector2(772, 235)
+
+[node name="PavementReflection_4_3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-46, 0, -22.08, -2, 46, -1, 31.28, 2)
+color = Color(0.7, 0.49, 0.95, 0.08)
+position = Vector2(785, 242)
+
+[node name="DistrictHalo_5_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(77, 0, 71.14, 23.57, 54.45, 43.56, 29.47, 56.91, 0, 61.6, -29.47, 56.91, -54.45, 43.56, -71.14, 23.57, -77, 0, -71.14, -23.57, -54.45, -43.56, -29.47, -56.91, 0, -61.6, 29.47, -56.91, 54.45, -43.56, 71.14, -23.57)
+color = Color(0.21, 0.76, 0.85, 0.035)
+position = Vector2(840, 500)
+
+[node name="DistrictHalo_5_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(49, 0, 45.27, 15, 34.65, 27.72, 18.75, 36.22, 0, 39.2, -18.75, 36.22, -34.65, 27.72, -45.27, 15, -49, 0, -45.27, -15, -34.65, -27.72, -18.75, -36.22, 0, -39.2, 18.75, -36.22, 34.65, -27.72, 45.27, -15)
+color = Color(0.21, 0.76, 0.85, 0.052)
+position = Vector2(840, 500)
+
+[node name="DistrictHalo_5_3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(26, 0, 24.02, 7.96, 18.38, 14.71, 9.95, 19.22, 0, 20.8, -9.95, 19.22, -18.38, 14.71, -24.02, 7.96, -26, 0, -24.02, -7.96, -18.38, -14.71, -9.95, -19.22, 0, -20.8, 9.95, -19.22, 18.38, -14.71, 24.02, -7.96)
+color = Color(0.21, 0.76, 0.85, 0.075)
+position = Vector2(840, 500)
+
+[node name="PavementReflection_5_1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-24, 0, -11.52, -2, 24, -1, 16.32, 2)
+color = Color(0.25, 0.84, 0.9, 0.075)
+position = Vector2(843, 528)
+
+[node name="PavementReflection_5_2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-35, 0, -16.8, -2, 35, -1, 23.8, 2)
+color = Color(0.25, 0.84, 0.9, 0.075)
+position = Vector2(839, 535)
+
+[node name="PavementReflection_5_3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-46, 0, -22.08, -2, 46, -1, 31.28, 2)
+color = Color(0.25, 0.84, 0.9, 0.075)
+position = Vector2(835, 542)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(120, 220)
+motion_mode = 1
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2")
+
+[node name="Shape" type="CollisionShape2D" parent="Player"]
+shape = SubResource("PlayerShape")
+
+[node name="Hull" type="Polygon2D" parent="Player"]
+polygon = PackedVector2Array(0, -20, 16, 15, 0, 9, -16, 15)
+color = Color(0.35, 0.98, 0.85, 1)
+
+[node name="Cockpit" type="Polygon2D" parent="Player"]
+polygon = PackedVector2Array(0, -12, 6, 6, -6, 6)
+color = Color(0.92, 1.0, 1.0, 1)
+
+[node name="Signal1" type="Area2D" parent="."]
+position = Vector2(140, 500)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="Signal1"]
+shape = SubResource("SignalShape")
+
+[node name="Halo" type="Polygon2D" parent="Signal1"]
+polygon = PackedVector2Array(0, -26, 26, 0, 0, 26, -26, 0)
+color = Color(0.3, 0.19, 0.57, 1)
+
+[node name="Core" type="Polygon2D" parent="Signal1"]
+polygon = PackedVector2Array(0, -17, 17, 0, 0, 17, -17, 0)
+color = Color(0.72, 0.5, 1.0, 1)
+
+[node name="Spark" type="Polygon2D" parent="Signal1"]
+polygon = PackedVector2Array(0, -8, 8, 0, 0, 8, -8, 0)
+color = Color(0.96, 0.91, 1.0, 1)
+
+[node name="Signal2" type="Area2D" parent="."]
+position = Vector2(440, 180)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="Signal2"]
+shape = SubResource("SignalShape")
+
+[node name="Halo" type="Polygon2D" parent="Signal2"]
+polygon = PackedVector2Array(0, -26, 26, 0, 0, 26, -26, 0)
+color = Color(0.3, 0.19, 0.57, 1)
+
+[node name="Core" type="Polygon2D" parent="Signal2"]
+polygon = PackedVector2Array(0, -17, 17, 0, 0, 17, -17, 0)
+color = Color(0.72, 0.5, 1.0, 1)
+
+[node name="Spark" type="Polygon2D" parent="Signal2"]
+polygon = PackedVector2Array(0, -8, 8, 0, 0, 8, -8, 0)
+color = Color(0.96, 0.91, 1.0, 1)
+
+[node name="Signal3" type="Area2D" parent="."]
+position = Vector2(540, 500)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="Signal3"]
+shape = SubResource("SignalShape")
+
+[node name="Halo" type="Polygon2D" parent="Signal3"]
+polygon = PackedVector2Array(0, -26, 26, 0, 0, 26, -26, 0)
+color = Color(0.3, 0.19, 0.57, 1)
+
+[node name="Core" type="Polygon2D" parent="Signal3"]
+polygon = PackedVector2Array(0, -17, 17, 0, 0, 17, -17, 0)
+color = Color(0.72, 0.5, 1.0, 1)
+
+[node name="Spark" type="Polygon2D" parent="Signal3"]
+polygon = PackedVector2Array(0, -8, 8, 0, 0, 8, -8, 0)
+color = Color(0.96, 0.91, 1.0, 1)
+
+[node name="Signal4" type="Area2D" parent="."]
+position = Vector2(780, 200)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="Signal4"]
+shape = SubResource("SignalShape")
+
+[node name="Halo" type="Polygon2D" parent="Signal4"]
+polygon = PackedVector2Array(0, -26, 26, 0, 0, 26, -26, 0)
+color = Color(0.3, 0.19, 0.57, 1)
+
+[node name="Core" type="Polygon2D" parent="Signal4"]
+polygon = PackedVector2Array(0, -17, 17, 0, 0, 17, -17, 0)
+color = Color(0.72, 0.5, 1.0, 1)
+
+[node name="Spark" type="Polygon2D" parent="Signal4"]
+polygon = PackedVector2Array(0, -8, 8, 0, 0, 8, -8, 0)
+color = Color(0.96, 0.91, 1.0, 1)
+
+[node name="Signal5" type="Area2D" parent="."]
+position = Vector2(840, 500)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="Signal5"]
+shape = SubResource("SignalShape")
+
+[node name="Halo" type="Polygon2D" parent="Signal5"]
+polygon = PackedVector2Array(0, -26, 26, 0, 0, 26, -26, 0)
+color = Color(0.3, 0.19, 0.57, 1)
+
+[node name="Core" type="Polygon2D" parent="Signal5"]
+polygon = PackedVector2Array(0, -17, 17, 0, 0, 17, -17, 0)
+color = Color(0.72, 0.5, 1.0, 1)
+
+[node name="Spark" type="Polygon2D" parent="Signal5"]
+polygon = PackedVector2Array(0, -8, 8, 0, 0, 8, -8, 0)
+color = Color(0.96, 0.91, 1.0, 1)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+
+[node name="Header" type="ColorRect" parent="HUD"]
+offset_right = 960
+offset_bottom = 112
+color = Color(0.035, 0.045, 0.1, 0.98)
+mouse_filter = 2
+
+[node name="Brand" type="Label" parent="HUD"]
+offset_left = 30
+offset_top = 12
+offset_right = 480
+offset_bottom = 32
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+text = "U G N  /  STARTER MISSIONS"
+theme_override_colors/font_color = Color(0.49, 0.56, 0.75, 1)
+
+[node name="Title" type="Label" parent="HUD"]
+offset_left = 28
+offset_top = 34
+offset_right = 628
+offset_bottom = 76
+mouse_filter = 2
+theme_override_font_sizes/font_size = 29
+text = "NEON DISTRICT"
+theme_override_colors/font_color = Color(0.9, 0.94, 1, 1)
+
+[node name="Objective" type="Label" parent="HUD"]
+offset_left = 30
+offset_top = 80
+offset_right = 700
+offset_bottom = 105
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "Recover five neon cores in the rain-lit city district."
+theme_override_colors/font_color = Color(0.55, 0.8, 0.94, 1)
+
+[node name="Score" type="Label" parent="HUD"]
+offset_left = 736
+offset_top = 22
+offset_right = 956
+offset_bottom = 54
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+text = "SIGNALS  0 / 5"
+theme_override_colors/font_color = Color(0.4, 0.96, 0.85, 1)
+
+[node name="Restart" type="Button" parent="HUD"]
+offset_left = 738
+offset_top = 64
+offset_right = 842
+offset_bottom = 98
+text = "Restart [R]"
+focus_mode = 0
+
+[node name="Quit" type="Button" parent="HUD"]
+offset_left = 852
+offset_top = 64
+offset_right = 932
+offset_bottom = 98
+text = "Quit [Q]"
+focus_mode = 0
+
+[node name="Footer" type="ColorRect" parent="HUD"]
+offset_top = 592
+offset_right = 960
+offset_bottom = 640
+color = Color(0.035, 0.045, 0.1, 0.98)
+mouse_filter = 2
+
+[node name="Controls" type="Label" parent="HUD"]
+offset_left = 30
+offset_top = 605
+offset_right = 930
+offset_bottom = 635
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "WASD / ARROWS  move     •     R  restart     •     Q / ESC  quit"
+theme_override_colors/font_color = Color(0.68, 0.74, 0.87, 1)
+
+[node name="WinPanel" type="ColorRect" parent="HUD"]
+visible = false
+offset_left = 170
+offset_top = 238
+offset_right = 790
+offset_bottom = 408
+color = Color(0.055, 0.09, 0.18, 0.97)
+mouse_filter = 2
+
+[node name="Complete" type="Label" parent="HUD/WinPanel"]
+offset_left = 34
+offset_top = 22
+offset_right = 594
+offset_bottom = 70
+mouse_filter = 2
+theme_override_font_sizes/font_size = 36
+text = "MISSION COMPLETE"
+theme_override_colors/font_color = Color(0.4, 0.96, 0.85, 1)
+
+[node name="Message" type="Label" parent="HUD/WinPanel"]
+offset_left = 36
+offset_top = 78
+offset_right = 586
+offset_bottom = 110
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+text = "Every signal recovered. The route is yours."
+
+[node name="Again" type="Label" parent="HUD/WinPanel"]
+offset_left = 36
+offset_top = 121
+offset_right = 596
+offset_bottom = 149
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "Press R to replay, or open the graphs and make it your own."
+theme_override_colors/font_color = Color(0.68, 0.74, 0.87, 1)
+
+[connection signal="body_entered" from="Signal1" to="Signal1" method="_on_body_entered"]
+[connection signal="body_entered" from="Signal2" to="Signal2" method="_on_body_entered"]
+[connection signal="body_entered" from="Signal3" to="Signal3" method="_on_body_entered"]
+[connection signal="body_entered" from="Signal4" to="Signal4" method="_on_body_entered"]
+[connection signal="body_entered" from="Signal5" to="Signal5" method="_on_body_entered"]
+[connection signal="pressed" from="HUD/Restart" to="." method="restart"]
+[connection signal="pressed" from="HUD/Quit" to="." method="quit_game"]

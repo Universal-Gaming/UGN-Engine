@@ -1,0 +1,4811 @@
+[orb_scene load_steps=63 format=3]
+
+[ext_resource type="GraphScript" path="res://game.ograph" id="1"]
+
+[ext_resource type="GraphScript" path="res://signal.ograph" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="DeckMaterial"]
+albedo_color = Color(0.07, 0.11, 0.19, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="WallMaterial"]
+albedo_color = Color(0.16, 0.23, 0.36, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StepMaterial"]
+albedo_color = Color(0.18, 0.29, 0.39, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="PilotMaterial"]
+albedo_color = Color(0.27, 0.92, 0.81, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="SignalMaterial"]
+albedo_color = Color(0.63, 0.35, 1.0, 1)
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="SignalCoreMaterial"]
+albedo_color = Color(0.94, 0.84, 1.0, 1)
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="GuideMaterial"]
+albedo_color = Color(0.19, 0.7, 0.75, 1)
+shading_mode = 0
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.015, 0.022, 0.065, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.43, 0.56, 0.78, 1)
+ambient_light_energy = 0.75
+tonemap_mode = 3
+fog_enabled = true
+fog_light_color = Color(0.085, 0.115, 0.19, 1)
+fog_density = 0.008
+glow_enabled = true
+glow_intensity = 0.28
+
+[sub_resource type="BoxMesh" id="DeckMesh"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxShape3D" id="DeckShape"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxMesh" id="WestRailMesh"]
+size = Vector3(0.4, 1.2, 30)
+
+[sub_resource type="BoxShape3D" id="WestRailShape"]
+size = Vector3(0.4, 1.2, 30)
+
+[sub_resource type="BoxMesh" id="EastRailMesh"]
+size = Vector3(0.4, 1.2, 30)
+
+[sub_resource type="BoxShape3D" id="EastRailShape"]
+size = Vector3(0.4, 1.2, 30)
+
+[sub_resource type="BoxMesh" id="NorthRailMesh"]
+size = Vector3(30, 1.2, 0.4)
+
+[sub_resource type="BoxShape3D" id="NorthRailShape"]
+size = Vector3(30, 1.2, 0.4)
+
+[sub_resource type="BoxMesh" id="SouthRailMesh"]
+size = Vector3(30, 1.2, 0.4)
+
+[sub_resource type="BoxShape3D" id="SouthRailShape"]
+size = Vector3(30, 1.2, 0.4)
+
+[sub_resource type="BoxMesh" id="LowStepMesh"]
+size = Vector3(4, 0.5, 3)
+
+[sub_resource type="BoxShape3D" id="LowStepShape"]
+size = Vector3(4, 0.5, 3)
+
+[sub_resource type="BoxMesh" id="SignalPlatformMesh"]
+size = Vector3(6, 1, 6)
+
+[sub_resource type="BoxShape3D" id="SignalPlatformShape"]
+size = Vector3(6, 1, 6)
+
+[sub_resource type="BoxMesh" id="BarrierMesh"]
+size = Vector3(10, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="BarrierShape"]
+size = Vector3(10, 2, 0.7)
+
+[sub_resource type="BoxMesh" id="WestObstacleMesh"]
+size = Vector3(2, 1.3, 3)
+
+[sub_resource type="BoxShape3D" id="WestObstacleShape"]
+size = Vector3(2, 1.3, 3)
+
+[sub_resource type="CapsuleShape3D" id="PilotShape"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="PilotMesh"]
+radius = 0.35
+height = 1.8
+radial_segments = 16
+rings = 4
+
+[sub_resource type="BoxShape3D" id="SignalShape"]
+size = Vector3(2.8, 3.0, 2.8)
+
+[sub_resource type="CylinderMesh" id="SignalRing"]
+top_radius = 1.2
+bottom_radius = 1.2
+height = 0.08
+radial_segments = 24
+
+[sub_resource type="SphereMesh" id="SignalCore"]
+radius = 0.36
+height = 0.72
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="SignalColumn"]
+top_radius = 0.055
+bottom_radius = 0.055
+height = 1.7
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="GridLineX"]
+size = Vector3(27.5, 0.025, 0.035)
+
+[sub_resource type="BoxMesh" id="GridLineZ"]
+size = Vector3(0.035, 0.025, 27.5)
+
+[sub_resource type="SphereMesh" id="StarMesh"]
+radius = 0.04
+height = 0.08
+radial_segments = 4
+rings = 2
+
+[sub_resource type="StandardMaterial3D" id="CityConcrete"]
+albedo_color = Color(0.17, 0.2, 0.24, 1)
+roughness = 0.88
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="CitySlate"]
+albedo_color = Color(0.07, 0.115, 0.17, 1)
+roughness = 0.82
+metallic = 0.04
+
+[sub_resource type="StandardMaterial3D" id="CitySteel"]
+albedo_color = Color(0.21, 0.29, 0.35, 1)
+roughness = 0.32
+metallic = 0.72
+
+[sub_resource type="StandardMaterial3D" id="CityGlass"]
+albedo_color = Color(0.13, 0.24, 0.32, 1)
+roughness = 0.19
+metallic = 0.45
+
+[sub_resource type="StandardMaterial3D" id="CityNeon"]
+albedo_color = Color(0.26, 0.83, 0.82, 1)
+roughness = 0.25
+metallic = 0.12
+emission_enabled = true
+emission = Color(0.12, 0.7, 0.65, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="StandardMaterial3D" id="CityViolet"]
+albedo_color = Color(0.57, 0.31, 0.82, 1)
+roughness = 0.34
+metallic = 0.18
+emission_enabled = true
+emission = Color(0.48, 0.18, 0.75, 1)
+emission_energy_multiplier = 1.85
+
+[sub_resource type="StandardMaterial3D" id="CityDusk"]
+albedo_color = Color(0.28, 0.27, 0.3, 1)
+roughness = 0.8
+metallic = 0.06
+
+[sub_resource type="StandardMaterial3D" id="CityRoad"]
+albedo_color = Color(0.055, 0.065, 0.08, 1)
+roughness = 0.98
+metallic = 0.015
+
+[sub_resource type="StandardMaterial3D" id="CityPanel"]
+albedo_color = Color(0.29, 0.38, 0.46, 1)
+roughness = 0.51
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="CityWarm"]
+albedo_color = Color(0.85, 0.64, 0.37, 1)
+roughness = 0.37
+metallic = 0.07
+emission_enabled = true
+emission = Color(0.74, 0.45, 0.19, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="BoxMesh" id="CityHigh"]
+size = Vector3(12, 28, 12)
+
+[sub_resource type="BoxMesh" id="CityMedium"]
+size = Vector3(11, 21, 12)
+
+[sub_resource type="BoxMesh" id="CityLow"]
+size = Vector3(11, 13, 12)
+
+[sub_resource type="BoxMesh" id="CityWindow"]
+size = Vector3(1.3, 1.55, 0.18)
+
+[sub_resource type="BoxMesh" id="CitySpandrel"]
+size = Vector3(11, 0.25, 0.45)
+
+[sub_resource type="BoxMesh" id="CitySidewalk"]
+size = Vector3(5, 0.35, 94)
+
+[sub_resource type="BoxMesh" id="CityPole"]
+size = Vector3(0.16, 7, 0.16)
+
+[sub_resource type="BoxMesh" id="CityLamp"]
+size = Vector3(1.1, 0.24, 0.5)
+
+[sub_resource type="BoxMesh" id="CityBanner"]
+size = Vector3(7, 2, 0.22)
+
+[sub_resource type="BoxMesh" id="CityTrim"]
+size = Vector3(11, 0.28, 0.5)
+
+[sub_resource type="BoxMesh" id="CityRoadPlane"]
+size = Vector3(8, 0.08, 95)
+
+[sub_resource type="BoxMesh" id="CityShoulder"]
+size = Vector3(0.45, 1.5, 0.55)
+
+[sub_resource type="BoxMesh" id="CityHelmet"]
+size = Vector3(0.68, 0.65, 0.68)
+
+[sub_resource type="BoxMesh" id="CityChest"]
+size = Vector3(0.72, 0.84, 0.45)
+
+[sub_resource type="BoxMesh" id="CityBoot"]
+size = Vector3(0.25, 0.45, 0.4)
+
+[node name="Main" type="Entity3D"]
+script = ExtResource("1")
+
+[node name="Space" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.85, -0.52, 0)
+light_color = Color(0.68, 0.8, 1.0, 1)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="WestAlleyLight" type="OmniLight3D" parent="."]
+position = Vector3(-10, 4.1, 6)
+light_color = Color(0.22, 0.84, 0.91, 1)
+light_energy = 1.4
+omni_range = 14.0
+omni_attenuation = 1.6
+shadow_enabled = false
+
+[node name="EastAlleyLight" type="OmniLight3D" parent="."]
+position = Vector3(10, 4.1, 0)
+light_color = Color(0.66, 0.37, 0.94, 1)
+light_energy = 1.25
+omni_range = 14.0
+omni_attenuation = 1.6
+shadow_enabled = false
+
+[node name="BeaconPlazaLight" type="OmniLight3D" parent="."]
+position = Vector3(1.0, 4.0, -9.0)
+light_color = Color(1.0, 0.7, 0.39, 1)
+light_energy = 0.9
+omni_range = 12.0
+omni_attenuation = 1.5
+shadow_enabled = false
+
+[node name="Deck" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 0)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="Deck"]
+mesh = SubResource("DeckMesh")
+material_override = SubResource("DeckMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="Deck"]
+shape = SubResource("DeckShape")
+
+[node name="WestRail" type="StaticBody3D" parent="."]
+position = Vector3(-14.8, 0.6, 0)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="WestRail"]
+mesh = SubResource("WestRailMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="WestRail"]
+shape = SubResource("WestRailShape")
+
+[node name="EastRail" type="StaticBody3D" parent="."]
+position = Vector3(14.8, 0.6, 0)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="EastRail"]
+mesh = SubResource("EastRailMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="EastRail"]
+shape = SubResource("EastRailShape")
+
+[node name="NorthRail" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.6, -14.8)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="NorthRail"]
+mesh = SubResource("NorthRailMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="NorthRail"]
+shape = SubResource("NorthRailShape")
+
+[node name="SouthRail" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.6, 14.8)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="SouthRail"]
+mesh = SubResource("SouthRailMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="SouthRail"]
+shape = SubResource("SouthRailShape")
+
+[node name="LowStep" type="StaticBody3D" parent="."]
+position = Vector3(7, 0.25, 4.5)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="LowStep"]
+mesh = SubResource("LowStepMesh")
+material_override = SubResource("StepMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="LowStep"]
+shape = SubResource("LowStepShape")
+
+[node name="SignalPlatform" type="StaticBody3D" parent="."]
+position = Vector3(7, 0.5, 0)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="SignalPlatform"]
+mesh = SubResource("SignalPlatformMesh")
+material_override = SubResource("StepMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="SignalPlatform"]
+shape = SubResource("SignalPlatformShape")
+
+[node name="Barrier" type="StaticBody3D" parent="."]
+position = Vector3(0, 1, -4)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="Barrier"]
+mesh = SubResource("BarrierMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="Barrier"]
+shape = SubResource("BarrierShape")
+
+[node name="WestObstacle" type="StaticBody3D" parent="."]
+position = Vector3(-6, 0.65, -1)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Mesh" type="MeshInstance3D" parent="WestObstacle"]
+mesh = SubResource("WestObstacleMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="Shape" type="CollisionShape3D" parent="WestObstacle"]
+shape = SubResource("WestObstacleShape")
+
+[node name="GridX0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, -12)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ0" type="MeshInstance3D" parent="."]
+position = Vector3(-12, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, -9)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ1" type="MeshInstance3D" parent="."]
+position = Vector3(-9, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, -6)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ2" type="MeshInstance3D" parent="."]
+position = Vector3(-6, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, -3)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ3" type="MeshInstance3D" parent="."]
+position = Vector3(-3, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 0)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX5" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 3)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ5" type="MeshInstance3D" parent="."]
+position = Vector3(3, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX6" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 6)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ6" type="MeshInstance3D" parent="."]
+position = Vector3(6, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX7" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 9)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ7" type="MeshInstance3D" parent="."]
+position = Vector3(9, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridX8" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 12)
+mesh = SubResource("GridLineX")
+material_override = SubResource("GuideMaterial")
+
+[node name="GridZ8" type="MeshInstance3D" parent="."]
+position = Vector3(12, 0.015, 0)
+mesh = SubResource("GridLineZ")
+material_override = SubResource("GuideMaterial")
+
+[node name="Star00" type="MeshInstance3D" parent="."]
+position = Vector3(31.263328281695564, 9.968685265644563, -42.758259922848836)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star01" type="MeshInstance3D" parent="."]
+position = Vector3(4.63500162399334, 19.117396771207233, -26.60332188198331)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star02" type="MeshInstance3D" parent="."]
+position = Vector3(1.024787309376471, 8.588195783357161, -22.33929341984707)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star03" type="MeshInstance3D" parent="."]
+position = Vector3(-30.298509412453043, 6.936132045632918, -28.11378566635552)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star04" type="MeshInstance3D" parent="."]
+position = Vector3(-1.1077144813866653, 21.94341609904155, -44.19254271241423)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star05" type="MeshInstance3D" parent="."]
+position = Vector3(-31.68644193878675, 16.172725785447767, -27.54075213649005)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star06" type="MeshInstance3D" parent="."]
+position = Vector3(-24.622569967493632, 10.8893074637324, -38.02367921246727)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star07" type="MeshInstance3D" parent="."]
+position = Vector3(-26.550634952426343, 14.855992328032174, -30.445601255900563)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star08" type="MeshInstance3D" parent="."]
+position = Vector3(9.743724882699865, 11.443312735930764, -41.30355363084809)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star09" type="MeshInstance3D" parent="."]
+position = Vector3(-28.84434436426801, 24.814976076332186, -28.14520606616941)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star10" type="MeshInstance3D" parent="."]
+position = Vector3(-28.31941607083094, 16.115210134113607, -44.97423460679842)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star11" type="MeshInstance3D" parent="."]
+position = Vector3(-28.565791028568164, 24.616849969571348, -31.30893320969652)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star12" type="MeshInstance3D" parent="."]
+position = Vector3(-25.691057825562993, 24.329666445609345, -41.29855388357297)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star13" type="MeshInstance3D" parent="."]
+position = Vector3(23.1728298523826, 27.333598063336147, -24.97092394154407)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star14" type="MeshInstance3D" parent="."]
+position = Vector3(-30.263964915686866, 22.25482634191143, -44.428105083162784)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star15" type="MeshInstance3D" parent="."]
+position = Vector3(-26.590292089444574, 6.909810395703657, -25.010180785639335)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star16" type="MeshInstance3D" parent="."]
+position = Vector3(25.56849423493145, 14.978150777581348, -23.32391332946102)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star17" type="MeshInstance3D" parent="."]
+position = Vector3(17.676666200041957, 23.996550121910825, -40.71246208886786)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star18" type="MeshInstance3D" parent="."]
+position = Vector3(34.522583829926745, 22.29292464329228, -28.688839158888133)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star19" type="MeshInstance3D" parent="."]
+position = Vector3(3.8745525697680208, 9.77271631613998, -38.98557805780195)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star20" type="MeshInstance3D" parent="."]
+position = Vector3(-7.707971699252958, 27.615202869954512, -39.86089493163409)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star21" type="MeshInstance3D" parent="."]
+position = Vector3(35.1982708357056, 14.071218678794558, -42.61145543262724)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star22" type="MeshInstance3D" parent="."]
+position = Vector3(-14.872343029202703, 24.478148411814864, -34.612509136599975)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star23" type="MeshInstance3D" parent="."]
+position = Vector3(-20.503367655966127, 12.483204270860721, -29.442220086507632)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star24" type="MeshInstance3D" parent="."]
+position = Vector3(-23.846074207202776, 25.527492494735135, -20.425962482343067)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star25" type="MeshInstance3D" parent="."]
+position = Vector3(-10.10940248975593, 20.17790751656353, -42.34595417456005)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star26" type="MeshInstance3D" parent="."]
+position = Vector3(-12.088557617717719, 19.979029854517222, -32.759221132329294)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star27" type="MeshInstance3D" parent="."]
+position = Vector3(-34.30452123899684, 18.67562989775208, -42.43025491756234)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star28" type="MeshInstance3D" parent="."]
+position = Vector3(27.787716690923673, 13.7671596142783, -31.202185164335198)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star29" type="MeshInstance3D" parent="."]
+position = Vector3(-32.630335102550056, 27.51460102895718, -31.574133902909388)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star30" type="MeshInstance3D" parent="."]
+position = Vector3(17.574052103230905, 10.080297197327855, -40.26870017864611)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star31" type="MeshInstance3D" parent="."]
+position = Vector3(25.564857990546237, 22.550058693133266, -41.99711020374265)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star32" type="MeshInstance3D" parent="."]
+position = Vector3(-21.19183994849032, 24.01667864107914, -36.54288627998359)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star33" type="MeshInstance3D" parent="."]
+position = Vector3(3.4703338985866097, 11.64307733909319, -29.24408824495424)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star34" type="MeshInstance3D" parent="."]
+position = Vector3(11.637759870880764, 16.544127011469016, -44.495116607275776)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Star35" type="MeshInstance3D" parent="."]
+position = Vector3(1.747114795089793, 25.564011079607884, -28.096115637413934)
+mesh = SubResource("StarMesh")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="AL0000" type="MeshInstance3D" parent="."]
+position = Vector3(-18.5, -0.15, 0)
+mesh = SubResource("CitySidewalk")
+material_override = SubResource("CityConcrete")
+
+[node name="AL0001" type="MeshInstance3D" parent="."]
+position = Vector3(-25, -0.55, 0)
+mesh = SubResource("CityRoadPlane")
+material_override = SubResource("CityRoad")
+
+[node name="AL0002" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 6.5, -45)
+mesh = SubResource("CityLow")
+material_override = SubResource("CityDusk")
+
+[node name="AL0003" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 2.5, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0004" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 2.5, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0005" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 2.5, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0006" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 2.5, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0007" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 2.5, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0008" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 2.5, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0009" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 2.5, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0010" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 2.5, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0011" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 2.5, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0012" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 2.5, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0013" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 5.6, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0014" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 5.6, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0015" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 5.6, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0016" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 5.6, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0017" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 5.6, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0018" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 5.6, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0019" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 5.6, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0020" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 5.6, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0021" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 5.6, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0022" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 5.6, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0023" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 8.7, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0024" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 8.7, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0025" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 8.7, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0026" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 8.7, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0027" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 8.7, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0028" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 8.7, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0029" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 8.7, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0030" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 8.7, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0031" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 8.7, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0032" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 8.7, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0033" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 1.5, -38.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0034" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 12.9, -38.8)
+mesh = SubResource("CityTrim")
+material_override = SubResource("CityViolet")
+
+[node name="AL0035" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 4, -38.78)
+mesh = SubResource("CityBanner")
+material_override = SubResource("CityNeon")
+
+[node name="AL0036" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 10.5, -27)
+mesh = SubResource("CityMedium")
+material_override = SubResource("CitySlate")
+
+[node name="AL0037" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 2.5, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0038" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 2.5, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0039" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 2.5, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0040" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 2.5, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0041" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 2.5, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0042" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 2.5, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0043" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 2.5, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0044" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 2.5, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0045" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 2.5, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0046" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 2.5, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0047" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 5.6, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0048" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 5.6, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0049" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 5.6, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0050" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 5.6, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0051" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 5.6, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0052" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 5.6, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0053" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 5.6, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0054" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 5.6, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0055" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 5.6, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0056" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 5.6, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0057" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 8.7, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0058" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 8.7, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0059" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 8.7, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0060" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 8.7, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0061" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 8.7, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0062" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 8.7, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0063" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 8.7, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0064" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 8.7, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0065" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 8.7, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0066" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 8.7, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0067" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 11.8, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0068" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 11.8, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0069" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 11.8, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0070" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 11.8, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0071" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 11.8, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0072" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 11.8, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0073" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 11.8, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0074" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 11.8, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0075" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 11.8, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0076" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 11.8, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0077" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 14.9, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0078" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 14.9, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0079" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 14.9, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0080" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 14.9, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0081" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 14.9, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0082" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 14.9, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0083" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 14.9, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0084" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 14.9, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0085" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 14.9, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0086" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 14.9, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0087" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 18, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0088" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 18, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0089" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 18, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0090" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 18, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0091" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 18, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0092" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 18, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0093" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 18, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0094" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 18, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0095" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 18, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0096" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 18, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0097" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 1.5, -20.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0098" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 8.5, -20.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0099" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 15.5, -20.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0100" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 20.9, -20.8)
+mesh = SubResource("CityTrim")
+material_override = SubResource("CityNeon")
+
+[node name="AL0101" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 14, -9)
+mesh = SubResource("CityHigh")
+material_override = SubResource("CityDusk")
+
+[node name="AL0102" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 2.5, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0103" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 2.5, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0104" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 2.5, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0105" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 2.5, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0106" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 2.5, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0107" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 2.5, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0108" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 2.5, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0109" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 2.5, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0110" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 2.5, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0111" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 2.5, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0112" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 5.6, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0113" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 5.6, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0114" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 5.6, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0115" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 5.6, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0116" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 5.6, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0117" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 5.6, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0118" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 5.6, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0119" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 5.6, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0120" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 5.6, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0121" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 5.6, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0122" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 8.7, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0123" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 8.7, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0124" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 8.7, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0125" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 8.7, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0126" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 8.7, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0127" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 8.7, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0128" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 8.7, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0129" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 8.7, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0130" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 8.7, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0131" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 8.7, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0132" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 11.8, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0133" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 11.8, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0134" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 11.8, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0135" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 11.8, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0136" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 11.8, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0137" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 11.8, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0138" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 11.8, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0139" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 11.8, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0140" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 11.8, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0141" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 11.8, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0142" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 14.9, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0143" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 14.9, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0144" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 14.9, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0145" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 14.9, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0146" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 14.9, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0147" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 14.9, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0148" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 14.9, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0149" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 14.9, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0150" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 14.9, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0151" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 14.9, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0152" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 18, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0153" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 18, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0154" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 18, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0155" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 18, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0156" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 18, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0157" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 18, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0158" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 18, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0159" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 18, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0160" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 18, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0161" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 18, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0162" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 21.1, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0163" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 21.1, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0164" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 21.1, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0165" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 21.1, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0166" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 21.1, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0167" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 21.1, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0168" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 21.1, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0169" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 21.1, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0170" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 21.1, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0171" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 21.1, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0172" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 24.2, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0173" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 24.2, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0174" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 24.2, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0175" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 24.2, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0176" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 24.2, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0177" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 24.2, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0178" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 24.2, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0179" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 24.2, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0180" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 24.2, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0181" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 24.2, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0182" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 1.5, -2.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0183" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 8.5, -2.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0184" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 15.5, -2.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0185" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 22.5, -2.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0186" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 27.9, -2.8)
+mesh = SubResource("CityTrim")
+material_override = SubResource("CityViolet")
+
+[node name="AL0187" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 4, -2.78)
+mesh = SubResource("CityBanner")
+material_override = SubResource("CityNeon")
+
+[node name="AL0188" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 6.5, 9)
+mesh = SubResource("CityLow")
+material_override = SubResource("CitySlate")
+
+[node name="AL0189" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 2.5, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0190" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 2.5, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0191" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 2.5, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0192" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 2.5, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0193" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 2.5, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0194" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 2.5, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0195" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 2.5, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0196" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 2.5, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0197" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 2.5, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0198" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 2.5, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0199" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 5.6, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0200" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 5.6, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0201" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 5.6, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0202" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 5.6, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0203" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 5.6, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0204" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 5.6, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0205" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 5.6, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0206" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 5.6, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0207" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 5.6, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0208" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 5.6, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0209" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 8.7, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0210" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 8.7, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0211" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 8.7, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0212" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 8.7, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0213" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 8.7, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0214" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 8.7, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0215" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 8.7, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0216" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 8.7, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0217" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 8.7, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0218" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 8.7, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0219" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 1.5, 15.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0220" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 12.9, 15.2)
+mesh = SubResource("CityTrim")
+material_override = SubResource("CityNeon")
+
+[node name="AL0221" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 10.5, 27)
+mesh = SubResource("CityMedium")
+material_override = SubResource("CityDusk")
+
+[node name="AL0222" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 2.5, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0223" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 2.5, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0224" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 2.5, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0225" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 2.5, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0226" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 2.5, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0227" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 2.5, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0228" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 2.5, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0229" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 2.5, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0230" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 2.5, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0231" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 2.5, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0232" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 5.6, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0233" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 5.6, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0234" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 5.6, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0235" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 5.6, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0236" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 5.6, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0237" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 5.6, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0238" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 5.6, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0239" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 5.6, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0240" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 5.6, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0241" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 5.6, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0242" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 8.7, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0243" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 8.7, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0244" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 8.7, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0245" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 8.7, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0246" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 8.7, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0247" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 8.7, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0248" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 8.7, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0249" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 8.7, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0250" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 8.7, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0251" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 8.7, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0252" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 11.8, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0253" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 11.8, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0254" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 11.8, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0255" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 11.8, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0256" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 11.8, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0257" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 11.8, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0258" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 11.8, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0259" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 11.8, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0260" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 11.8, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0261" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 11.8, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0262" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 14.9, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0263" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 14.9, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0264" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 14.9, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0265" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 14.9, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0266" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 14.9, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0267" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 14.9, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0268" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 14.9, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0269" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 14.9, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0270" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 14.9, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0271" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 14.9, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0272" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 18, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0273" type="MeshInstance3D" parent="."]
+position = Vector3(-33, 18, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0274" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 18, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0275" type="MeshInstance3D" parent="."]
+position = Vector3(-30.8, 18, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0276" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 18, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0277" type="MeshInstance3D" parent="."]
+position = Vector3(-28.6, 18, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0278" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 18, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0279" type="MeshInstance3D" parent="."]
+position = Vector3(-26.4, 18, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0280" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 18, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0281" type="MeshInstance3D" parent="."]
+position = Vector3(-24.2, 18, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0282" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 1.5, 33.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0283" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 8.5, 33.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0284" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 15.5, 33.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0285" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 20.9, 33.2)
+mesh = SubResource("CityTrim")
+material_override = SubResource("CityViolet")
+
+[node name="AL0286" type="MeshInstance3D" parent="."]
+position = Vector3(-28.5, 4, 33.22)
+mesh = SubResource("CityBanner")
+material_override = SubResource("CityNeon")
+
+[node name="AL0287" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 14, 45)
+mesh = SubResource("CityHigh")
+material_override = SubResource("CitySlate")
+
+[node name="AL0288" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 2.5, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0289" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 2.5, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0290" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 2.5, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0291" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 2.5, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0292" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 2.5, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0293" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 2.5, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0294" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 2.5, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0295" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 2.5, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0296" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 2.5, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0297" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 2.5, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0298" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 5.6, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0299" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 5.6, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0300" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 5.6, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0301" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 5.6, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0302" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 5.6, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0303" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 5.6, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0304" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 5.6, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0305" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 5.6, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0306" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 5.6, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0307" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 5.6, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0308" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 8.7, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0309" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 8.7, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0310" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 8.7, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0311" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 8.7, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0312" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 8.7, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0313" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 8.7, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0314" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 8.7, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0315" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 8.7, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0316" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 8.7, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0317" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 8.7, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0318" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 11.8, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0319" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 11.8, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0320" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 11.8, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0321" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 11.8, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0322" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 11.8, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0323" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 11.8, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0324" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 11.8, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0325" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 11.8, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0326" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 11.8, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0327" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 11.8, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0328" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 14.9, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0329" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 14.9, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0330" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 14.9, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0331" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 14.9, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0332" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 14.9, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0333" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 14.9, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0334" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 14.9, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0335" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 14.9, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0336" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 14.9, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0337" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 14.9, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0338" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 18, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0339" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 18, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0340" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 18, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0341" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 18, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0342" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 18, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0343" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 18, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0344" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 18, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0345" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 18, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0346" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 18, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0347" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 18, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0348" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 21.1, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0349" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 21.1, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0350" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 21.1, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0351" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 21.1, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0352" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 21.1, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0353" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 21.1, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0354" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 21.1, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0355" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 21.1, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0356" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 21.1, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0357" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 21.1, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0358" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 24.2, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0359" type="MeshInstance3D" parent="."]
+position = Vector3(-34.5, 24.2, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0360" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 24.2, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0361" type="MeshInstance3D" parent="."]
+position = Vector3(-32.3, 24.2, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0362" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 24.2, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0363" type="MeshInstance3D" parent="."]
+position = Vector3(-30.1, 24.2, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0364" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 24.2, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0365" type="MeshInstance3D" parent="."]
+position = Vector3(-27.9, 24.2, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0366" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 24.2, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0367" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 24.2, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0368" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 1.5, 51.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0369" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 8.5, 51.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0370" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 15.5, 51.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0371" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 22.5, 51.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0372" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 27.9, 51.2)
+mesh = SubResource("CityTrim")
+material_override = SubResource("CityNeon")
+
+[node name="AL0373" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 3.5, -43)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0374" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 7, -43)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityWarm")
+
+[node name="AL0375" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 3.5, -31)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0376" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 7, -31)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityNeon")
+
+[node name="AL0377" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 3.5, -19)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0378" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 7, -19)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityWarm")
+
+[node name="AL0379" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 3.5, -7)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0380" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 7, -7)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityNeon")
+
+[node name="AL0381" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 3.5, 5)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0382" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 7, 5)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityWarm")
+
+[node name="AL0383" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 3.5, 17)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0384" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 7, 17)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityNeon")
+
+[node name="AL0385" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 3.5, 29)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0386" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 7, 29)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityWarm")
+
+[node name="AL0387" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 3.5, 41)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0388" type="MeshInstance3D" parent="."]
+position = Vector3(-16.8, 7, 41)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityNeon")
+
+[node name="AL0389" type="MeshInstance3D" parent="."]
+position = Vector3(18.5, -0.15, 0)
+mesh = SubResource("CitySidewalk")
+material_override = SubResource("CityConcrete")
+
+[node name="AL0390" type="MeshInstance3D" parent="."]
+position = Vector3(25, -0.55, 0)
+mesh = SubResource("CityRoadPlane")
+material_override = SubResource("CityRoad")
+
+[node name="AL0391" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 10.5, -45)
+mesh = SubResource("CityMedium")
+material_override = SubResource("CityDusk")
+
+[node name="AL0392" type="MeshInstance3D" parent="."]
+position = Vector3(24, 2.5, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0393" type="MeshInstance3D" parent="."]
+position = Vector3(24, 2.5, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0394" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 2.5, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0395" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 2.5, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0396" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 2.5, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0397" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 2.5, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0398" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 2.5, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0399" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 2.5, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0400" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 2.5, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0401" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 2.5, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0402" type="MeshInstance3D" parent="."]
+position = Vector3(24, 5.6, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0403" type="MeshInstance3D" parent="."]
+position = Vector3(24, 5.6, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0404" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 5.6, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0405" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 5.6, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0406" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 5.6, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0407" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 5.6, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0408" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 5.6, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0409" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 5.6, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0410" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 5.6, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0411" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 5.6, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0412" type="MeshInstance3D" parent="."]
+position = Vector3(24, 8.7, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0413" type="MeshInstance3D" parent="."]
+position = Vector3(24, 8.7, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0414" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 8.7, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0415" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 8.7, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0416" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 8.7, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0417" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 8.7, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0418" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 8.7, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0419" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 8.7, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0420" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 8.7, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0421" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 8.7, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0422" type="MeshInstance3D" parent="."]
+position = Vector3(24, 11.8, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0423" type="MeshInstance3D" parent="."]
+position = Vector3(24, 11.8, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0424" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 11.8, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0425" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 11.8, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0426" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 11.8, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0427" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 11.8, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0428" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 11.8, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0429" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 11.8, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0430" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 11.8, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0431" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 11.8, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0432" type="MeshInstance3D" parent="."]
+position = Vector3(24, 14.9, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0433" type="MeshInstance3D" parent="."]
+position = Vector3(24, 14.9, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0434" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 14.9, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0435" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 14.9, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0436" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 14.9, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0437" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 14.9, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0438" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 14.9, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0439" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 14.9, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0440" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 14.9, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0441" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 14.9, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0442" type="MeshInstance3D" parent="."]
+position = Vector3(24, 18, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0443" type="MeshInstance3D" parent="."]
+position = Vector3(24, 18, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0444" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 18, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0445" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 18, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0446" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 18, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0447" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 18, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0448" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 18, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0449" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 18, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0450" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 18, -38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0451" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 18, -51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0452" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 1.5, -38.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0453" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 8.5, -38.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0454" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 15.5, -38.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0455" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 20.9, -38.8)
+mesh = SubResource("CityTrim")
+material_override = SubResource("CityViolet")
+
+[node name="AL0456" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 4, -38.78)
+mesh = SubResource("CityBanner")
+material_override = SubResource("CityViolet")
+
+[node name="AL0457" type="MeshInstance3D" parent="."]
+position = Vector3(30, 14, -27)
+mesh = SubResource("CityHigh")
+material_override = SubResource("CitySlate")
+
+[node name="AL0458" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 2.5, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0459" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 2.5, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0460" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 2.5, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0461" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 2.5, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0462" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 2.5, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0463" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 2.5, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0464" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 2.5, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0465" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 2.5, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0466" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 2.5, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0467" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 2.5, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0468" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 5.6, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0469" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 5.6, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0470" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 5.6, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0471" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 5.6, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0472" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 5.6, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0473" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 5.6, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0474" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 5.6, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0475" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 5.6, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0476" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 5.6, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0477" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 5.6, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0478" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 8.7, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0479" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 8.7, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0480" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 8.7, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0481" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 8.7, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0482" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 8.7, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0483" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 8.7, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0484" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 8.7, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0485" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 8.7, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0486" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 8.7, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0487" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 8.7, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0488" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 11.8, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0489" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 11.8, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0490" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 11.8, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0491" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 11.8, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0492" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 11.8, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0493" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 11.8, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0494" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 11.8, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0495" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 11.8, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0496" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 11.8, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0497" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 11.8, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0498" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 14.9, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0499" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 14.9, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0500" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 14.9, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0501" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 14.9, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0502" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 14.9, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0503" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 14.9, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0504" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 14.9, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0505" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 14.9, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0506" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 14.9, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0507" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 14.9, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0508" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 18, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0509" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 18, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0510" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 18, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0511" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 18, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0512" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 18, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0513" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 18, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0514" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 18, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0515" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 18, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0516" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 18, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0517" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 18, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0518" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 21.1, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0519" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 21.1, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0520" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 21.1, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0521" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 21.1, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0522" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 21.1, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0523" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 21.1, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0524" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 21.1, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0525" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 21.1, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0526" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 21.1, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0527" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 21.1, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0528" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 24.2, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0529" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 24.2, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0530" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 24.2, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0531" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 24.2, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0532" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 24.2, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0533" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 24.2, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0534" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 24.2, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0535" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 24.2, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0536" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 24.2, -20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0537" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 24.2, -33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0538" type="MeshInstance3D" parent="."]
+position = Vector3(30, 1.5, -20.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0539" type="MeshInstance3D" parent="."]
+position = Vector3(30, 8.5, -20.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0540" type="MeshInstance3D" parent="."]
+position = Vector3(30, 15.5, -20.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0541" type="MeshInstance3D" parent="."]
+position = Vector3(30, 22.5, -20.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0542" type="MeshInstance3D" parent="."]
+position = Vector3(30, 27.9, -20.8)
+mesh = SubResource("CityTrim")
+material_override = SubResource("CityNeon")
+
+[node name="AL0543" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 6.5, -9)
+mesh = SubResource("CityLow")
+material_override = SubResource("CityDusk")
+
+[node name="AL0544" type="MeshInstance3D" parent="."]
+position = Vector3(24, 2.5, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0545" type="MeshInstance3D" parent="."]
+position = Vector3(24, 2.5, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0546" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 2.5, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0547" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 2.5, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0548" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 2.5, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0549" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 2.5, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0550" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 2.5, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0551" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 2.5, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0552" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 2.5, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0553" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 2.5, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0554" type="MeshInstance3D" parent="."]
+position = Vector3(24, 5.6, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0555" type="MeshInstance3D" parent="."]
+position = Vector3(24, 5.6, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0556" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 5.6, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0557" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 5.6, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0558" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 5.6, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0559" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 5.6, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0560" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 5.6, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0561" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 5.6, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0562" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 5.6, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0563" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 5.6, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0564" type="MeshInstance3D" parent="."]
+position = Vector3(24, 8.7, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0565" type="MeshInstance3D" parent="."]
+position = Vector3(24, 8.7, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0566" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 8.7, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0567" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 8.7, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0568" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 8.7, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0569" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 8.7, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0570" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 8.7, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0571" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 8.7, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0572" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 8.7, -2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0573" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 8.7, -15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0574" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 1.5, -2.8)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0575" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 12.9, -2.8)
+mesh = SubResource("CityTrim")
+material_override = SubResource("CityViolet")
+
+[node name="AL0576" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 4, -2.78)
+mesh = SubResource("CityBanner")
+material_override = SubResource("CityViolet")
+
+[node name="AL0577" type="MeshInstance3D" parent="."]
+position = Vector3(30, 10.5, 9)
+mesh = SubResource("CityMedium")
+material_override = SubResource("CitySlate")
+
+[node name="AL0578" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 2.5, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0579" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 2.5, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0580" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 2.5, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0581" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 2.5, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0582" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 2.5, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0583" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 2.5, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0584" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 2.5, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0585" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 2.5, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0586" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 2.5, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0587" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 2.5, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0588" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 5.6, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0589" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 5.6, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0590" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 5.6, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0591" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 5.6, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0592" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 5.6, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0593" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 5.6, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0594" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 5.6, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0595" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 5.6, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0596" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 5.6, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0597" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 5.6, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0598" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 8.7, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0599" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 8.7, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0600" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 8.7, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0601" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 8.7, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0602" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 8.7, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0603" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 8.7, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0604" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 8.7, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0605" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 8.7, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0606" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 8.7, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0607" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 8.7, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0608" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 11.8, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0609" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 11.8, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0610" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 11.8, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0611" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 11.8, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0612" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 11.8, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0613" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 11.8, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0614" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 11.8, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0615" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 11.8, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0616" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 11.8, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0617" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 11.8, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0618" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 14.9, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0619" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 14.9, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0620" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 14.9, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0621" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 14.9, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0622" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 14.9, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0623" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 14.9, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0624" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 14.9, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0625" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 14.9, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0626" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 14.9, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0627" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 14.9, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0628" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 18, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0629" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 18, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0630" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 18, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0631" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 18, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0632" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 18, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0633" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 18, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0634" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 18, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0635" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 18, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0636" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 18, 15.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0637" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 18, 2.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0638" type="MeshInstance3D" parent="."]
+position = Vector3(30, 1.5, 15.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0639" type="MeshInstance3D" parent="."]
+position = Vector3(30, 8.5, 15.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0640" type="MeshInstance3D" parent="."]
+position = Vector3(30, 15.5, 15.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0641" type="MeshInstance3D" parent="."]
+position = Vector3(30, 20.9, 15.2)
+mesh = SubResource("CityTrim")
+material_override = SubResource("CityNeon")
+
+[node name="AL0642" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 14, 27)
+mesh = SubResource("CityHigh")
+material_override = SubResource("CityDusk")
+
+[node name="AL0643" type="MeshInstance3D" parent="."]
+position = Vector3(24, 2.5, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0644" type="MeshInstance3D" parent="."]
+position = Vector3(24, 2.5, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0645" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 2.5, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0646" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 2.5, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0647" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 2.5, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0648" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 2.5, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0649" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 2.5, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0650" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 2.5, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0651" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 2.5, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0652" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 2.5, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0653" type="MeshInstance3D" parent="."]
+position = Vector3(24, 5.6, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0654" type="MeshInstance3D" parent="."]
+position = Vector3(24, 5.6, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0655" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 5.6, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0656" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 5.6, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0657" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 5.6, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0658" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 5.6, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0659" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 5.6, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0660" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 5.6, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0661" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 5.6, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0662" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 5.6, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0663" type="MeshInstance3D" parent="."]
+position = Vector3(24, 8.7, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0664" type="MeshInstance3D" parent="."]
+position = Vector3(24, 8.7, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0665" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 8.7, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0666" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 8.7, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0667" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 8.7, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0668" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 8.7, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0669" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 8.7, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0670" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 8.7, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0671" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 8.7, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0672" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 8.7, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0673" type="MeshInstance3D" parent="."]
+position = Vector3(24, 11.8, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0674" type="MeshInstance3D" parent="."]
+position = Vector3(24, 11.8, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0675" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 11.8, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0676" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 11.8, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0677" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 11.8, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0678" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 11.8, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0679" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 11.8, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0680" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 11.8, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0681" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 11.8, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0682" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 11.8, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0683" type="MeshInstance3D" parent="."]
+position = Vector3(24, 14.9, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0684" type="MeshInstance3D" parent="."]
+position = Vector3(24, 14.9, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0685" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 14.9, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0686" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 14.9, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0687" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 14.9, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0688" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 14.9, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0689" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 14.9, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0690" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 14.9, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0691" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 14.9, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0692" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 14.9, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0693" type="MeshInstance3D" parent="."]
+position = Vector3(24, 18, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0694" type="MeshInstance3D" parent="."]
+position = Vector3(24, 18, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0695" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 18, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0696" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 18, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0697" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 18, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0698" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 18, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0699" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 18, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0700" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 18, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0701" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 18, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0702" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 18, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0703" type="MeshInstance3D" parent="."]
+position = Vector3(24, 21.1, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0704" type="MeshInstance3D" parent="."]
+position = Vector3(24, 21.1, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0705" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 21.1, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0706" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 21.1, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0707" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 21.1, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0708" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 21.1, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0709" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 21.1, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0710" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 21.1, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0711" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 21.1, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0712" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 21.1, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0713" type="MeshInstance3D" parent="."]
+position = Vector3(24, 24.2, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0714" type="MeshInstance3D" parent="."]
+position = Vector3(24, 24.2, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0715" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 24.2, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0716" type="MeshInstance3D" parent="."]
+position = Vector3(26.2, 24.2, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0717" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 24.2, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0718" type="MeshInstance3D" parent="."]
+position = Vector3(28.4, 24.2, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0719" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 24.2, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0720" type="MeshInstance3D" parent="."]
+position = Vector3(30.6, 24.2, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0721" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 24.2, 33.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0722" type="MeshInstance3D" parent="."]
+position = Vector3(32.8, 24.2, 20.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0723" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 1.5, 33.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0724" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 8.5, 33.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0725" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 15.5, 33.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0726" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 22.5, 33.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0727" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 27.9, 33.2)
+mesh = SubResource("CityTrim")
+material_override = SubResource("CityViolet")
+
+[node name="AL0728" type="MeshInstance3D" parent="."]
+position = Vector3(28.5, 4, 33.22)
+mesh = SubResource("CityBanner")
+material_override = SubResource("CityViolet")
+
+[node name="AL0729" type="MeshInstance3D" parent="."]
+position = Vector3(30, 6.5, 45)
+mesh = SubResource("CityLow")
+material_override = SubResource("CitySlate")
+
+[node name="AL0730" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 2.5, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0731" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 2.5, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0732" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 2.5, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0733" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 2.5, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0734" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 2.5, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0735" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 2.5, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0736" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 2.5, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0737" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 2.5, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0738" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 2.5, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0739" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 2.5, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0740" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 5.6, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0741" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 5.6, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0742" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 5.6, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0743" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 5.6, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0744" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 5.6, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0745" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 5.6, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0746" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 5.6, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0747" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 5.6, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0748" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 5.6, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0749" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 5.6, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0750" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 8.7, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0751" type="MeshInstance3D" parent="."]
+position = Vector3(25.5, 8.7, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0752" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 8.7, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0753" type="MeshInstance3D" parent="."]
+position = Vector3(27.7, 8.7, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0754" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 8.7, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0755" type="MeshInstance3D" parent="."]
+position = Vector3(29.9, 8.7, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0756" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 8.7, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0757" type="MeshInstance3D" parent="."]
+position = Vector3(32.1, 8.7, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0758" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 8.7, 51.15)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityGlass")
+
+[node name="AL0759" type="MeshInstance3D" parent="."]
+position = Vector3(34.3, 8.7, 38.85)
+mesh = SubResource("CityWindow")
+material_override = SubResource("CityWarm")
+
+[node name="AL0760" type="MeshInstance3D" parent="."]
+position = Vector3(30, 1.5, 51.2)
+mesh = SubResource("CitySpandrel")
+material_override = SubResource("CitySteel")
+
+[node name="AL0761" type="MeshInstance3D" parent="."]
+position = Vector3(30, 12.9, 51.2)
+mesh = SubResource("CityTrim")
+material_override = SubResource("CityNeon")
+
+[node name="AL0762" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 3.5, -43)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0763" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 7, -43)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityWarm")
+
+[node name="AL0764" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 3.5, -31)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0765" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 7, -31)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityNeon")
+
+[node name="AL0766" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 3.5, -19)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0767" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 7, -19)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityWarm")
+
+[node name="AL0768" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 3.5, -7)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0769" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 7, -7)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityNeon")
+
+[node name="AL0770" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 3.5, 5)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0771" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 7, 5)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityWarm")
+
+[node name="AL0772" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 3.5, 17)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0773" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 7, 17)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityNeon")
+
+[node name="AL0774" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 3.5, 29)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0775" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 7, 29)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityWarm")
+
+[node name="AL0776" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 3.5, 41)
+mesh = SubResource("CityPole")
+material_override = SubResource("CitySteel")
+
+[node name="AL0777" type="MeshInstance3D" parent="."]
+position = Vector3(16.8, 7, 41)
+mesh = SubResource("CityLamp")
+material_override = SubResource("CityNeon")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 0.2, 10)
+collision_layer = 2
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Player"]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("PilotShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Player"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("PilotMesh")
+material_override = SubResource("PilotMaterial")
+
+[node name="SuitChestPlate" type="MeshInstance3D" parent="Player"]
+position = Vector3(0, 1.12, 0.1)
+mesh = SubResource("CityChest")
+material_override = SubResource("CitySteel")
+
+[node name="SuitHelmet" type="MeshInstance3D" parent="Player"]
+position = Vector3(0, 1.79, 0)
+mesh = SubResource("CityHelmet")
+material_override = SubResource("CityPanel")
+
+[node name="LeftArmor" type="MeshInstance3D" parent="Player"]
+position = Vector3(-0.48, 1.1, 0)
+mesh = SubResource("CityShoulder")
+material_override = SubResource("CityNeon")
+
+[node name="RightArmor" type="MeshInstance3D" parent="Player"]
+position = Vector3(0.48, 1.1, 0)
+mesh = SubResource("CityShoulder")
+material_override = SubResource("CityNeon")
+
+[node name="LeftBoot" type="MeshInstance3D" parent="Player"]
+position = Vector3(-0.21, 0.3, 0)
+mesh = SubResource("CityBoot")
+material_override = SubResource("CitySlate")
+
+[node name="RightBoot" type="MeshInstance3D" parent="Player"]
+position = Vector3(0.21, 0.3, 0)
+mesh = SubResource("CityBoot")
+material_override = SubResource("CitySlate")
+
+[node name="Boom" type="CameraBoom3D" parent="Player"]
+length = 6.0
+shoulder_offset = Vector2(0.45, 0.15)
+collision_mask = 1
+
+[node name="Camera" type="Camera3D" parent="Player/Boom"]
+current = true
+fov = 70.0
+
+[node name="Controller" type="ThirdPersonController3D" parent="Player"]
+boom = EntityPath("../Boom")
+walk_speed = 5.0
+sprint_scale = 1.7
+jump_speed = 7.0
+
+[node name="Input" type="DeviceSampler" parent="Player"]
+controller = EntityPath("../Controller")
+
+[node name="Signal1" type="Area3D" parent="."]
+position = Vector3(-7, 0.1, 4)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2")
+
+[node name="Shape" type="CollisionShape3D" parent="Signal1"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("SignalShape")
+
+[node name="Ring" type="MeshInstance3D" parent="Signal1"]
+mesh = SubResource("SignalRing")
+material_override = SubResource("SignalMaterial")
+
+[node name="Column" type="MeshInstance3D" parent="Signal1"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("SignalColumn")
+material_override = SubResource("SignalMaterial")
+
+[node name="Core" type="MeshInstance3D" parent="Signal1"]
+position = Vector3(0, 1.8, 0)
+mesh = SubResource("SignalCore")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Signal2" type="Area3D" parent="."]
+position = Vector3(7, 1.1, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2")
+
+[node name="Shape" type="CollisionShape3D" parent="Signal2"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("SignalShape")
+
+[node name="Ring" type="MeshInstance3D" parent="Signal2"]
+mesh = SubResource("SignalRing")
+material_override = SubResource("SignalMaterial")
+
+[node name="Column" type="MeshInstance3D" parent="Signal2"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("SignalColumn")
+material_override = SubResource("SignalMaterial")
+
+[node name="Core" type="MeshInstance3D" parent="Signal2"]
+position = Vector3(0, 1.8, 0)
+mesh = SubResource("SignalCore")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="Signal3" type="Area3D" parent="."]
+position = Vector3(0, 0.1, -10)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2")
+
+[node name="Shape" type="CollisionShape3D" parent="Signal3"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("SignalShape")
+
+[node name="Ring" type="MeshInstance3D" parent="Signal3"]
+mesh = SubResource("SignalRing")
+material_override = SubResource("SignalMaterial")
+
+[node name="Column" type="MeshInstance3D" parent="Signal3"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("SignalColumn")
+material_override = SubResource("SignalMaterial")
+
+[node name="Core" type="MeshInstance3D" parent="Signal3"]
+position = Vector3(0, 1.8, 0)
+mesh = SubResource("SignalCore")
+material_override = SubResource("SignalCoreMaterial")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+
+[node name="Header" type="ColorRect" parent="HUD"]
+offset_right = 960
+offset_bottom = 112
+color = Color(0.035, 0.045, 0.1, 0.98)
+mouse_filter = 2
+
+[node name="Brand" type="Label" parent="HUD"]
+offset_left = 30
+offset_top = 12
+offset_right = 480
+offset_bottom = 32
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+text = "U G N  /  STARTER MISSIONS"
+theme_override_colors/font_color = Color(0.49, 0.56, 0.75, 1)
+
+[node name="Title" type="Label" parent="HUD"]
+offset_left = 28
+offset_top = 34
+offset_right = 628
+offset_bottom = 76
+mouse_filter = 2
+theme_override_font_sizes/font_size = 29
+text = "AFTERLIGHT DISTRICT"
+theme_override_colors/font_color = Color(0.9, 0.94, 1, 1)
+
+[node name="Objective" type="Label" parent="HUD"]
+offset_left = 30
+offset_top = 80
+offset_right = 700
+offset_bottom = 105
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "Recover three city beacons and explore the illuminated skyline."
+theme_override_colors/font_color = Color(0.55, 0.8, 0.94, 1)
+
+[node name="Score" type="Label" parent="HUD"]
+offset_left = 736
+offset_top = 22
+offset_right = 956
+offset_bottom = 54
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+text = "SIGNALS  0 / 3"
+theme_override_colors/font_color = Color(0.4, 0.96, 0.85, 1)
+
+[node name="Restart" type="Button" parent="HUD"]
+offset_left = 738
+offset_top = 64
+offset_right = 842
+offset_bottom = 98
+text = "Restart [R]"
+focus_mode = 0
+
+[node name="Quit" type="Button" parent="HUD"]
+offset_left = 852
+offset_top = 64
+offset_right = 932
+offset_bottom = 98
+text = "Quit [Q]"
+focus_mode = 0
+
+[node name="Footer" type="ColorRect" parent="HUD"]
+offset_top = 592
+offset_right = 960
+offset_bottom = 640
+color = Color(0.035, 0.045, 0.1, 0.98)
+mouse_filter = 2
+
+[node name="Controls" type="Label" parent="HUD"]
+offset_left = 30
+offset_top = 605
+offset_right = 930
+offset_bottom = 635
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "WASD / ARROWS move   •   SPACE jump   •   SHIFT sprint   •   M mouse look   •   ESC release   •   R reset"
+theme_override_colors/font_color = Color(0.68, 0.74, 0.87, 1)
+
+[node name="WinPanel" type="ColorRect" parent="HUD"]
+visible = false
+offset_left = 170
+offset_top = 238
+offset_right = 790
+offset_bottom = 408
+color = Color(0.055, 0.09, 0.18, 0.97)
+mouse_filter = 2
+
+[node name="Complete" type="Label" parent="HUD/WinPanel"]
+offset_left = 34
+offset_top = 22
+offset_right = 594
+offset_bottom = 70
+mouse_filter = 2
+theme_override_font_sizes/font_size = 36
+text = "MISSION COMPLETE"
+theme_override_colors/font_color = Color(0.4, 0.96, 0.85, 1)
+
+[node name="Message" type="Label" parent="HUD/WinPanel"]
+offset_left = 36
+offset_top = 78
+offset_right = 586
+offset_bottom = 110
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+text = "Every signal recovered. The route is yours."
+
+[node name="Again" type="Label" parent="HUD/WinPanel"]
+offset_left = 36
+offset_top = 121
+offset_right = 596
+offset_bottom = 149
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "Press R to replay, or open the graphs and make it your own."
+theme_override_colors/font_color = Color(0.68, 0.74, 0.87, 1)
+
+[connection signal="body_entered" from="Signal1" to="Signal1" method="_on_body_entered"]
+[connection signal="body_entered" from="Signal2" to="Signal2" method="_on_body_entered"]
+[connection signal="body_entered" from="Signal3" to="Signal3" method="_on_body_entered"]
+[connection signal="pressed" from="HUD/Restart" to="." method="restart"]
+[connection signal="pressed" from="HUD/Quit" to="." method="quit_game"]

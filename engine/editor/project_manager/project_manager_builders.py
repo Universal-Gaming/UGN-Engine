@@ -35,6 +35,33 @@ UGN_STARTERS = {
             "validation.ograph",
         ),
     ),
+    "neon_district": (
+        "neon-district",
+        (
+            "project.orblit",
+            "main.oscn",
+            "player.ograph",
+            "game.ograph",
+            "signal.ograph",
+            "export_presets.cfg",
+            "README.md",
+            "validation.oscn",
+            "validation.ograph",
+        ),
+    ),
+    "afterlight_district": (
+        "afterlight-district",
+        (
+            "project.orblit",
+            "main.oscn",
+            "game.ograph",
+            "signal.ograph",
+            "export_presets.cfg",
+            "README.md",
+            "validation.oscn",
+            "validation.ograph",
+        ),
+    ),
 }
 UGN_STARTER_SOURCES = [
     f"#samples/ugn-starters/{folder}/{name}" for folder, names in UGN_STARTERS.values() for name in names
