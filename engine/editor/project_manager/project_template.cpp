@@ -286,14 +286,38 @@ Error apply_starter(const UgnStarterTemplates::Entry &p_starter, const String &p
 	ERR_FAIL_COND_V_MSG(directory->file_exists("project.orblit") || directory->dir_exists("project.orblit") || directory->is_link(destination.path_join("project.orblit")), ERR_ALREADY_EXISTS, "The destination already contains project.orblit.");
 	for (int i = 0; i < p_starter.file_count; i++) {
 		const String name = p_starter.files[i].name;
+		// Nested assets must never traverse an existing directory link. This is
+		// checked for the entire inventory before creating any file or folder.
+		const PackedStringArray parts = name.split("/");
+		String parent;
+		for (int part = 0; part + 1 < parts.size(); part++) {
+			parent = parent.path_join(parts[part]);
+			ERR_FAIL_COND_V_MSG(directory->file_exists(parent) || directory->is_link(destination.path_join(parent)), ERR_ALREADY_EXISTS, vformat("The starter project cannot use an existing file or linked directory: %s", parent));
+		}
 		ERR_FAIL_COND_V_MSG(directory->file_exists(name) || directory->dir_exists(name) || directory->is_link(destination.path_join(name)), ERR_ALREADY_EXISTS, vformat("The starter project would replace an existing file: %s", name));
 	}
 
 	Vector<String> created_files;
+	Vector<String> created_directories;
 	for (int i = 0; i < p_starter.file_count; i++) {
 		const UgnStarterTemplates::File &resource = p_starter.files[i];
 		const String path = p_dir.path_join(resource.name);
-		Ref<FileAccess> file = FileAccess::open(path, FileAccess::WRITE, &err);
+		String parent = p_dir;
+		const PackedStringArray parts = String(resource.name).split("/");
+		for (int part = 0; part + 1 < parts.size(); part++) {
+			parent = parent.path_join(parts[part]);
+			if (!DirAccess::dir_exists_absolute(parent)) {
+				err = DirAccess::make_dir_absolute(parent);
+				if (err != OK) {
+					break;
+				}
+				created_directories.push_back(parent);
+			}
+		}
+		Ref<FileAccess> file;
+		if (err == OK) {
+			file = FileAccess::open(path, FileAccess::WRITE, &err);
+		}
 		if (file.is_valid()) {
 			created_files.push_back(path);
 			const bool stored = file->store_buffer(resource.data, resource.size);
@@ -319,6 +343,12 @@ Error apply_starter(const UgnStarterTemplates::Entry &p_starter, const String &p
 				const Error cleanup_error = DirAccess::remove_absolute(created);
 				if (cleanup_error != OK) {
 					ERR_PRINT(vformat("Could not remove an incomplete starter file: %s", created));
+				}
+			}
+			for (int dir = created_directories.size() - 1; dir >= 0; dir--) {
+				const Error cleanup_error = DirAccess::remove_absolute(created_directories[dir]);
+				if (cleanup_error != OK) {
+					ERR_PRINT(vformat("Could not remove an incomplete starter directory: %s", created_directories[dir]));
 				}
 			}
 			ERR_FAIL_V_MSG(err, vformat("Could not write starter project file: %s", path));
@@ -353,6 +383,7 @@ const Recipe *get_recipes(int &r_count) {
 		{ { ProjectTemplates::ORBITAL_COURSE_ID, TTRC("Orbital Course — Simple 3D"), TTRC("Simple 3D learning project: camera, movement, jumping, and beacons."), "3D", ProjectTemplates::TONE_ACCENT }, nullptr, nullptr, &UgnStarterTemplates::orbital_course },
 		{ { ProjectTemplates::NEON_DISTRICT_ID, TTRC("Neon District — Advanced 2D (Preview)"), TTRC("Editable neon-city 2D showcase with playable objectives; art in progress."), "2D", ProjectTemplates::TONE_INFO }, nullptr, nullptr, &UgnStarterTemplates::neon_district },
 		{ { ProjectTemplates::AFTERLIGHT_DISTRICT_ID, TTRC("Afterlight District — Advanced 3D (Preview)"), TTRC("Editable city-block 3D showcase with playable objectives; art in progress."), "3D", ProjectTemplates::TONE_ACCENT }, nullptr, nullptr, &UgnStarterTemplates::afterlight_district },
+		{ { ProjectTemplates::EXPLORE_CITY_ID, TTRC("Explore City — Free Roam (High-End 3D)"), TTRC("Editable native city with walking, driving, cycling, flight and an interactive map. Visual acceptance pending."), "3D", ProjectTemplates::TONE_ACCENT }, nullptr, nullptr, &UgnStarterTemplates::explore_city },
 	};
 	r_count = sizeof(recipes) / sizeof(recipes[0]);
 	return recipes;

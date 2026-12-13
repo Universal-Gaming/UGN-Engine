@@ -6,6 +6,10 @@ on:
     paths:
       - '.github/workflows/ugn-android-preview.yml'
       - 'dist/ugn-android-preview-version.txt'
+      - 'samples/ugn-starters/**'
+      - 'engine/editor/project_manager/**'
+      - 'engine/editor/editor_node.cpp'
+      - 'engine/modules/world/controllers/**'
       - 'engine/platform/android/java/editor/build.gradle'
       - 'engine/platform/android/java/editor/src/main/**'
       - 'engine/platform/android/java/lib/src/main/res/values/strings.xml'
@@ -14,25 +18,35 @@ on:
     paths:
       - '.github/workflows/ugn-android-preview.yml'
       - 'dist/ugn-android-preview-version.txt'
+      - 'samples/ugn-starters/**'
+      - 'engine/editor/project_manager/**'
+      - 'engine/editor/editor_node.cpp'
+      - 'engine/modules/world/controllers/**'
       - 'engine/platform/android/java/editor/build.gradle'
       - 'engine/platform/android/java/editor/src/main/**'
       - 'engine/platform/android/java/lib/src/main/res/values/strings.xml'
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified prerelease from main after physical-device review
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
 
 concurrency:
   group: ugn-android-editor-preview-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   preview:
     name: Build and verify UGN-branded Android arm64 editor
     runs-on: ubuntu-26.04
     timeout-minutes: 120
-    permissions:
-      contents: write
+    outputs:
+      should-publish: ${{ steps.existing.outputs.published == 'false' }}
     env:
       SCONS_FLAGS: dev_mode=yes module_text_system_fallback_enabled=yes arch=arm64 production=yes
       GH_TOKEN: ${{ github.token }}
@@ -43,6 +57,9 @@ jobs:
         with:
           submodules: recursive
           persist-credentials: false
+
+      - name: Verify deterministic native city resources
+        run: python samples/ugn-starters/generate_explore_city.py --check
 
       - name: Resolve preview version
         id: version
@@ -56,7 +73,7 @@ jobs:
 
       - name: Check for an existing published preview
         id: existing
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
         shell: bash
         env:
           RELEASE_TAG: ${{ steps.version.outputs.tag }}
@@ -154,6 +171,17 @@ jobs:
           grep -F "package: name='us.universalgaming.ugnengine.editor.debug'" out/ugn-android-preview/android-badging.txt
           grep -F "application-label:'UGN Engine (debug)'" out/ugn-android-preview/android-badging.txt
           unzip -Z1 "$dest" | grep -Fx 'lib/arm64-v8a/liborblit_android.so'
+          python - "$dest" <<'PY'
+          import sys
+          import zipfile
+
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              library = archive.read("lib/arm64-v8a/liborblit_android.so")
+          for marker in (b"ExploreCityController3D", b"ExploreCityLayout", b"ExploreCityMap", b"explore_city", b"city/layout.ores"):
+              if marker not in library:
+                  raise SystemExit(f"Android editor is missing the native city template marker: {marker!r}")
+          print("Native city classes and embedded template inventory are present; device gameplay remains unverified.")
+          PY
           (cd out/ugn-android-preview && sha256sum "$(basename "$dest")" > SHA256SUMS-android.txt)
           printf '%s\n' \
             "# UGN Engine ${PREVIEW_VERSION} — Android arm64 editor preview" \
@@ -176,17 +204,42 @@ jobs:
           compression-level: 0
           retention-days: 30
 
-      - name: Publish Android Preview 5 after verification
-        if: github.event_name != 'pull_request' && steps.existing.outputs.published != 'true'
+  publish:
+    name: Publish the verified Android prerelease from main
+    needs: preview
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish)) && needs.preview.outputs.should-publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download the verified APK and audit files
+        uses: actions/download-artifact@v4
+        with:
+          name: ugn-android-editor-preview-${{ github.run_id }}
+          path: preview
+
+      - name: Verify checksums and create a new prerelease without replacing assets
         shell: bash
-        env:
-          RELEASE_TAG: ${{ steps.version.outputs.tag }}
         run: |
           set -euo pipefail
-          gh release create "$RELEASE_TAG" \
-            out/ugn-android-preview/*.apk \
-            out/ugn-android-preview/SHA256SUMS-android.txt \
+          cd preview
+          sha256sum --check SHA256SUMS-android.txt
+          apk=(UGN-Engine-*-android-arm64-editor-debug.apk)
+          test "${#apk[@]}" -eq 1
+          version="${apk[0]#UGN-Engine-}"
+          version="${version%-android-arm64-editor-debug.apk}"
+          tag="ugn-android-v$version"
+          if gh release view "$tag" >/dev/null 2>&1 || gh api "repos/$GH_REPO/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "Tag or release already exists; refusing to replace it."
+            exit 1
+          fi
+          gh release create "$tag" \
+            "${apk[0]}" SHA256SUMS-android.txt \
             --target "$GITHUB_SHA" \
-            --title "UGN Engine Android ${RELEASE_TAG#ugn-android-v} — experimental arm64 editor APK" \
-            --notes-file out/ugn-android-preview/release-notes.md \
+            --title "UGN Engine Android $version — experimental arm64 editor APK" \
+            --notes-file release-notes.md \
             --prerelease --latest=false

@@ -1,0 +1,614 @@
+[orb_scene load_steps=58 format=3]
+
+[ext_resource type="ExploreCityLayout" path="res://city/layout.ores" id="Layout"]
+
+[ext_resource type="Mesh" path="res://assets/meshes/car_body.obj" id="Mesh_car_body"]
+
+[ext_resource type="Mesh" path="res://assets/meshes/bicycle_frame.obj" id="Mesh_bicycle_frame"]
+
+[ext_resource type="Mesh" path="res://assets/meshes/helicopter_body.obj" id="Mesh_helicopter_body"]
+
+[sub_resource type="CapsuleShape3D" id="ActorHull"]
+radius = 0.35
+height = 1.9
+
+[sub_resource type="StandardMaterial3D" id="VisitorJacket"]
+albedo_color = Color(0.07, 0.15, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="VisitorTrousers"]
+albedo_color = Color(0.045, 0.06, 0.075, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="VisitorSkin"]
+albedo_color = Color(0.48, 0.3, 0.19, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="VisitorHair"]
+albedo_color = Color(0.035, 0.025, 0.02, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="VisitorBoot"]
+albedo_color = Color(0.02, 0.024, 0.027, 1)
+roughness = 0.9
+
+[sub_resource type="CapsuleMesh" id="VisitorPart6"]
+radius = 0.24
+height = 0.7
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorJacket")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart7"]
+radius = 0.21
+height = 0.33
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorTrousers")
+
+[sub_resource type="SphereMesh" id="Head8"]
+radius = 0.17
+height = 0.34
+radial_segments = 16
+rings = 8
+material = SubResource("VisitorSkin")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart9"]
+radius = 0.175
+height = 0.35
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorHair")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart10"]
+radius = 0.095
+height = 0.72
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorTrousers")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart11"]
+radius = 0.095
+height = 0.34
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorBoot")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart12"]
+radius = 0.075
+height = 0.52
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorJacket")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart13"]
+radius = 0.07
+height = 0.17
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorSkin")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart14"]
+radius = 0.095
+height = 0.72
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorTrousers")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart15"]
+radius = 0.095
+height = 0.34
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorBoot")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart16"]
+radius = 0.075
+height = 0.52
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorJacket")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart17"]
+radius = 0.07
+height = 0.17
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorSkin")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart18"]
+radius = 0.24
+height = 0.7
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorJacket")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart19"]
+radius = 0.21
+height = 0.33
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorTrousers")
+
+[sub_resource type="SphereMesh" id="Head20"]
+radius = 0.17
+height = 0.34
+radial_segments = 16
+rings = 8
+material = SubResource("VisitorSkin")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart21"]
+radius = 0.175
+height = 0.35
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorHair")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart22"]
+radius = 0.095
+height = 0.72
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorTrousers")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart23"]
+radius = 0.095
+height = 0.34
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorBoot")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart24"]
+radius = 0.075
+height = 0.52
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorJacket")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart25"]
+radius = 0.07
+height = 0.17
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorSkin")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart26"]
+radius = 0.095
+height = 0.72
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorTrousers")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart27"]
+radius = 0.095
+height = 0.34
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorBoot")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart28"]
+radius = 0.075
+height = 0.52
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorJacket")
+
+[sub_resource type="CapsuleMesh" id="VisitorPart29"]
+radius = 0.07
+height = 0.17
+radial_segments = 20
+rings = 6
+material = SubResource("VisitorSkin")
+
+[sub_resource type="StandardMaterial3D" id="Material_dark"]
+albedo_color = Color(0.025, 0.03, 0.035, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Blade0Mesh30"]
+size = Vector3(7.8, 0.06, 0.18)
+material = SubResource("Material_dark")
+
+[sub_resource type="BoxMesh" id="Blade1Mesh32"]
+size = Vector3(0.18, 0.06, 7.8)
+material = SubResource("Material_dark")
+
+[sub_resource type="CylinderMesh" id="CarVisualFrontLeftWheelTire"]
+top_radius = 0.36
+bottom_radius = 0.36
+height = 0.22
+radial_segments = 20
+rings = 1
+material = SubResource("Material_dark")
+
+[sub_resource type="CylinderMesh" id="CarVisualFrontRightWheelTire"]
+top_radius = 0.36
+bottom_radius = 0.36
+height = 0.22
+radial_segments = 20
+rings = 1
+material = SubResource("Material_dark")
+
+[sub_resource type="CylinderMesh" id="CarVisualRearLeftWheelTire"]
+top_radius = 0.36
+bottom_radius = 0.36
+height = 0.22
+radial_segments = 20
+rings = 1
+material = SubResource("Material_dark")
+
+[sub_resource type="CylinderMesh" id="CarVisualRearRightWheelTire"]
+top_radius = 0.36
+bottom_radius = 0.36
+height = 0.22
+radial_segments = 20
+rings = 1
+material = SubResource("Material_dark")
+
+[sub_resource type="TorusMesh" id="BicycleVisualFrontWheelTire"]
+inner_radius = 0.31
+outer_radius = 0.35
+rings = 24
+ring_segments = 8
+material = SubResource("Material_dark")
+
+[sub_resource type="StandardMaterial3D" id="Material_white"]
+albedo_color = Color(0.9, 0.87, 0.76, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Spoke0Mesh38"]
+size = Vector3(0.015, 0.66, 0.012)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Spoke1Mesh40"]
+size = Vector3(0.015, 0.66, 0.012)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Spoke2Mesh41"]
+size = Vector3(0.015, 0.66, 0.012)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Spoke3Mesh42"]
+size = Vector3(0.015, 0.66, 0.012)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Spoke4Mesh43"]
+size = Vector3(0.015, 0.66, 0.012)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Spoke5Mesh44"]
+size = Vector3(0.015, 0.66, 0.012)
+material = SubResource("Material_white")
+
+[sub_resource type="TorusMesh" id="BicycleVisualRearWheelTire"]
+inner_radius = 0.31
+outer_radius = 0.35
+rings = 24
+ring_segments = 8
+material = SubResource("Material_dark")
+
+[sub_resource type="BoxMesh" id="Spoke0Mesh46"]
+size = Vector3(0.015, 0.66, 0.012)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Spoke1Mesh47"]
+size = Vector3(0.015, 0.66, 0.012)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Spoke2Mesh48"]
+size = Vector3(0.015, 0.66, 0.012)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Spoke3Mesh49"]
+size = Vector3(0.015, 0.66, 0.012)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Spoke4Mesh50"]
+size = Vector3(0.015, 0.66, 0.012)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Spoke5Mesh51"]
+size = Vector3(0.015, 0.66, 0.012)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrankMesh52"]
+size = Vector3(0.34, 0.04, 0.04)
+material = SubResource("Material_dark")
+
+[node name="Player" type="ExploreCityController3D"]
+layout = ExtResource("Layout")
+collision_layer = 4
+collision_mask = 3
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.95, 0)
+shape = SubResource("ActorHull")
+
+[node name="Camera" type="Camera3D" parent="."]
+top_level = true
+current = true
+position = Vector3(0, 3.2, 6)
+rotation = Vector3(-0.22, 0, 0)
+fov = 68.0
+far = 420.0
+
+[node name="WalkVisual" type="Entity3D" parent="."]
+visible = true
+
+[node name="CarVisual" type="Entity3D" parent="."]
+visible = false
+
+[node name="BicycleVisual" type="Entity3D" parent="."]
+visible = false
+
+[node name="HelicopterVisual" type="Entity3D" parent="."]
+visible = false
+
+[node name="Torso" type="MeshInstance3D" parent="WalkVisual"]
+mesh = SubResource("VisitorPart6")
+position = Vector3(0, 1.17, 0)
+scale = Vector3(1, 1, 0.68)
+
+[node name="Pelvis" type="MeshInstance3D" parent="WalkVisual"]
+mesh = SubResource("VisitorPart7")
+position = Vector3(0, 0.86, 0)
+scale = Vector3(1, 1, 0.7)
+
+[node name="Head" type="MeshInstance3D" parent="WalkVisual"]
+position = Vector3(0, 1.65, 0)
+mesh = SubResource("Head8")
+
+[node name="Hair" type="MeshInstance3D" parent="WalkVisual"]
+mesh = SubResource("VisitorPart9")
+position = Vector3(0, 1.73, 0.025)
+scale = Vector3(1, 0.65, 1)
+
+[node name="LeftLeg" type="Entity3D" parent="WalkVisual"]
+position = Vector3(-0.15, 0.85, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="WalkVisual/LeftLeg"]
+mesh = SubResource("VisitorPart10")
+position = Vector3(0, -0.36, 0)
+
+[node name="Shoe" type="MeshInstance3D" parent="WalkVisual/LeftLeg"]
+mesh = SubResource("VisitorPart11")
+position = Vector3(0, -0.75, -0.065)
+rotation = Vector3(1.5707963267948966, 0, 0)
+scale = Vector3(1, 0.95, 0.7)
+
+[node name="LeftArm" type="Entity3D" parent="WalkVisual"]
+position = Vector3(-0.285, 1.4, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="WalkVisual/LeftArm"]
+mesh = SubResource("VisitorPart12")
+position = Vector3(0, -0.22, 0)
+
+[node name="Hand" type="MeshInstance3D" parent="WalkVisual/LeftArm"]
+mesh = SubResource("VisitorPart13")
+position = Vector3(0, -0.49, 0)
+
+[node name="RightLeg" type="Entity3D" parent="WalkVisual"]
+position = Vector3(0.15, 0.85, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="WalkVisual/RightLeg"]
+mesh = SubResource("VisitorPart14")
+position = Vector3(0, -0.36, 0)
+
+[node name="Shoe" type="MeshInstance3D" parent="WalkVisual/RightLeg"]
+mesh = SubResource("VisitorPart15")
+position = Vector3(0, -0.75, -0.065)
+rotation = Vector3(1.5707963267948966, 0, 0)
+scale = Vector3(1, 0.95, 0.7)
+
+[node name="RightArm" type="Entity3D" parent="WalkVisual"]
+position = Vector3(0.285, 1.4, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="WalkVisual/RightArm"]
+mesh = SubResource("VisitorPart16")
+position = Vector3(0, -0.22, 0)
+
+[node name="Hand" type="MeshInstance3D" parent="WalkVisual/RightArm"]
+mesh = SubResource("VisitorPart17")
+position = Vector3(0, -0.49, 0)
+
+[node name="Rider" type="Entity3D" parent="BicycleVisual"]
+position = Vector3(0, 0.2, 0.12)
+rotation = Vector3(-0.3, 0, 0)
+
+[node name="Torso" type="MeshInstance3D" parent="BicycleVisual/Rider"]
+mesh = SubResource("VisitorPart18")
+position = Vector3(0, 1.17, 0)
+scale = Vector3(1, 1, 0.68)
+
+[node name="Pelvis" type="MeshInstance3D" parent="BicycleVisual/Rider"]
+mesh = SubResource("VisitorPart19")
+position = Vector3(0, 0.86, 0)
+scale = Vector3(1, 1, 0.7)
+
+[node name="Head" type="MeshInstance3D" parent="BicycleVisual/Rider"]
+position = Vector3(0, 1.65, 0)
+mesh = SubResource("Head20")
+
+[node name="Hair" type="MeshInstance3D" parent="BicycleVisual/Rider"]
+mesh = SubResource("VisitorPart21")
+position = Vector3(0, 1.73, 0.025)
+scale = Vector3(1, 0.65, 1)
+
+[node name="LeftLeg" type="Entity3D" parent="BicycleVisual/Rider"]
+position = Vector3(-0.15, 0.85, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="BicycleVisual/Rider/LeftLeg"]
+mesh = SubResource("VisitorPart22")
+position = Vector3(0, -0.36, 0)
+
+[node name="Shoe" type="MeshInstance3D" parent="BicycleVisual/Rider/LeftLeg"]
+mesh = SubResource("VisitorPart23")
+position = Vector3(0, -0.75, -0.065)
+rotation = Vector3(1.5707963267948966, 0, 0)
+scale = Vector3(1, 0.95, 0.7)
+
+[node name="LeftArm" type="Entity3D" parent="BicycleVisual/Rider"]
+position = Vector3(-0.285, 1.4, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="BicycleVisual/Rider/LeftArm"]
+mesh = SubResource("VisitorPart24")
+position = Vector3(0, -0.22, 0)
+
+[node name="Hand" type="MeshInstance3D" parent="BicycleVisual/Rider/LeftArm"]
+mesh = SubResource("VisitorPart25")
+position = Vector3(0, -0.49, 0)
+
+[node name="RightLeg" type="Entity3D" parent="BicycleVisual/Rider"]
+position = Vector3(0.15, 0.85, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="BicycleVisual/Rider/RightLeg"]
+mesh = SubResource("VisitorPart26")
+position = Vector3(0, -0.36, 0)
+
+[node name="Shoe" type="MeshInstance3D" parent="BicycleVisual/Rider/RightLeg"]
+mesh = SubResource("VisitorPart27")
+position = Vector3(0, -0.75, -0.065)
+rotation = Vector3(1.5707963267948966, 0, 0)
+scale = Vector3(1, 0.95, 0.7)
+
+[node name="RightArm" type="Entity3D" parent="BicycleVisual/Rider"]
+position = Vector3(0.285, 1.4, 0)
+
+[node name="Limb" type="MeshInstance3D" parent="BicycleVisual/Rider/RightArm"]
+mesh = SubResource("VisitorPart28")
+position = Vector3(0, -0.22, 0)
+
+[node name="Hand" type="MeshInstance3D" parent="BicycleVisual/Rider/RightArm"]
+mesh = SubResource("VisitorPart29")
+position = Vector3(0, -0.49, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CarVisual"]
+mesh = ExtResource("Mesh_car_body")
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BicycleVisual"]
+mesh = ExtResource("Mesh_bicycle_frame")
+position = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="HelicopterVisual"]
+mesh = ExtResource("Mesh_helicopter_body")
+position = Vector3(0, 0, 0)
+
+[node name="Rotor" type="Entity3D" parent="HelicopterVisual"]
+position = Vector3(0, 3.05, 0)
+
+[node name="Blade0" type="MeshInstance3D" parent="HelicopterVisual/Rotor"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Blade0Mesh30")
+
+[node name="Blade1" type="MeshInstance3D" parent="HelicopterVisual/Rotor"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Blade1Mesh32")
+
+[node name="FrontLeftWheel" type="Entity3D" parent="CarVisual"]
+position = Vector3(-0.95, 0.36, -1.22)
+
+[node name="Tire" type="MeshInstance3D" parent="CarVisual/FrontLeftWheel"]
+mesh = SubResource("CarVisualFrontLeftWheelTire")
+rotation = Vector3(0, 0, 1.5707963267948966)
+
+[node name="FrontRightWheel" type="Entity3D" parent="CarVisual"]
+position = Vector3(0.95, 0.36, -1.22)
+
+[node name="Tire" type="MeshInstance3D" parent="CarVisual/FrontRightWheel"]
+mesh = SubResource("CarVisualFrontRightWheelTire")
+rotation = Vector3(0, 0, 1.5707963267948966)
+
+[node name="RearLeftWheel" type="Entity3D" parent="CarVisual"]
+position = Vector3(-0.95, 0.36, 1.22)
+
+[node name="Tire" type="MeshInstance3D" parent="CarVisual/RearLeftWheel"]
+mesh = SubResource("CarVisualRearLeftWheelTire")
+rotation = Vector3(0, 0, 1.5707963267948966)
+
+[node name="RearRightWheel" type="Entity3D" parent="CarVisual"]
+position = Vector3(0.95, 0.36, 1.22)
+
+[node name="Tire" type="MeshInstance3D" parent="CarVisual/RearRightWheel"]
+mesh = SubResource("CarVisualRearRightWheelTire")
+rotation = Vector3(0, 0, 1.5707963267948966)
+
+[node name="FrontWheel" type="Entity3D" parent="BicycleVisual"]
+position = Vector3(0, 0.35, -0.7)
+
+[node name="Tire" type="MeshInstance3D" parent="BicycleVisual/FrontWheel"]
+mesh = SubResource("BicycleVisualFrontWheelTire")
+rotation = Vector3(0, 0, 1.5707963267948966)
+
+[node name="Spoke0" type="MeshInstance3D" parent="BicycleVisual/FrontWheel"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Spoke0Mesh38")
+rotation = Vector3(0.0, 0, 0)
+
+[node name="Spoke1" type="MeshInstance3D" parent="BicycleVisual/FrontWheel"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Spoke1Mesh40")
+rotation = Vector3(0.5235987755982988, 0, 0)
+
+[node name="Spoke2" type="MeshInstance3D" parent="BicycleVisual/FrontWheel"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Spoke2Mesh41")
+rotation = Vector3(1.0471975511965976, 0, 0)
+
+[node name="Spoke3" type="MeshInstance3D" parent="BicycleVisual/FrontWheel"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Spoke3Mesh42")
+rotation = Vector3(1.5707963267948966, 0, 0)
+
+[node name="Spoke4" type="MeshInstance3D" parent="BicycleVisual/FrontWheel"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Spoke4Mesh43")
+rotation = Vector3(2.0943951023931953, 0, 0)
+
+[node name="Spoke5" type="MeshInstance3D" parent="BicycleVisual/FrontWheel"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Spoke5Mesh44")
+rotation = Vector3(2.6179938779914944, 0, 0)
+
+[node name="RearWheel" type="Entity3D" parent="BicycleVisual"]
+position = Vector3(0, 0.35, 0.7)
+
+[node name="Tire" type="MeshInstance3D" parent="BicycleVisual/RearWheel"]
+mesh = SubResource("BicycleVisualRearWheelTire")
+rotation = Vector3(0, 0, 1.5707963267948966)
+
+[node name="Spoke0" type="MeshInstance3D" parent="BicycleVisual/RearWheel"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Spoke0Mesh46")
+rotation = Vector3(0.0, 0, 0)
+
+[node name="Spoke1" type="MeshInstance3D" parent="BicycleVisual/RearWheel"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Spoke1Mesh47")
+rotation = Vector3(0.5235987755982988, 0, 0)
+
+[node name="Spoke2" type="MeshInstance3D" parent="BicycleVisual/RearWheel"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Spoke2Mesh48")
+rotation = Vector3(1.0471975511965976, 0, 0)
+
+[node name="Spoke3" type="MeshInstance3D" parent="BicycleVisual/RearWheel"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Spoke3Mesh49")
+rotation = Vector3(1.5707963267948966, 0, 0)
+
+[node name="Spoke4" type="MeshInstance3D" parent="BicycleVisual/RearWheel"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Spoke4Mesh50")
+rotation = Vector3(2.0943951023931953, 0, 0)
+
+[node name="Spoke5" type="MeshInstance3D" parent="BicycleVisual/RearWheel"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Spoke5Mesh51")
+rotation = Vector3(2.6179938779914944, 0, 0)
+
+[node name="Pedals" type="Entity3D" parent="BicycleVisual"]
+position = Vector3(0, 0.4, 0.1)
+
+[node name="Crank" type="MeshInstance3D" parent="BicycleVisual/Pedals"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("CrankMesh52")

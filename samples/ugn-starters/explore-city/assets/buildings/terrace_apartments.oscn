@@ -1,0 +1,21 @@
+[orb_scene load_steps=3 format=3]
+
+[ext_resource type="Mesh" path="res://assets/meshes/terrace_apartments.obj" id="Mesh_terrace_apartments"]
+
+[sub_resource type="BoxShape3D" id="Hull"]
+size = Vector3(22, 27, 22)
+
+[node name="TerraceApartments" type="Entity3D"]
+
+
+[node name="Facade" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Mesh_terrace_apartments")
+position = Vector3(0, 0, 0)
+
+[node name="Structure" type="StaticBody3D" parent="."]
+position = Vector3(0, 13.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Structure"]
+shape = SubResource("Hull")

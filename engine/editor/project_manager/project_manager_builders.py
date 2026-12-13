@@ -1,5 +1,6 @@
 """Functions used to generate source files during build time"""
 
+import re
 from pathlib import Path
 
 import methods
@@ -8,6 +9,56 @@ import methods
 # Keeping an explicit inventory also prevents caches or local build output from
 # becoming part of a new project.
 UGN_STARTERS = {
+    "explore_city": (
+        "explore-city",
+        (
+            "project.orblit",
+            "main.oscn",
+            "game.ograph",
+            "export_presets.cfg",
+            "README.md",
+            "ATTRIBUTION.md",
+            "actors/parked_car.oscn",
+            "actors/player.oscn",
+            "assets/buildings/civic_gallery.oscn",
+            "assets/buildings/copper_lofts.oscn",
+            "assets/buildings/glass_office.oscn",
+            "assets/buildings/limestone_arcade.oscn",
+            "assets/buildings/market_hall.oscn",
+            "assets/buildings/terrace_apartments.oscn",
+            "assets/meshes/bench.obj",
+            "assets/meshes/bicycle_frame.obj",
+            "assets/meshes/bus_shelter.obj",
+            "assets/meshes/car_body.obj",
+            "assets/meshes/city.mtl",
+            "assets/meshes/civic_gallery.obj",
+            "assets/meshes/copper_lofts.obj",
+            "assets/meshes/glass_office.obj",
+            "assets/meshes/helicopter_body.obj",
+            "assets/meshes/limestone_arcade.obj",
+            "assets/meshes/market_hall.obj",
+            "assets/meshes/streetlight.obj",
+            "assets/meshes/street_tree.obj",
+            "assets/meshes/terrace_apartments.obj",
+            "assets/meshes/traffic_signal.obj",
+            "assets/meshes/trash_can.obj",
+            "assets/textures/asphalt.svg",
+            "assets/textures/brick.svg",
+            "assets/textures/concrete.svg",
+            "assets/textures/concrete_normal.svg",
+            "assets/textures/paving.svg",
+            "assets/textures/roughness.svg",
+            "city/civic.oscn",
+            "city/commercial.oscn",
+            "city/layout.json",
+            "city/layout.ores",
+            "city/park.oscn",
+            "city/residential.oscn",
+            "city/world.oscn",
+            "tools/generate_city.py",
+            "tools/generate_starters.py",
+        ),
+    ),
     "cosmic_collector": (
         "cosmic-collector",
         (
@@ -71,9 +122,11 @@ UGN_STARTER_SOURCES = [
 def make_ugn_starter_templates(target, source, env):
     """Embed complete, editable starter projects without a runtime file lookup."""
     buffers = {}
+    starter_root = Path(__file__).resolve().parents[3] / "samples" / "ugn-starters"
     for src in source:
         path = Path(str(src))
-        key = (path.parent.name, path.name)
+        relative = path.resolve().relative_to(starter_root)
+        key = (relative.parts[0], relative.relative_to(relative.parts[0]).as_posix())
         if key in buffers:
             raise ValueError(f"Duplicate starter resource: {path}")
         buffer = methods.get_buffer(str(path))
@@ -83,6 +136,9 @@ def make_ugn_starter_templates(target, source, env):
         buffers[key] = buffer
 
     expected = {(folder, name) for folder, names in UGN_STARTERS.values() for name in names}
+    for folder, name in expected:
+        if Path(name).is_absolute() or ".." in Path(name).parts or "\\" in name:
+            raise ValueError(f"Unsafe starter resource path: {folder}/{name}")
     if buffers.keys() != expected:
         raise ValueError("Starter resource inventory does not match UGN_STARTERS")
 
@@ -107,7 +163,9 @@ struct Entry {
         for template_id, (folder, names) in UGN_STARTERS.items():
             symbols = {}
             for name in names:
-                symbol = f"{template_id}_{name.replace('.', '_')}"
+                symbol = f"{template_id}_{re.sub(r'[^a-zA-Z0-9_]', '_', name)}"
+                if symbol in symbols.values():
+                    raise ValueError(f"Duplicate starter resource symbol: {folder}/{name}")
                 symbols[name] = symbol
                 buffer = buffers[(folder, name)]
                 file.write(f"""\

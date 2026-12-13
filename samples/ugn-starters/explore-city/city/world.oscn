@@ -1,0 +1,4624 @@
+[orb_scene load_steps=558 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/asphalt.svg" id="Texture_asphalt"]
+
+[ext_resource type="Mesh" path="res://assets/meshes/traffic_signal.obj" id="Mesh_traffic_signal"]
+
+[ext_resource type="Prefab" path="res://city/park.oscn" id="park"]
+
+[ext_resource type="Prefab" path="res://city/commercial.oscn" id="commercial"]
+
+[ext_resource type="Prefab" path="res://city/residential.oscn" id="residential"]
+
+[ext_resource type="Prefab" path="res://city/civic.oscn" id="civic"]
+
+[sub_resource type="StandardMaterial3D" id="Material_asphalt"]
+albedo_color = Color(0.55, 0.57, 0.59, 1)
+roughness = 0.86
+albedo_texture = ExtResource("Texture_asphalt")
+uv1_triplanar = true
+uv1_scale = Vector3(0.35, 0.35, 0.35)
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="TerrainMesh0"]
+size = Vector3(280, 0.5, 280)
+material = SubResource("Material_asphalt")
+
+[sub_resource type="BoxShape3D" id="TerrainMesh0Shape"]
+size = Vector3(280, 0.5, 280)
+
+[sub_resource type="StandardMaterial3D" id="Material_yellow"]
+albedo_color = Color(0.84, 0.65, 0.2, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_140Mesh3"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_135Mesh5"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_130Mesh6"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_125Mesh7"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_120Mesh8"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_115Mesh9"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="StandardMaterial3D" id="Material_white"]
+albedo_color = Color(0.9, 0.87, 0.76, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Edge_0__u002d_100__u002d_140__u002d_1Mesh10"]
+size = Vector3(0.12, 0.022, 30.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_0__u002d_100__u002d_140_1Mesh12"]
+size = Vector3(0.12, 0.022, 30.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_90Mesh13"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_85Mesh14"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_80Mesh15"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_75Mesh16"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_70Mesh17"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_65Mesh18"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_60Mesh19"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_55Mesh20"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_50Mesh21"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_45Mesh22"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_40Mesh23"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_35Mesh24"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_30Mesh25"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_25Mesh26"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_20Mesh27"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100__u002d_15Mesh28"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_0__u002d_100__u002d_90_u002e_0__u002d_1Mesh29"]
+size = Vector3(0.12, 0.022, 80.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_0__u002d_100__u002d_90_u002e_0_1Mesh30"]
+size = Vector3(0.12, 0.022, 80.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_10Mesh31"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_15Mesh32"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_20Mesh33"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_25Mesh34"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_30Mesh35"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_35Mesh36"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_40Mesh37"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_45Mesh38"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_50Mesh39"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_55Mesh40"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_60Mesh41"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_65Mesh42"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_70Mesh43"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_75Mesh44"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_80Mesh45"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_85Mesh46"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_0__u002d_100_10_u002e_0__u002d_1Mesh47"]
+size = Vector3(0.12, 0.022, 80.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_0__u002d_100_10_u002e_0_1Mesh48"]
+size = Vector3(0.12, 0.022, 80.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_110Mesh49"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_115Mesh50"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_120Mesh51"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_125Mesh52"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_130Mesh53"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0__u002d_100_135Mesh54"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_0__u002d_100_110_u002e_0__u002d_1Mesh55"]
+size = Vector3(0.12, 0.022, 30.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_0__u002d_100_110_u002e_0_1Mesh56"]
+size = Vector3(0.12, 0.022, 30.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_140Mesh57"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_135Mesh58"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_130Mesh59"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_125Mesh60"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_120Mesh61"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_115Mesh62"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_0_0__u002d_140__u002d_1Mesh63"]
+size = Vector3(0.12, 0.022, 30.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_0_0__u002d_140_1Mesh64"]
+size = Vector3(0.12, 0.022, 30.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_90Mesh65"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_85Mesh66"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_80Mesh67"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_75Mesh68"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_70Mesh69"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_65Mesh70"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_60Mesh71"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_55Mesh72"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_50Mesh73"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_45Mesh74"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_40Mesh75"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_35Mesh76"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_30Mesh77"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_25Mesh78"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_20Mesh79"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0__u002d_15Mesh80"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_0_0__u002d_90_u002e_0__u002d_1Mesh81"]
+size = Vector3(0.12, 0.022, 80.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_0_0__u002d_90_u002e_0_1Mesh82"]
+size = Vector3(0.12, 0.022, 80.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_10Mesh83"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_15Mesh84"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_20Mesh85"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_25Mesh86"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_30Mesh87"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_35Mesh88"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_40Mesh89"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_45Mesh90"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_50Mesh91"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_55Mesh92"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_60Mesh93"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_65Mesh94"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_70Mesh95"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_75Mesh96"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_80Mesh97"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_85Mesh98"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_0_0_10_u002e_0__u002d_1Mesh99"]
+size = Vector3(0.12, 0.022, 80.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_0_0_10_u002e_0_1Mesh100"]
+size = Vector3(0.12, 0.022, 80.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_110Mesh101"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_115Mesh102"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_120Mesh103"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_125Mesh104"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_130Mesh105"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_0_135Mesh106"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_0_0_110_u002e_0__u002d_1Mesh107"]
+size = Vector3(0.12, 0.022, 30.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_0_0_110_u002e_0_1Mesh108"]
+size = Vector3(0.12, 0.022, 30.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_140Mesh109"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_135Mesh110"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_130Mesh111"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_125Mesh112"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_120Mesh113"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_115Mesh114"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_0_100__u002d_140__u002d_1Mesh115"]
+size = Vector3(0.12, 0.022, 30.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_0_100__u002d_140_1Mesh116"]
+size = Vector3(0.12, 0.022, 30.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_90Mesh117"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_85Mesh118"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_80Mesh119"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_75Mesh120"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_70Mesh121"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_65Mesh122"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_60Mesh123"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_55Mesh124"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_50Mesh125"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_45Mesh126"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_40Mesh127"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_35Mesh128"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_30Mesh129"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_25Mesh130"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_20Mesh131"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100__u002d_15Mesh132"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_0_100__u002d_90_u002e_0__u002d_1Mesh133"]
+size = Vector3(0.12, 0.022, 80.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_0_100__u002d_90_u002e_0_1Mesh134"]
+size = Vector3(0.12, 0.022, 80.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_10Mesh135"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_15Mesh136"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_20Mesh137"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_25Mesh138"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_30Mesh139"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_35Mesh140"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_40Mesh141"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_45Mesh142"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_50Mesh143"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_55Mesh144"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_60Mesh145"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_65Mesh146"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_70Mesh147"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_75Mesh148"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_80Mesh149"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_85Mesh150"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_0_100_10_u002e_0__u002d_1Mesh151"]
+size = Vector3(0.12, 0.022, 80.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_0_100_10_u002e_0_1Mesh152"]
+size = Vector3(0.12, 0.022, 80.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_110Mesh153"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_115Mesh154"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_120Mesh155"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_125Mesh156"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_130Mesh157"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_0_100_135Mesh158"]
+size = Vector3(0.16, 0.022, 2.5)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_0_100_110_u002e_0__u002d_1Mesh159"]
+size = Vector3(0.12, 0.022, 30.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_0_100_110_u002e_0_1Mesh160"]
+size = Vector3(0.12, 0.022, 30.0)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_140Mesh161"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_135Mesh162"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_130Mesh163"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_125Mesh164"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_120Mesh165"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_115Mesh166"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_2__u002d_100__u002d_140__u002d_1Mesh167"]
+size = Vector3(30.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_2__u002d_100__u002d_140_1Mesh168"]
+size = Vector3(30.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_90Mesh169"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_85Mesh170"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_80Mesh171"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_75Mesh172"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_70Mesh173"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_65Mesh174"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_60Mesh175"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_55Mesh176"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_50Mesh177"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_45Mesh178"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_40Mesh179"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_35Mesh180"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_30Mesh181"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_25Mesh182"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_20Mesh183"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100__u002d_15Mesh184"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_2__u002d_100__u002d_90_u002e_0__u002d_1Mesh185"]
+size = Vector3(80.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_2__u002d_100__u002d_90_u002e_0_1Mesh186"]
+size = Vector3(80.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_10Mesh187"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_15Mesh188"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_20Mesh189"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_25Mesh190"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_30Mesh191"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_35Mesh192"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_40Mesh193"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_45Mesh194"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_50Mesh195"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_55Mesh196"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_60Mesh197"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_65Mesh198"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_70Mesh199"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_75Mesh200"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_80Mesh201"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_85Mesh202"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_2__u002d_100_10_u002e_0__u002d_1Mesh203"]
+size = Vector3(80.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_2__u002d_100_10_u002e_0_1Mesh204"]
+size = Vector3(80.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_110Mesh205"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_115Mesh206"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_120Mesh207"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_125Mesh208"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_130Mesh209"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2__u002d_100_135Mesh210"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_2__u002d_100_110_u002e_0__u002d_1Mesh211"]
+size = Vector3(30.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_2__u002d_100_110_u002e_0_1Mesh212"]
+size = Vector3(30.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_140Mesh213"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_135Mesh214"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_130Mesh215"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_125Mesh216"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_120Mesh217"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_115Mesh218"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_2_0__u002d_140__u002d_1Mesh219"]
+size = Vector3(30.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_2_0__u002d_140_1Mesh220"]
+size = Vector3(30.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_90Mesh221"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_85Mesh222"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_80Mesh223"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_75Mesh224"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_70Mesh225"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_65Mesh226"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_60Mesh227"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_55Mesh228"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_50Mesh229"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_45Mesh230"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_40Mesh231"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_35Mesh232"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_30Mesh233"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_25Mesh234"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_20Mesh235"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0__u002d_15Mesh236"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_2_0__u002d_90_u002e_0__u002d_1Mesh237"]
+size = Vector3(80.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_2_0__u002d_90_u002e_0_1Mesh238"]
+size = Vector3(80.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_10Mesh239"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_15Mesh240"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_20Mesh241"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_25Mesh242"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_30Mesh243"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_35Mesh244"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_40Mesh245"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_45Mesh246"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_50Mesh247"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_55Mesh248"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_60Mesh249"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_65Mesh250"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_70Mesh251"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_75Mesh252"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_80Mesh253"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_85Mesh254"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_2_0_10_u002e_0__u002d_1Mesh255"]
+size = Vector3(80.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_2_0_10_u002e_0_1Mesh256"]
+size = Vector3(80.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_110Mesh257"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_115Mesh258"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_120Mesh259"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_125Mesh260"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_130Mesh261"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_0_135Mesh262"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_2_0_110_u002e_0__u002d_1Mesh263"]
+size = Vector3(30.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_2_0_110_u002e_0_1Mesh264"]
+size = Vector3(30.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_140Mesh265"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_135Mesh266"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_130Mesh267"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_125Mesh268"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_120Mesh269"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_115Mesh270"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_2_100__u002d_140__u002d_1Mesh271"]
+size = Vector3(30.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_2_100__u002d_140_1Mesh272"]
+size = Vector3(30.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_90Mesh273"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_85Mesh274"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_80Mesh275"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_75Mesh276"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_70Mesh277"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_65Mesh278"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_60Mesh279"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_55Mesh280"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_50Mesh281"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_45Mesh282"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_40Mesh283"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_35Mesh284"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_30Mesh285"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_25Mesh286"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_20Mesh287"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100__u002d_15Mesh288"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_2_100__u002d_90_u002e_0__u002d_1Mesh289"]
+size = Vector3(80.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_2_100__u002d_90_u002e_0_1Mesh290"]
+size = Vector3(80.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_10Mesh291"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_15Mesh292"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_20Mesh293"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_25Mesh294"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_30Mesh295"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_35Mesh296"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_40Mesh297"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_45Mesh298"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_50Mesh299"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_55Mesh300"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_60Mesh301"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_65Mesh302"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_70Mesh303"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_75Mesh304"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_80Mesh305"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_85Mesh306"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_2_100_10_u002e_0__u002d_1Mesh307"]
+size = Vector3(80.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_2_100_10_u002e_0_1Mesh308"]
+size = Vector3(80.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_110Mesh309"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_115Mesh310"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_120Mesh311"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_125Mesh312"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_130Mesh313"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Lane_2_100_135Mesh314"]
+size = Vector3(2.5, 0.022, 0.16)
+material = SubResource("Material_yellow")
+
+[sub_resource type="BoxMesh" id="Edge_2_100_110_u002e_0__u002d_1Mesh315"]
+size = Vector3(30.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="Edge_2_100_110_u002e_0_1Mesh316"]
+size = Vector3(30.0, 0.022, 0.12)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100__u002d_100__u002d_1__u002d_5Mesh317"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100__u002d_100__u002d_1__u002d_5Mesh318"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100__u002d_100__u002d_1__u002d_3Mesh319"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100__u002d_100__u002d_1__u002d_3Mesh320"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100__u002d_100__u002d_1__u002d_1Mesh321"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100__u002d_100__u002d_1__u002d_1Mesh322"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100__u002d_100__u002d_1_1Mesh323"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100__u002d_100__u002d_1_1Mesh324"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100__u002d_100__u002d_1_3Mesh325"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100__u002d_100__u002d_1_3Mesh326"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100__u002d_100__u002d_1_5Mesh327"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100__u002d_100__u002d_1_5Mesh328"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100__u002d_100_1__u002d_5Mesh329"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100__u002d_100_1__u002d_5Mesh330"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100__u002d_100_1__u002d_3Mesh331"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100__u002d_100_1__u002d_3Mesh332"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100__u002d_100_1__u002d_1Mesh333"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100__u002d_100_1__u002d_1Mesh334"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100__u002d_100_1_1Mesh335"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100__u002d_100_1_1Mesh336"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100__u002d_100_1_3Mesh337"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100__u002d_100_1_3Mesh338"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100__u002d_100_1_5Mesh339"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100__u002d_100_1_5Mesh340"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxShape3D" id="PropHull341"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxShape3D" id="PropHull342"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_0__u002d_1__u002d_5Mesh343"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_0__u002d_1__u002d_5Mesh344"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_0__u002d_1__u002d_3Mesh345"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_0__u002d_1__u002d_3Mesh346"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_0__u002d_1__u002d_1Mesh347"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_0__u002d_1__u002d_1Mesh348"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_0__u002d_1_1Mesh349"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_0__u002d_1_1Mesh350"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_0__u002d_1_3Mesh351"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_0__u002d_1_3Mesh352"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_0__u002d_1_5Mesh353"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_0__u002d_1_5Mesh354"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_0_1__u002d_5Mesh355"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_0_1__u002d_5Mesh356"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_0_1__u002d_3Mesh357"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_0_1__u002d_3Mesh358"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_0_1__u002d_1Mesh359"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_0_1__u002d_1Mesh360"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_0_1_1Mesh361"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_0_1_1Mesh362"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_0_1_3Mesh363"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_0_1_3Mesh364"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_0_1_5Mesh365"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_0_1_5Mesh366"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxShape3D" id="PropHull367"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxShape3D" id="PropHull368"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_100__u002d_1__u002d_5Mesh369"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_100__u002d_1__u002d_5Mesh370"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_100__u002d_1__u002d_3Mesh371"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_100__u002d_1__u002d_3Mesh372"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_100__u002d_1__u002d_1Mesh373"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_100__u002d_1__u002d_1Mesh374"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_100__u002d_1_1Mesh375"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_100__u002d_1_1Mesh376"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_100__u002d_1_3Mesh377"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_100__u002d_1_3Mesh378"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_100__u002d_1_5Mesh379"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_100__u002d_1_5Mesh380"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_100_1__u002d_5Mesh381"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_100_1__u002d_5Mesh382"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_100_1__u002d_3Mesh383"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_100_1__u002d_3Mesh384"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_100_1__u002d_1Mesh385"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_100_1__u002d_1Mesh386"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_100_1_1Mesh387"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_100_1_1Mesh388"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_100_1_3Mesh389"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_100_1_3Mesh390"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX__u002d_100_100_1_5Mesh391"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ__u002d_100_100_1_5Mesh392"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxShape3D" id="PropHull393"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxShape3D" id="PropHull394"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxMesh" id="CrossX_0__u002d_100__u002d_1__u002d_5Mesh395"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0__u002d_100__u002d_1__u002d_5Mesh396"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0__u002d_100__u002d_1__u002d_3Mesh397"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0__u002d_100__u002d_1__u002d_3Mesh398"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0__u002d_100__u002d_1__u002d_1Mesh399"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0__u002d_100__u002d_1__u002d_1Mesh400"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0__u002d_100__u002d_1_1Mesh401"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0__u002d_100__u002d_1_1Mesh402"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0__u002d_100__u002d_1_3Mesh403"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0__u002d_100__u002d_1_3Mesh404"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0__u002d_100__u002d_1_5Mesh405"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0__u002d_100__u002d_1_5Mesh406"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0__u002d_100_1__u002d_5Mesh407"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0__u002d_100_1__u002d_5Mesh408"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0__u002d_100_1__u002d_3Mesh409"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0__u002d_100_1__u002d_3Mesh410"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0__u002d_100_1__u002d_1Mesh411"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0__u002d_100_1__u002d_1Mesh412"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0__u002d_100_1_1Mesh413"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0__u002d_100_1_1Mesh414"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0__u002d_100_1_3Mesh415"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0__u002d_100_1_3Mesh416"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0__u002d_100_1_5Mesh417"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0__u002d_100_1_5Mesh418"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxShape3D" id="PropHull419"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxShape3D" id="PropHull420"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxMesh" id="CrossX_0_0__u002d_1__u002d_5Mesh421"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_0__u002d_1__u002d_5Mesh422"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_0__u002d_1__u002d_3Mesh423"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_0__u002d_1__u002d_3Mesh424"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_0__u002d_1__u002d_1Mesh425"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_0__u002d_1__u002d_1Mesh426"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_0__u002d_1_1Mesh427"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_0__u002d_1_1Mesh428"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_0__u002d_1_3Mesh429"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_0__u002d_1_3Mesh430"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_0__u002d_1_5Mesh431"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_0__u002d_1_5Mesh432"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_0_1__u002d_5Mesh433"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_0_1__u002d_5Mesh434"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_0_1__u002d_3Mesh435"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_0_1__u002d_3Mesh436"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_0_1__u002d_1Mesh437"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_0_1__u002d_1Mesh438"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_0_1_1Mesh439"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_0_1_1Mesh440"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_0_1_3Mesh441"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_0_1_3Mesh442"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_0_1_5Mesh443"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_0_1_5Mesh444"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxShape3D" id="PropHull445"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxShape3D" id="PropHull446"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxMesh" id="CrossX_0_100__u002d_1__u002d_5Mesh447"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_100__u002d_1__u002d_5Mesh448"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_100__u002d_1__u002d_3Mesh449"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_100__u002d_1__u002d_3Mesh450"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_100__u002d_1__u002d_1Mesh451"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_100__u002d_1__u002d_1Mesh452"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_100__u002d_1_1Mesh453"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_100__u002d_1_1Mesh454"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_100__u002d_1_3Mesh455"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_100__u002d_1_3Mesh456"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_100__u002d_1_5Mesh457"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_100__u002d_1_5Mesh458"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_100_1__u002d_5Mesh459"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_100_1__u002d_5Mesh460"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_100_1__u002d_3Mesh461"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_100_1__u002d_3Mesh462"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_100_1__u002d_1Mesh463"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_100_1__u002d_1Mesh464"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_100_1_1Mesh465"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_100_1_1Mesh466"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_100_1_3Mesh467"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_100_1_3Mesh468"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_0_100_1_5Mesh469"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_0_100_1_5Mesh470"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxShape3D" id="PropHull471"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxShape3D" id="PropHull472"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxMesh" id="CrossX_100__u002d_100__u002d_1__u002d_5Mesh473"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100__u002d_100__u002d_1__u002d_5Mesh474"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100__u002d_100__u002d_1__u002d_3Mesh475"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100__u002d_100__u002d_1__u002d_3Mesh476"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100__u002d_100__u002d_1__u002d_1Mesh477"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100__u002d_100__u002d_1__u002d_1Mesh478"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100__u002d_100__u002d_1_1Mesh479"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100__u002d_100__u002d_1_1Mesh480"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100__u002d_100__u002d_1_3Mesh481"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100__u002d_100__u002d_1_3Mesh482"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100__u002d_100__u002d_1_5Mesh483"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100__u002d_100__u002d_1_5Mesh484"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100__u002d_100_1__u002d_5Mesh485"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100__u002d_100_1__u002d_5Mesh486"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100__u002d_100_1__u002d_3Mesh487"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100__u002d_100_1__u002d_3Mesh488"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100__u002d_100_1__u002d_1Mesh489"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100__u002d_100_1__u002d_1Mesh490"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100__u002d_100_1_1Mesh491"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100__u002d_100_1_1Mesh492"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100__u002d_100_1_3Mesh493"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100__u002d_100_1_3Mesh494"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100__u002d_100_1_5Mesh495"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100__u002d_100_1_5Mesh496"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxShape3D" id="PropHull497"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxShape3D" id="PropHull498"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxMesh" id="CrossX_100_0__u002d_1__u002d_5Mesh499"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_0__u002d_1__u002d_5Mesh500"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_0__u002d_1__u002d_3Mesh501"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_0__u002d_1__u002d_3Mesh502"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_0__u002d_1__u002d_1Mesh503"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_0__u002d_1__u002d_1Mesh504"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_0__u002d_1_1Mesh505"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_0__u002d_1_1Mesh506"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_0__u002d_1_3Mesh507"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_0__u002d_1_3Mesh508"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_0__u002d_1_5Mesh509"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_0__u002d_1_5Mesh510"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_0_1__u002d_5Mesh511"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_0_1__u002d_5Mesh512"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_0_1__u002d_3Mesh513"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_0_1__u002d_3Mesh514"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_0_1__u002d_1Mesh515"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_0_1__u002d_1Mesh516"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_0_1_1Mesh517"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_0_1_1Mesh518"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_0_1_3Mesh519"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_0_1_3Mesh520"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_0_1_5Mesh521"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_0_1_5Mesh522"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxShape3D" id="PropHull523"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxShape3D" id="PropHull524"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxMesh" id="CrossX_100_100__u002d_1__u002d_5Mesh525"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_100__u002d_1__u002d_5Mesh526"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_100__u002d_1__u002d_3Mesh527"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_100__u002d_1__u002d_3Mesh528"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_100__u002d_1__u002d_1Mesh529"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_100__u002d_1__u002d_1Mesh530"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_100__u002d_1_1Mesh531"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_100__u002d_1_1Mesh532"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_100__u002d_1_3Mesh533"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_100__u002d_1_3Mesh534"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_100__u002d_1_5Mesh535"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_100__u002d_1_5Mesh536"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_100_1__u002d_5Mesh537"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_100_1__u002d_5Mesh538"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_100_1__u002d_3Mesh539"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_100_1__u002d_3Mesh540"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_100_1__u002d_1Mesh541"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_100_1__u002d_1Mesh542"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_100_1_1Mesh543"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_100_1_1Mesh544"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_100_1_3Mesh545"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_100_1_3Mesh546"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossX_100_100_1_5Mesh547"]
+size = Vector3(1, 0.025, 2.6)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxMesh" id="CrossZ_100_100_1_5Mesh548"]
+size = Vector3(2.6, 0.025, 1)
+material = SubResource("Material_white")
+
+[sub_resource type="BoxShape3D" id="PropHull549"]
+size = Vector3(0.36, 5, 0.36)
+
+[sub_resource type="BoxShape3D" id="PropHull550"]
+size = Vector3(0.36, 5, 0.36)
+
+[node name="City" type="Entity3D"]
+
+
+[node name="Terrain" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.25, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Terrain"]
+mesh = SubResource("TerrainMesh0")
+
+[node name="Shape" type="CollisionShape3D" parent="Terrain"]
+shape = SubResource("TerrainMesh0Shape")
+
+[node name="Lane_0_-100_-140" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -140)
+mesh = SubResource("Lane_0__u002d_100__u002d_140Mesh3")
+
+[node name="Lane_0_-100_-135" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -135)
+mesh = SubResource("Lane_0__u002d_100__u002d_135Mesh5")
+
+[node name="Lane_0_-100_-130" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -130)
+mesh = SubResource("Lane_0__u002d_100__u002d_130Mesh6")
+
+[node name="Lane_0_-100_-125" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -125)
+mesh = SubResource("Lane_0__u002d_100__u002d_125Mesh7")
+
+[node name="Lane_0_-100_-120" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -120)
+mesh = SubResource("Lane_0__u002d_100__u002d_120Mesh8")
+
+[node name="Lane_0_-100_-115" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -115)
+mesh = SubResource("Lane_0__u002d_100__u002d_115Mesh9")
+
+[node name="Edge_0_-100_-140_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-106.5, 0.012, -125.0)
+mesh = SubResource("Edge_0__u002d_100__u002d_140__u002d_1Mesh10")
+
+[node name="Edge_0_-100_-140_1" type="MeshInstance3D" parent="."]
+position = Vector3(-93.5, 0.012, -125.0)
+mesh = SubResource("Edge_0__u002d_100__u002d_140_1Mesh12")
+
+[node name="Lane_0_-100_-90" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -90)
+mesh = SubResource("Lane_0__u002d_100__u002d_90Mesh13")
+
+[node name="Lane_0_-100_-85" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -85)
+mesh = SubResource("Lane_0__u002d_100__u002d_85Mesh14")
+
+[node name="Lane_0_-100_-80" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -80)
+mesh = SubResource("Lane_0__u002d_100__u002d_80Mesh15")
+
+[node name="Lane_0_-100_-75" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -75)
+mesh = SubResource("Lane_0__u002d_100__u002d_75Mesh16")
+
+[node name="Lane_0_-100_-70" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -70)
+mesh = SubResource("Lane_0__u002d_100__u002d_70Mesh17")
+
+[node name="Lane_0_-100_-65" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -65)
+mesh = SubResource("Lane_0__u002d_100__u002d_65Mesh18")
+
+[node name="Lane_0_-100_-60" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -60)
+mesh = SubResource("Lane_0__u002d_100__u002d_60Mesh19")
+
+[node name="Lane_0_-100_-55" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -55)
+mesh = SubResource("Lane_0__u002d_100__u002d_55Mesh20")
+
+[node name="Lane_0_-100_-50" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -50)
+mesh = SubResource("Lane_0__u002d_100__u002d_50Mesh21")
+
+[node name="Lane_0_-100_-45" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -45)
+mesh = SubResource("Lane_0__u002d_100__u002d_45Mesh22")
+
+[node name="Lane_0_-100_-40" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -40)
+mesh = SubResource("Lane_0__u002d_100__u002d_40Mesh23")
+
+[node name="Lane_0_-100_-35" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -35)
+mesh = SubResource("Lane_0__u002d_100__u002d_35Mesh24")
+
+[node name="Lane_0_-100_-30" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -30)
+mesh = SubResource("Lane_0__u002d_100__u002d_30Mesh25")
+
+[node name="Lane_0_-100_-25" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -25)
+mesh = SubResource("Lane_0__u002d_100__u002d_25Mesh26")
+
+[node name="Lane_0_-100_-20" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -20)
+mesh = SubResource("Lane_0__u002d_100__u002d_20Mesh27")
+
+[node name="Lane_0_-100_-15" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, -15)
+mesh = SubResource("Lane_0__u002d_100__u002d_15Mesh28")
+
+[node name="Edge_0_-100_-90.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-106.5, 0.012, -50.0)
+mesh = SubResource("Edge_0__u002d_100__u002d_90_u002e_0__u002d_1Mesh29")
+
+[node name="Edge_0_-100_-90.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(-93.5, 0.012, -50.0)
+mesh = SubResource("Edge_0__u002d_100__u002d_90_u002e_0_1Mesh30")
+
+[node name="Lane_0_-100_10" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 10)
+mesh = SubResource("Lane_0__u002d_100_10Mesh31")
+
+[node name="Lane_0_-100_15" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 15)
+mesh = SubResource("Lane_0__u002d_100_15Mesh32")
+
+[node name="Lane_0_-100_20" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 20)
+mesh = SubResource("Lane_0__u002d_100_20Mesh33")
+
+[node name="Lane_0_-100_25" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 25)
+mesh = SubResource("Lane_0__u002d_100_25Mesh34")
+
+[node name="Lane_0_-100_30" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 30)
+mesh = SubResource("Lane_0__u002d_100_30Mesh35")
+
+[node name="Lane_0_-100_35" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 35)
+mesh = SubResource("Lane_0__u002d_100_35Mesh36")
+
+[node name="Lane_0_-100_40" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 40)
+mesh = SubResource("Lane_0__u002d_100_40Mesh37")
+
+[node name="Lane_0_-100_45" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 45)
+mesh = SubResource("Lane_0__u002d_100_45Mesh38")
+
+[node name="Lane_0_-100_50" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 50)
+mesh = SubResource("Lane_0__u002d_100_50Mesh39")
+
+[node name="Lane_0_-100_55" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 55)
+mesh = SubResource("Lane_0__u002d_100_55Mesh40")
+
+[node name="Lane_0_-100_60" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 60)
+mesh = SubResource("Lane_0__u002d_100_60Mesh41")
+
+[node name="Lane_0_-100_65" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 65)
+mesh = SubResource("Lane_0__u002d_100_65Mesh42")
+
+[node name="Lane_0_-100_70" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 70)
+mesh = SubResource("Lane_0__u002d_100_70Mesh43")
+
+[node name="Lane_0_-100_75" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 75)
+mesh = SubResource("Lane_0__u002d_100_75Mesh44")
+
+[node name="Lane_0_-100_80" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 80)
+mesh = SubResource("Lane_0__u002d_100_80Mesh45")
+
+[node name="Lane_0_-100_85" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 85)
+mesh = SubResource("Lane_0__u002d_100_85Mesh46")
+
+[node name="Edge_0_-100_10.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-106.5, 0.012, 50.0)
+mesh = SubResource("Edge_0__u002d_100_10_u002e_0__u002d_1Mesh47")
+
+[node name="Edge_0_-100_10.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(-93.5, 0.012, 50.0)
+mesh = SubResource("Edge_0__u002d_100_10_u002e_0_1Mesh48")
+
+[node name="Lane_0_-100_110" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 110)
+mesh = SubResource("Lane_0__u002d_100_110Mesh49")
+
+[node name="Lane_0_-100_115" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 115)
+mesh = SubResource("Lane_0__u002d_100_115Mesh50")
+
+[node name="Lane_0_-100_120" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 120)
+mesh = SubResource("Lane_0__u002d_100_120Mesh51")
+
+[node name="Lane_0_-100_125" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 125)
+mesh = SubResource("Lane_0__u002d_100_125Mesh52")
+
+[node name="Lane_0_-100_130" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 130)
+mesh = SubResource("Lane_0__u002d_100_130Mesh53")
+
+[node name="Lane_0_-100_135" type="MeshInstance3D" parent="."]
+position = Vector3(-100, 0.012, 135)
+mesh = SubResource("Lane_0__u002d_100_135Mesh54")
+
+[node name="Edge_0_-100_110.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-106.5, 0.012, 125.0)
+mesh = SubResource("Edge_0__u002d_100_110_u002e_0__u002d_1Mesh55")
+
+[node name="Edge_0_-100_110.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(-93.5, 0.012, 125.0)
+mesh = SubResource("Edge_0__u002d_100_110_u002e_0_1Mesh56")
+
+[node name="Lane_0_0_-140" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -140)
+mesh = SubResource("Lane_0_0__u002d_140Mesh57")
+
+[node name="Lane_0_0_-135" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -135)
+mesh = SubResource("Lane_0_0__u002d_135Mesh58")
+
+[node name="Lane_0_0_-130" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -130)
+mesh = SubResource("Lane_0_0__u002d_130Mesh59")
+
+[node name="Lane_0_0_-125" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -125)
+mesh = SubResource("Lane_0_0__u002d_125Mesh60")
+
+[node name="Lane_0_0_-120" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -120)
+mesh = SubResource("Lane_0_0__u002d_120Mesh61")
+
+[node name="Lane_0_0_-115" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -115)
+mesh = SubResource("Lane_0_0__u002d_115Mesh62")
+
+[node name="Edge_0_0_-140_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-6.5, 0.012, -125.0)
+mesh = SubResource("Edge_0_0__u002d_140__u002d_1Mesh63")
+
+[node name="Edge_0_0_-140_1" type="MeshInstance3D" parent="."]
+position = Vector3(6.5, 0.012, -125.0)
+mesh = SubResource("Edge_0_0__u002d_140_1Mesh64")
+
+[node name="Lane_0_0_-90" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -90)
+mesh = SubResource("Lane_0_0__u002d_90Mesh65")
+
+[node name="Lane_0_0_-85" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -85)
+mesh = SubResource("Lane_0_0__u002d_85Mesh66")
+
+[node name="Lane_0_0_-80" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -80)
+mesh = SubResource("Lane_0_0__u002d_80Mesh67")
+
+[node name="Lane_0_0_-75" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -75)
+mesh = SubResource("Lane_0_0__u002d_75Mesh68")
+
+[node name="Lane_0_0_-70" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -70)
+mesh = SubResource("Lane_0_0__u002d_70Mesh69")
+
+[node name="Lane_0_0_-65" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -65)
+mesh = SubResource("Lane_0_0__u002d_65Mesh70")
+
+[node name="Lane_0_0_-60" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -60)
+mesh = SubResource("Lane_0_0__u002d_60Mesh71")
+
+[node name="Lane_0_0_-55" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -55)
+mesh = SubResource("Lane_0_0__u002d_55Mesh72")
+
+[node name="Lane_0_0_-50" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -50)
+mesh = SubResource("Lane_0_0__u002d_50Mesh73")
+
+[node name="Lane_0_0_-45" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -45)
+mesh = SubResource("Lane_0_0__u002d_45Mesh74")
+
+[node name="Lane_0_0_-40" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -40)
+mesh = SubResource("Lane_0_0__u002d_40Mesh75")
+
+[node name="Lane_0_0_-35" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -35)
+mesh = SubResource("Lane_0_0__u002d_35Mesh76")
+
+[node name="Lane_0_0_-30" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -30)
+mesh = SubResource("Lane_0_0__u002d_30Mesh77")
+
+[node name="Lane_0_0_-25" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -25)
+mesh = SubResource("Lane_0_0__u002d_25Mesh78")
+
+[node name="Lane_0_0_-20" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -20)
+mesh = SubResource("Lane_0_0__u002d_20Mesh79")
+
+[node name="Lane_0_0_-15" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -15)
+mesh = SubResource("Lane_0_0__u002d_15Mesh80")
+
+[node name="Edge_0_0_-90.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-6.5, 0.012, -50.0)
+mesh = SubResource("Edge_0_0__u002d_90_u002e_0__u002d_1Mesh81")
+
+[node name="Edge_0_0_-90.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(6.5, 0.012, -50.0)
+mesh = SubResource("Edge_0_0__u002d_90_u002e_0_1Mesh82")
+
+[node name="Lane_0_0_10" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 10)
+mesh = SubResource("Lane_0_0_10Mesh83")
+
+[node name="Lane_0_0_15" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 15)
+mesh = SubResource("Lane_0_0_15Mesh84")
+
+[node name="Lane_0_0_20" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 20)
+mesh = SubResource("Lane_0_0_20Mesh85")
+
+[node name="Lane_0_0_25" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 25)
+mesh = SubResource("Lane_0_0_25Mesh86")
+
+[node name="Lane_0_0_30" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 30)
+mesh = SubResource("Lane_0_0_30Mesh87")
+
+[node name="Lane_0_0_35" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 35)
+mesh = SubResource("Lane_0_0_35Mesh88")
+
+[node name="Lane_0_0_40" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 40)
+mesh = SubResource("Lane_0_0_40Mesh89")
+
+[node name="Lane_0_0_45" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 45)
+mesh = SubResource("Lane_0_0_45Mesh90")
+
+[node name="Lane_0_0_50" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 50)
+mesh = SubResource("Lane_0_0_50Mesh91")
+
+[node name="Lane_0_0_55" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 55)
+mesh = SubResource("Lane_0_0_55Mesh92")
+
+[node name="Lane_0_0_60" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 60)
+mesh = SubResource("Lane_0_0_60Mesh93")
+
+[node name="Lane_0_0_65" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 65)
+mesh = SubResource("Lane_0_0_65Mesh94")
+
+[node name="Lane_0_0_70" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 70)
+mesh = SubResource("Lane_0_0_70Mesh95")
+
+[node name="Lane_0_0_75" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 75)
+mesh = SubResource("Lane_0_0_75Mesh96")
+
+[node name="Lane_0_0_80" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 80)
+mesh = SubResource("Lane_0_0_80Mesh97")
+
+[node name="Lane_0_0_85" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 85)
+mesh = SubResource("Lane_0_0_85Mesh98")
+
+[node name="Edge_0_0_10.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-6.5, 0.012, 50.0)
+mesh = SubResource("Edge_0_0_10_u002e_0__u002d_1Mesh99")
+
+[node name="Edge_0_0_10.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(6.5, 0.012, 50.0)
+mesh = SubResource("Edge_0_0_10_u002e_0_1Mesh100")
+
+[node name="Lane_0_0_110" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 110)
+mesh = SubResource("Lane_0_0_110Mesh101")
+
+[node name="Lane_0_0_115" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 115)
+mesh = SubResource("Lane_0_0_115Mesh102")
+
+[node name="Lane_0_0_120" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 120)
+mesh = SubResource("Lane_0_0_120Mesh103")
+
+[node name="Lane_0_0_125" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 125)
+mesh = SubResource("Lane_0_0_125Mesh104")
+
+[node name="Lane_0_0_130" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 130)
+mesh = SubResource("Lane_0_0_130Mesh105")
+
+[node name="Lane_0_0_135" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 135)
+mesh = SubResource("Lane_0_0_135Mesh106")
+
+[node name="Edge_0_0_110.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-6.5, 0.012, 125.0)
+mesh = SubResource("Edge_0_0_110_u002e_0__u002d_1Mesh107")
+
+[node name="Edge_0_0_110.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(6.5, 0.012, 125.0)
+mesh = SubResource("Edge_0_0_110_u002e_0_1Mesh108")
+
+[node name="Lane_0_100_-140" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -140)
+mesh = SubResource("Lane_0_100__u002d_140Mesh109")
+
+[node name="Lane_0_100_-135" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -135)
+mesh = SubResource("Lane_0_100__u002d_135Mesh110")
+
+[node name="Lane_0_100_-130" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -130)
+mesh = SubResource("Lane_0_100__u002d_130Mesh111")
+
+[node name="Lane_0_100_-125" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -125)
+mesh = SubResource("Lane_0_100__u002d_125Mesh112")
+
+[node name="Lane_0_100_-120" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -120)
+mesh = SubResource("Lane_0_100__u002d_120Mesh113")
+
+[node name="Lane_0_100_-115" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -115)
+mesh = SubResource("Lane_0_100__u002d_115Mesh114")
+
+[node name="Edge_0_100_-140_-1" type="MeshInstance3D" parent="."]
+position = Vector3(93.5, 0.012, -125.0)
+mesh = SubResource("Edge_0_100__u002d_140__u002d_1Mesh115")
+
+[node name="Edge_0_100_-140_1" type="MeshInstance3D" parent="."]
+position = Vector3(106.5, 0.012, -125.0)
+mesh = SubResource("Edge_0_100__u002d_140_1Mesh116")
+
+[node name="Lane_0_100_-90" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -90)
+mesh = SubResource("Lane_0_100__u002d_90Mesh117")
+
+[node name="Lane_0_100_-85" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -85)
+mesh = SubResource("Lane_0_100__u002d_85Mesh118")
+
+[node name="Lane_0_100_-80" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -80)
+mesh = SubResource("Lane_0_100__u002d_80Mesh119")
+
+[node name="Lane_0_100_-75" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -75)
+mesh = SubResource("Lane_0_100__u002d_75Mesh120")
+
+[node name="Lane_0_100_-70" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -70)
+mesh = SubResource("Lane_0_100__u002d_70Mesh121")
+
+[node name="Lane_0_100_-65" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -65)
+mesh = SubResource("Lane_0_100__u002d_65Mesh122")
+
+[node name="Lane_0_100_-60" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -60)
+mesh = SubResource("Lane_0_100__u002d_60Mesh123")
+
+[node name="Lane_0_100_-55" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -55)
+mesh = SubResource("Lane_0_100__u002d_55Mesh124")
+
+[node name="Lane_0_100_-50" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -50)
+mesh = SubResource("Lane_0_100__u002d_50Mesh125")
+
+[node name="Lane_0_100_-45" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -45)
+mesh = SubResource("Lane_0_100__u002d_45Mesh126")
+
+[node name="Lane_0_100_-40" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -40)
+mesh = SubResource("Lane_0_100__u002d_40Mesh127")
+
+[node name="Lane_0_100_-35" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -35)
+mesh = SubResource("Lane_0_100__u002d_35Mesh128")
+
+[node name="Lane_0_100_-30" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -30)
+mesh = SubResource("Lane_0_100__u002d_30Mesh129")
+
+[node name="Lane_0_100_-25" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -25)
+mesh = SubResource("Lane_0_100__u002d_25Mesh130")
+
+[node name="Lane_0_100_-20" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -20)
+mesh = SubResource("Lane_0_100__u002d_20Mesh131")
+
+[node name="Lane_0_100_-15" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, -15)
+mesh = SubResource("Lane_0_100__u002d_15Mesh132")
+
+[node name="Edge_0_100_-90.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(93.5, 0.012, -50.0)
+mesh = SubResource("Edge_0_100__u002d_90_u002e_0__u002d_1Mesh133")
+
+[node name="Edge_0_100_-90.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(106.5, 0.012, -50.0)
+mesh = SubResource("Edge_0_100__u002d_90_u002e_0_1Mesh134")
+
+[node name="Lane_0_100_10" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 10)
+mesh = SubResource("Lane_0_100_10Mesh135")
+
+[node name="Lane_0_100_15" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 15)
+mesh = SubResource("Lane_0_100_15Mesh136")
+
+[node name="Lane_0_100_20" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 20)
+mesh = SubResource("Lane_0_100_20Mesh137")
+
+[node name="Lane_0_100_25" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 25)
+mesh = SubResource("Lane_0_100_25Mesh138")
+
+[node name="Lane_0_100_30" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 30)
+mesh = SubResource("Lane_0_100_30Mesh139")
+
+[node name="Lane_0_100_35" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 35)
+mesh = SubResource("Lane_0_100_35Mesh140")
+
+[node name="Lane_0_100_40" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 40)
+mesh = SubResource("Lane_0_100_40Mesh141")
+
+[node name="Lane_0_100_45" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 45)
+mesh = SubResource("Lane_0_100_45Mesh142")
+
+[node name="Lane_0_100_50" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 50)
+mesh = SubResource("Lane_0_100_50Mesh143")
+
+[node name="Lane_0_100_55" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 55)
+mesh = SubResource("Lane_0_100_55Mesh144")
+
+[node name="Lane_0_100_60" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 60)
+mesh = SubResource("Lane_0_100_60Mesh145")
+
+[node name="Lane_0_100_65" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 65)
+mesh = SubResource("Lane_0_100_65Mesh146")
+
+[node name="Lane_0_100_70" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 70)
+mesh = SubResource("Lane_0_100_70Mesh147")
+
+[node name="Lane_0_100_75" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 75)
+mesh = SubResource("Lane_0_100_75Mesh148")
+
+[node name="Lane_0_100_80" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 80)
+mesh = SubResource("Lane_0_100_80Mesh149")
+
+[node name="Lane_0_100_85" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 85)
+mesh = SubResource("Lane_0_100_85Mesh150")
+
+[node name="Edge_0_100_10.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(93.5, 0.012, 50.0)
+mesh = SubResource("Edge_0_100_10_u002e_0__u002d_1Mesh151")
+
+[node name="Edge_0_100_10.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(106.5, 0.012, 50.0)
+mesh = SubResource("Edge_0_100_10_u002e_0_1Mesh152")
+
+[node name="Lane_0_100_110" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 110)
+mesh = SubResource("Lane_0_100_110Mesh153")
+
+[node name="Lane_0_100_115" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 115)
+mesh = SubResource("Lane_0_100_115Mesh154")
+
+[node name="Lane_0_100_120" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 120)
+mesh = SubResource("Lane_0_100_120Mesh155")
+
+[node name="Lane_0_100_125" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 125)
+mesh = SubResource("Lane_0_100_125Mesh156")
+
+[node name="Lane_0_100_130" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 130)
+mesh = SubResource("Lane_0_100_130Mesh157")
+
+[node name="Lane_0_100_135" type="MeshInstance3D" parent="."]
+position = Vector3(100, 0.012, 135)
+mesh = SubResource("Lane_0_100_135Mesh158")
+
+[node name="Edge_0_100_110.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(93.5, 0.012, 125.0)
+mesh = SubResource("Edge_0_100_110_u002e_0__u002d_1Mesh159")
+
+[node name="Edge_0_100_110.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(106.5, 0.012, 125.0)
+mesh = SubResource("Edge_0_100_110_u002e_0_1Mesh160")
+
+[node name="Lane_2_-100_-140" type="MeshInstance3D" parent="."]
+position = Vector3(-140, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_140Mesh161")
+
+[node name="Lane_2_-100_-135" type="MeshInstance3D" parent="."]
+position = Vector3(-135, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_135Mesh162")
+
+[node name="Lane_2_-100_-130" type="MeshInstance3D" parent="."]
+position = Vector3(-130, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_130Mesh163")
+
+[node name="Lane_2_-100_-125" type="MeshInstance3D" parent="."]
+position = Vector3(-125, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_125Mesh164")
+
+[node name="Lane_2_-100_-120" type="MeshInstance3D" parent="."]
+position = Vector3(-120, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_120Mesh165")
+
+[node name="Lane_2_-100_-115" type="MeshInstance3D" parent="."]
+position = Vector3(-115, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_115Mesh166")
+
+[node name="Edge_2_-100_-140_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-125.0, 0.012, -106.5)
+mesh = SubResource("Edge_2__u002d_100__u002d_140__u002d_1Mesh167")
+
+[node name="Edge_2_-100_-140_1" type="MeshInstance3D" parent="."]
+position = Vector3(-125.0, 0.012, -93.5)
+mesh = SubResource("Edge_2__u002d_100__u002d_140_1Mesh168")
+
+[node name="Lane_2_-100_-90" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_90Mesh169")
+
+[node name="Lane_2_-100_-85" type="MeshInstance3D" parent="."]
+position = Vector3(-85, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_85Mesh170")
+
+[node name="Lane_2_-100_-80" type="MeshInstance3D" parent="."]
+position = Vector3(-80, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_80Mesh171")
+
+[node name="Lane_2_-100_-75" type="MeshInstance3D" parent="."]
+position = Vector3(-75, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_75Mesh172")
+
+[node name="Lane_2_-100_-70" type="MeshInstance3D" parent="."]
+position = Vector3(-70, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_70Mesh173")
+
+[node name="Lane_2_-100_-65" type="MeshInstance3D" parent="."]
+position = Vector3(-65, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_65Mesh174")
+
+[node name="Lane_2_-100_-60" type="MeshInstance3D" parent="."]
+position = Vector3(-60, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_60Mesh175")
+
+[node name="Lane_2_-100_-55" type="MeshInstance3D" parent="."]
+position = Vector3(-55, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_55Mesh176")
+
+[node name="Lane_2_-100_-50" type="MeshInstance3D" parent="."]
+position = Vector3(-50, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_50Mesh177")
+
+[node name="Lane_2_-100_-45" type="MeshInstance3D" parent="."]
+position = Vector3(-45, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_45Mesh178")
+
+[node name="Lane_2_-100_-40" type="MeshInstance3D" parent="."]
+position = Vector3(-40, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_40Mesh179")
+
+[node name="Lane_2_-100_-35" type="MeshInstance3D" parent="."]
+position = Vector3(-35, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_35Mesh180")
+
+[node name="Lane_2_-100_-30" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_30Mesh181")
+
+[node name="Lane_2_-100_-25" type="MeshInstance3D" parent="."]
+position = Vector3(-25, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_25Mesh182")
+
+[node name="Lane_2_-100_-20" type="MeshInstance3D" parent="."]
+position = Vector3(-20, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_20Mesh183")
+
+[node name="Lane_2_-100_-15" type="MeshInstance3D" parent="."]
+position = Vector3(-15, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100__u002d_15Mesh184")
+
+[node name="Edge_2_-100_-90.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-50.0, 0.012, -106.5)
+mesh = SubResource("Edge_2__u002d_100__u002d_90_u002e_0__u002d_1Mesh185")
+
+[node name="Edge_2_-100_-90.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(-50.0, 0.012, -93.5)
+mesh = SubResource("Edge_2__u002d_100__u002d_90_u002e_0_1Mesh186")
+
+[node name="Lane_2_-100_10" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_10Mesh187")
+
+[node name="Lane_2_-100_15" type="MeshInstance3D" parent="."]
+position = Vector3(15, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_15Mesh188")
+
+[node name="Lane_2_-100_20" type="MeshInstance3D" parent="."]
+position = Vector3(20, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_20Mesh189")
+
+[node name="Lane_2_-100_25" type="MeshInstance3D" parent="."]
+position = Vector3(25, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_25Mesh190")
+
+[node name="Lane_2_-100_30" type="MeshInstance3D" parent="."]
+position = Vector3(30, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_30Mesh191")
+
+[node name="Lane_2_-100_35" type="MeshInstance3D" parent="."]
+position = Vector3(35, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_35Mesh192")
+
+[node name="Lane_2_-100_40" type="MeshInstance3D" parent="."]
+position = Vector3(40, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_40Mesh193")
+
+[node name="Lane_2_-100_45" type="MeshInstance3D" parent="."]
+position = Vector3(45, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_45Mesh194")
+
+[node name="Lane_2_-100_50" type="MeshInstance3D" parent="."]
+position = Vector3(50, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_50Mesh195")
+
+[node name="Lane_2_-100_55" type="MeshInstance3D" parent="."]
+position = Vector3(55, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_55Mesh196")
+
+[node name="Lane_2_-100_60" type="MeshInstance3D" parent="."]
+position = Vector3(60, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_60Mesh197")
+
+[node name="Lane_2_-100_65" type="MeshInstance3D" parent="."]
+position = Vector3(65, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_65Mesh198")
+
+[node name="Lane_2_-100_70" type="MeshInstance3D" parent="."]
+position = Vector3(70, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_70Mesh199")
+
+[node name="Lane_2_-100_75" type="MeshInstance3D" parent="."]
+position = Vector3(75, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_75Mesh200")
+
+[node name="Lane_2_-100_80" type="MeshInstance3D" parent="."]
+position = Vector3(80, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_80Mesh201")
+
+[node name="Lane_2_-100_85" type="MeshInstance3D" parent="."]
+position = Vector3(85, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_85Mesh202")
+
+[node name="Edge_2_-100_10.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(50.0, 0.012, -106.5)
+mesh = SubResource("Edge_2__u002d_100_10_u002e_0__u002d_1Mesh203")
+
+[node name="Edge_2_-100_10.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(50.0, 0.012, -93.5)
+mesh = SubResource("Edge_2__u002d_100_10_u002e_0_1Mesh204")
+
+[node name="Lane_2_-100_110" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_110Mesh205")
+
+[node name="Lane_2_-100_115" type="MeshInstance3D" parent="."]
+position = Vector3(115, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_115Mesh206")
+
+[node name="Lane_2_-100_120" type="MeshInstance3D" parent="."]
+position = Vector3(120, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_120Mesh207")
+
+[node name="Lane_2_-100_125" type="MeshInstance3D" parent="."]
+position = Vector3(125, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_125Mesh208")
+
+[node name="Lane_2_-100_130" type="MeshInstance3D" parent="."]
+position = Vector3(130, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_130Mesh209")
+
+[node name="Lane_2_-100_135" type="MeshInstance3D" parent="."]
+position = Vector3(135, 0.012, -100)
+mesh = SubResource("Lane_2__u002d_100_135Mesh210")
+
+[node name="Edge_2_-100_110.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(125.0, 0.012, -106.5)
+mesh = SubResource("Edge_2__u002d_100_110_u002e_0__u002d_1Mesh211")
+
+[node name="Edge_2_-100_110.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(125.0, 0.012, -93.5)
+mesh = SubResource("Edge_2__u002d_100_110_u002e_0_1Mesh212")
+
+[node name="Lane_2_0_-140" type="MeshInstance3D" parent="."]
+position = Vector3(-140, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_140Mesh213")
+
+[node name="Lane_2_0_-135" type="MeshInstance3D" parent="."]
+position = Vector3(-135, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_135Mesh214")
+
+[node name="Lane_2_0_-130" type="MeshInstance3D" parent="."]
+position = Vector3(-130, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_130Mesh215")
+
+[node name="Lane_2_0_-125" type="MeshInstance3D" parent="."]
+position = Vector3(-125, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_125Mesh216")
+
+[node name="Lane_2_0_-120" type="MeshInstance3D" parent="."]
+position = Vector3(-120, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_120Mesh217")
+
+[node name="Lane_2_0_-115" type="MeshInstance3D" parent="."]
+position = Vector3(-115, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_115Mesh218")
+
+[node name="Edge_2_0_-140_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-125.0, 0.012, -6.5)
+mesh = SubResource("Edge_2_0__u002d_140__u002d_1Mesh219")
+
+[node name="Edge_2_0_-140_1" type="MeshInstance3D" parent="."]
+position = Vector3(-125.0, 0.012, 6.5)
+mesh = SubResource("Edge_2_0__u002d_140_1Mesh220")
+
+[node name="Lane_2_0_-90" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_90Mesh221")
+
+[node name="Lane_2_0_-85" type="MeshInstance3D" parent="."]
+position = Vector3(-85, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_85Mesh222")
+
+[node name="Lane_2_0_-80" type="MeshInstance3D" parent="."]
+position = Vector3(-80, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_80Mesh223")
+
+[node name="Lane_2_0_-75" type="MeshInstance3D" parent="."]
+position = Vector3(-75, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_75Mesh224")
+
+[node name="Lane_2_0_-70" type="MeshInstance3D" parent="."]
+position = Vector3(-70, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_70Mesh225")
+
+[node name="Lane_2_0_-65" type="MeshInstance3D" parent="."]
+position = Vector3(-65, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_65Mesh226")
+
+[node name="Lane_2_0_-60" type="MeshInstance3D" parent="."]
+position = Vector3(-60, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_60Mesh227")
+
+[node name="Lane_2_0_-55" type="MeshInstance3D" parent="."]
+position = Vector3(-55, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_55Mesh228")
+
+[node name="Lane_2_0_-50" type="MeshInstance3D" parent="."]
+position = Vector3(-50, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_50Mesh229")
+
+[node name="Lane_2_0_-45" type="MeshInstance3D" parent="."]
+position = Vector3(-45, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_45Mesh230")
+
+[node name="Lane_2_0_-40" type="MeshInstance3D" parent="."]
+position = Vector3(-40, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_40Mesh231")
+
+[node name="Lane_2_0_-35" type="MeshInstance3D" parent="."]
+position = Vector3(-35, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_35Mesh232")
+
+[node name="Lane_2_0_-30" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_30Mesh233")
+
+[node name="Lane_2_0_-25" type="MeshInstance3D" parent="."]
+position = Vector3(-25, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_25Mesh234")
+
+[node name="Lane_2_0_-20" type="MeshInstance3D" parent="."]
+position = Vector3(-20, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_20Mesh235")
+
+[node name="Lane_2_0_-15" type="MeshInstance3D" parent="."]
+position = Vector3(-15, 0.012, 0)
+mesh = SubResource("Lane_2_0__u002d_15Mesh236")
+
+[node name="Edge_2_0_-90.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-50.0, 0.012, -6.5)
+mesh = SubResource("Edge_2_0__u002d_90_u002e_0__u002d_1Mesh237")
+
+[node name="Edge_2_0_-90.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(-50.0, 0.012, 6.5)
+mesh = SubResource("Edge_2_0__u002d_90_u002e_0_1Mesh238")
+
+[node name="Lane_2_0_10" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.012, 0)
+mesh = SubResource("Lane_2_0_10Mesh239")
+
+[node name="Lane_2_0_15" type="MeshInstance3D" parent="."]
+position = Vector3(15, 0.012, 0)
+mesh = SubResource("Lane_2_0_15Mesh240")
+
+[node name="Lane_2_0_20" type="MeshInstance3D" parent="."]
+position = Vector3(20, 0.012, 0)
+mesh = SubResource("Lane_2_0_20Mesh241")
+
+[node name="Lane_2_0_25" type="MeshInstance3D" parent="."]
+position = Vector3(25, 0.012, 0)
+mesh = SubResource("Lane_2_0_25Mesh242")
+
+[node name="Lane_2_0_30" type="MeshInstance3D" parent="."]
+position = Vector3(30, 0.012, 0)
+mesh = SubResource("Lane_2_0_30Mesh243")
+
+[node name="Lane_2_0_35" type="MeshInstance3D" parent="."]
+position = Vector3(35, 0.012, 0)
+mesh = SubResource("Lane_2_0_35Mesh244")
+
+[node name="Lane_2_0_40" type="MeshInstance3D" parent="."]
+position = Vector3(40, 0.012, 0)
+mesh = SubResource("Lane_2_0_40Mesh245")
+
+[node name="Lane_2_0_45" type="MeshInstance3D" parent="."]
+position = Vector3(45, 0.012, 0)
+mesh = SubResource("Lane_2_0_45Mesh246")
+
+[node name="Lane_2_0_50" type="MeshInstance3D" parent="."]
+position = Vector3(50, 0.012, 0)
+mesh = SubResource("Lane_2_0_50Mesh247")
+
+[node name="Lane_2_0_55" type="MeshInstance3D" parent="."]
+position = Vector3(55, 0.012, 0)
+mesh = SubResource("Lane_2_0_55Mesh248")
+
+[node name="Lane_2_0_60" type="MeshInstance3D" parent="."]
+position = Vector3(60, 0.012, 0)
+mesh = SubResource("Lane_2_0_60Mesh249")
+
+[node name="Lane_2_0_65" type="MeshInstance3D" parent="."]
+position = Vector3(65, 0.012, 0)
+mesh = SubResource("Lane_2_0_65Mesh250")
+
+[node name="Lane_2_0_70" type="MeshInstance3D" parent="."]
+position = Vector3(70, 0.012, 0)
+mesh = SubResource("Lane_2_0_70Mesh251")
+
+[node name="Lane_2_0_75" type="MeshInstance3D" parent="."]
+position = Vector3(75, 0.012, 0)
+mesh = SubResource("Lane_2_0_75Mesh252")
+
+[node name="Lane_2_0_80" type="MeshInstance3D" parent="."]
+position = Vector3(80, 0.012, 0)
+mesh = SubResource("Lane_2_0_80Mesh253")
+
+[node name="Lane_2_0_85" type="MeshInstance3D" parent="."]
+position = Vector3(85, 0.012, 0)
+mesh = SubResource("Lane_2_0_85Mesh254")
+
+[node name="Edge_2_0_10.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(50.0, 0.012, -6.5)
+mesh = SubResource("Edge_2_0_10_u002e_0__u002d_1Mesh255")
+
+[node name="Edge_2_0_10.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(50.0, 0.012, 6.5)
+mesh = SubResource("Edge_2_0_10_u002e_0_1Mesh256")
+
+[node name="Lane_2_0_110" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.012, 0)
+mesh = SubResource("Lane_2_0_110Mesh257")
+
+[node name="Lane_2_0_115" type="MeshInstance3D" parent="."]
+position = Vector3(115, 0.012, 0)
+mesh = SubResource("Lane_2_0_115Mesh258")
+
+[node name="Lane_2_0_120" type="MeshInstance3D" parent="."]
+position = Vector3(120, 0.012, 0)
+mesh = SubResource("Lane_2_0_120Mesh259")
+
+[node name="Lane_2_0_125" type="MeshInstance3D" parent="."]
+position = Vector3(125, 0.012, 0)
+mesh = SubResource("Lane_2_0_125Mesh260")
+
+[node name="Lane_2_0_130" type="MeshInstance3D" parent="."]
+position = Vector3(130, 0.012, 0)
+mesh = SubResource("Lane_2_0_130Mesh261")
+
+[node name="Lane_2_0_135" type="MeshInstance3D" parent="."]
+position = Vector3(135, 0.012, 0)
+mesh = SubResource("Lane_2_0_135Mesh262")
+
+[node name="Edge_2_0_110.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(125.0, 0.012, -6.5)
+mesh = SubResource("Edge_2_0_110_u002e_0__u002d_1Mesh263")
+
+[node name="Edge_2_0_110.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(125.0, 0.012, 6.5)
+mesh = SubResource("Edge_2_0_110_u002e_0_1Mesh264")
+
+[node name="Lane_2_100_-140" type="MeshInstance3D" parent="."]
+position = Vector3(-140, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_140Mesh265")
+
+[node name="Lane_2_100_-135" type="MeshInstance3D" parent="."]
+position = Vector3(-135, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_135Mesh266")
+
+[node name="Lane_2_100_-130" type="MeshInstance3D" parent="."]
+position = Vector3(-130, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_130Mesh267")
+
+[node name="Lane_2_100_-125" type="MeshInstance3D" parent="."]
+position = Vector3(-125, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_125Mesh268")
+
+[node name="Lane_2_100_-120" type="MeshInstance3D" parent="."]
+position = Vector3(-120, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_120Mesh269")
+
+[node name="Lane_2_100_-115" type="MeshInstance3D" parent="."]
+position = Vector3(-115, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_115Mesh270")
+
+[node name="Edge_2_100_-140_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-125.0, 0.012, 93.5)
+mesh = SubResource("Edge_2_100__u002d_140__u002d_1Mesh271")
+
+[node name="Edge_2_100_-140_1" type="MeshInstance3D" parent="."]
+position = Vector3(-125.0, 0.012, 106.5)
+mesh = SubResource("Edge_2_100__u002d_140_1Mesh272")
+
+[node name="Lane_2_100_-90" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_90Mesh273")
+
+[node name="Lane_2_100_-85" type="MeshInstance3D" parent="."]
+position = Vector3(-85, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_85Mesh274")
+
+[node name="Lane_2_100_-80" type="MeshInstance3D" parent="."]
+position = Vector3(-80, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_80Mesh275")
+
+[node name="Lane_2_100_-75" type="MeshInstance3D" parent="."]
+position = Vector3(-75, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_75Mesh276")
+
+[node name="Lane_2_100_-70" type="MeshInstance3D" parent="."]
+position = Vector3(-70, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_70Mesh277")
+
+[node name="Lane_2_100_-65" type="MeshInstance3D" parent="."]
+position = Vector3(-65, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_65Mesh278")
+
+[node name="Lane_2_100_-60" type="MeshInstance3D" parent="."]
+position = Vector3(-60, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_60Mesh279")
+
+[node name="Lane_2_100_-55" type="MeshInstance3D" parent="."]
+position = Vector3(-55, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_55Mesh280")
+
+[node name="Lane_2_100_-50" type="MeshInstance3D" parent="."]
+position = Vector3(-50, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_50Mesh281")
+
+[node name="Lane_2_100_-45" type="MeshInstance3D" parent="."]
+position = Vector3(-45, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_45Mesh282")
+
+[node name="Lane_2_100_-40" type="MeshInstance3D" parent="."]
+position = Vector3(-40, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_40Mesh283")
+
+[node name="Lane_2_100_-35" type="MeshInstance3D" parent="."]
+position = Vector3(-35, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_35Mesh284")
+
+[node name="Lane_2_100_-30" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_30Mesh285")
+
+[node name="Lane_2_100_-25" type="MeshInstance3D" parent="."]
+position = Vector3(-25, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_25Mesh286")
+
+[node name="Lane_2_100_-20" type="MeshInstance3D" parent="."]
+position = Vector3(-20, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_20Mesh287")
+
+[node name="Lane_2_100_-15" type="MeshInstance3D" parent="."]
+position = Vector3(-15, 0.012, 100)
+mesh = SubResource("Lane_2_100__u002d_15Mesh288")
+
+[node name="Edge_2_100_-90.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-50.0, 0.012, 93.5)
+mesh = SubResource("Edge_2_100__u002d_90_u002e_0__u002d_1Mesh289")
+
+[node name="Edge_2_100_-90.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(-50.0, 0.012, 106.5)
+mesh = SubResource("Edge_2_100__u002d_90_u002e_0_1Mesh290")
+
+[node name="Lane_2_100_10" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.012, 100)
+mesh = SubResource("Lane_2_100_10Mesh291")
+
+[node name="Lane_2_100_15" type="MeshInstance3D" parent="."]
+position = Vector3(15, 0.012, 100)
+mesh = SubResource("Lane_2_100_15Mesh292")
+
+[node name="Lane_2_100_20" type="MeshInstance3D" parent="."]
+position = Vector3(20, 0.012, 100)
+mesh = SubResource("Lane_2_100_20Mesh293")
+
+[node name="Lane_2_100_25" type="MeshInstance3D" parent="."]
+position = Vector3(25, 0.012, 100)
+mesh = SubResource("Lane_2_100_25Mesh294")
+
+[node name="Lane_2_100_30" type="MeshInstance3D" parent="."]
+position = Vector3(30, 0.012, 100)
+mesh = SubResource("Lane_2_100_30Mesh295")
+
+[node name="Lane_2_100_35" type="MeshInstance3D" parent="."]
+position = Vector3(35, 0.012, 100)
+mesh = SubResource("Lane_2_100_35Mesh296")
+
+[node name="Lane_2_100_40" type="MeshInstance3D" parent="."]
+position = Vector3(40, 0.012, 100)
+mesh = SubResource("Lane_2_100_40Mesh297")
+
+[node name="Lane_2_100_45" type="MeshInstance3D" parent="."]
+position = Vector3(45, 0.012, 100)
+mesh = SubResource("Lane_2_100_45Mesh298")
+
+[node name="Lane_2_100_50" type="MeshInstance3D" parent="."]
+position = Vector3(50, 0.012, 100)
+mesh = SubResource("Lane_2_100_50Mesh299")
+
+[node name="Lane_2_100_55" type="MeshInstance3D" parent="."]
+position = Vector3(55, 0.012, 100)
+mesh = SubResource("Lane_2_100_55Mesh300")
+
+[node name="Lane_2_100_60" type="MeshInstance3D" parent="."]
+position = Vector3(60, 0.012, 100)
+mesh = SubResource("Lane_2_100_60Mesh301")
+
+[node name="Lane_2_100_65" type="MeshInstance3D" parent="."]
+position = Vector3(65, 0.012, 100)
+mesh = SubResource("Lane_2_100_65Mesh302")
+
+[node name="Lane_2_100_70" type="MeshInstance3D" parent="."]
+position = Vector3(70, 0.012, 100)
+mesh = SubResource("Lane_2_100_70Mesh303")
+
+[node name="Lane_2_100_75" type="MeshInstance3D" parent="."]
+position = Vector3(75, 0.012, 100)
+mesh = SubResource("Lane_2_100_75Mesh304")
+
+[node name="Lane_2_100_80" type="MeshInstance3D" parent="."]
+position = Vector3(80, 0.012, 100)
+mesh = SubResource("Lane_2_100_80Mesh305")
+
+[node name="Lane_2_100_85" type="MeshInstance3D" parent="."]
+position = Vector3(85, 0.012, 100)
+mesh = SubResource("Lane_2_100_85Mesh306")
+
+[node name="Edge_2_100_10.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(50.0, 0.012, 93.5)
+mesh = SubResource("Edge_2_100_10_u002e_0__u002d_1Mesh307")
+
+[node name="Edge_2_100_10.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(50.0, 0.012, 106.5)
+mesh = SubResource("Edge_2_100_10_u002e_0_1Mesh308")
+
+[node name="Lane_2_100_110" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.012, 100)
+mesh = SubResource("Lane_2_100_110Mesh309")
+
+[node name="Lane_2_100_115" type="MeshInstance3D" parent="."]
+position = Vector3(115, 0.012, 100)
+mesh = SubResource("Lane_2_100_115Mesh310")
+
+[node name="Lane_2_100_120" type="MeshInstance3D" parent="."]
+position = Vector3(120, 0.012, 100)
+mesh = SubResource("Lane_2_100_120Mesh311")
+
+[node name="Lane_2_100_125" type="MeshInstance3D" parent="."]
+position = Vector3(125, 0.012, 100)
+mesh = SubResource("Lane_2_100_125Mesh312")
+
+[node name="Lane_2_100_130" type="MeshInstance3D" parent="."]
+position = Vector3(130, 0.012, 100)
+mesh = SubResource("Lane_2_100_130Mesh313")
+
+[node name="Lane_2_100_135" type="MeshInstance3D" parent="."]
+position = Vector3(135, 0.012, 100)
+mesh = SubResource("Lane_2_100_135Mesh314")
+
+[node name="Edge_2_100_110.0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(125.0, 0.012, 93.5)
+mesh = SubResource("Edge_2_100_110_u002e_0__u002d_1Mesh315")
+
+[node name="Edge_2_100_110.0_1" type="MeshInstance3D" parent="."]
+position = Vector3(125.0, 0.012, 106.5)
+mesh = SubResource("Edge_2_100_110_u002e_0_1Mesh316")
+
+[node name="CrossX_-100_-100_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-105, 0.018, -110)
+mesh = SubResource("CrossX__u002d_100__u002d_100__u002d_1__u002d_5Mesh317")
+
+[node name="CrossZ_-100_-100_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, -105)
+mesh = SubResource("CrossZ__u002d_100__u002d_100__u002d_1__u002d_5Mesh318")
+
+[node name="CrossX_-100_-100_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-103, 0.018, -110)
+mesh = SubResource("CrossX__u002d_100__u002d_100__u002d_1__u002d_3Mesh319")
+
+[node name="CrossZ_-100_-100_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, -103)
+mesh = SubResource("CrossZ__u002d_100__u002d_100__u002d_1__u002d_3Mesh320")
+
+[node name="CrossX_-100_-100_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-101, 0.018, -110)
+mesh = SubResource("CrossX__u002d_100__u002d_100__u002d_1__u002d_1Mesh321")
+
+[node name="CrossZ_-100_-100_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, -101)
+mesh = SubResource("CrossZ__u002d_100__u002d_100__u002d_1__u002d_1Mesh322")
+
+[node name="CrossX_-100_-100_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-99, 0.018, -110)
+mesh = SubResource("CrossX__u002d_100__u002d_100__u002d_1_1Mesh323")
+
+[node name="CrossZ_-100_-100_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, -99)
+mesh = SubResource("CrossZ__u002d_100__u002d_100__u002d_1_1Mesh324")
+
+[node name="CrossX_-100_-100_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-97, 0.018, -110)
+mesh = SubResource("CrossX__u002d_100__u002d_100__u002d_1_3Mesh325")
+
+[node name="CrossZ_-100_-100_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, -97)
+mesh = SubResource("CrossZ__u002d_100__u002d_100__u002d_1_3Mesh326")
+
+[node name="CrossX_-100_-100_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-95, 0.018, -110)
+mesh = SubResource("CrossX__u002d_100__u002d_100__u002d_1_5Mesh327")
+
+[node name="CrossZ_-100_-100_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, -95)
+mesh = SubResource("CrossZ__u002d_100__u002d_100__u002d_1_5Mesh328")
+
+[node name="CrossX_-100_-100_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-105, 0.018, -90)
+mesh = SubResource("CrossX__u002d_100__u002d_100_1__u002d_5Mesh329")
+
+[node name="CrossZ_-100_-100_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, -105)
+mesh = SubResource("CrossZ__u002d_100__u002d_100_1__u002d_5Mesh330")
+
+[node name="CrossX_-100_-100_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-103, 0.018, -90)
+mesh = SubResource("CrossX__u002d_100__u002d_100_1__u002d_3Mesh331")
+
+[node name="CrossZ_-100_-100_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, -103)
+mesh = SubResource("CrossZ__u002d_100__u002d_100_1__u002d_3Mesh332")
+
+[node name="CrossX_-100_-100_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-101, 0.018, -90)
+mesh = SubResource("CrossX__u002d_100__u002d_100_1__u002d_1Mesh333")
+
+[node name="CrossZ_-100_-100_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, -101)
+mesh = SubResource("CrossZ__u002d_100__u002d_100_1__u002d_1Mesh334")
+
+[node name="CrossX_-100_-100_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-99, 0.018, -90)
+mesh = SubResource("CrossX__u002d_100__u002d_100_1_1Mesh335")
+
+[node name="CrossZ_-100_-100_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, -99)
+mesh = SubResource("CrossZ__u002d_100__u002d_100_1_1Mesh336")
+
+[node name="CrossX_-100_-100_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-97, 0.018, -90)
+mesh = SubResource("CrossX__u002d_100__u002d_100_1_3Mesh337")
+
+[node name="CrossZ_-100_-100_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, -97)
+mesh = SubResource("CrossZ__u002d_100__u002d_100_1_3Mesh338")
+
+[node name="CrossX_-100_-100_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-95, 0.018, -90)
+mesh = SubResource("CrossX__u002d_100__u002d_100_1_5Mesh339")
+
+[node name="CrossZ_-100_-100_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, -95)
+mesh = SubResource("CrossZ__u002d_100__u002d_100_1_5Mesh340")
+
+[node name="Signal_-100_-100_-1" type="Entity3D" parent="."]
+position = Vector3(-110, 0.16, -112)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_-100_-100_-1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_-100_-100_-1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_-100_-100_-1/Collision"]
+shape = SubResource("PropHull341")
+
+[node name="Signal_-100_-100_1" type="Entity3D" parent="."]
+position = Vector3(-90, 0.16, -88)
+rotation = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_-100_-100_1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_-100_-100_1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_-100_-100_1/Collision"]
+shape = SubResource("PropHull342")
+
+[node name="CrossX_-100_0_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-105, 0.018, -10)
+mesh = SubResource("CrossX__u002d_100_0__u002d_1__u002d_5Mesh343")
+
+[node name="CrossZ_-100_0_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, -5)
+mesh = SubResource("CrossZ__u002d_100_0__u002d_1__u002d_5Mesh344")
+
+[node name="CrossX_-100_0_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-103, 0.018, -10)
+mesh = SubResource("CrossX__u002d_100_0__u002d_1__u002d_3Mesh345")
+
+[node name="CrossZ_-100_0_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, -3)
+mesh = SubResource("CrossZ__u002d_100_0__u002d_1__u002d_3Mesh346")
+
+[node name="CrossX_-100_0_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-101, 0.018, -10)
+mesh = SubResource("CrossX__u002d_100_0__u002d_1__u002d_1Mesh347")
+
+[node name="CrossZ_-100_0_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, -1)
+mesh = SubResource("CrossZ__u002d_100_0__u002d_1__u002d_1Mesh348")
+
+[node name="CrossX_-100_0_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-99, 0.018, -10)
+mesh = SubResource("CrossX__u002d_100_0__u002d_1_1Mesh349")
+
+[node name="CrossZ_-100_0_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, 1)
+mesh = SubResource("CrossZ__u002d_100_0__u002d_1_1Mesh350")
+
+[node name="CrossX_-100_0_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-97, 0.018, -10)
+mesh = SubResource("CrossX__u002d_100_0__u002d_1_3Mesh351")
+
+[node name="CrossZ_-100_0_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, 3)
+mesh = SubResource("CrossZ__u002d_100_0__u002d_1_3Mesh352")
+
+[node name="CrossX_-100_0_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-95, 0.018, -10)
+mesh = SubResource("CrossX__u002d_100_0__u002d_1_5Mesh353")
+
+[node name="CrossZ_-100_0_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, 5)
+mesh = SubResource("CrossZ__u002d_100_0__u002d_1_5Mesh354")
+
+[node name="CrossX_-100_0_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-105, 0.018, 10)
+mesh = SubResource("CrossX__u002d_100_0_1__u002d_5Mesh355")
+
+[node name="CrossZ_-100_0_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, -5)
+mesh = SubResource("CrossZ__u002d_100_0_1__u002d_5Mesh356")
+
+[node name="CrossX_-100_0_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-103, 0.018, 10)
+mesh = SubResource("CrossX__u002d_100_0_1__u002d_3Mesh357")
+
+[node name="CrossZ_-100_0_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, -3)
+mesh = SubResource("CrossZ__u002d_100_0_1__u002d_3Mesh358")
+
+[node name="CrossX_-100_0_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-101, 0.018, 10)
+mesh = SubResource("CrossX__u002d_100_0_1__u002d_1Mesh359")
+
+[node name="CrossZ_-100_0_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, -1)
+mesh = SubResource("CrossZ__u002d_100_0_1__u002d_1Mesh360")
+
+[node name="CrossX_-100_0_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-99, 0.018, 10)
+mesh = SubResource("CrossX__u002d_100_0_1_1Mesh361")
+
+[node name="CrossZ_-100_0_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, 1)
+mesh = SubResource("CrossZ__u002d_100_0_1_1Mesh362")
+
+[node name="CrossX_-100_0_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-97, 0.018, 10)
+mesh = SubResource("CrossX__u002d_100_0_1_3Mesh363")
+
+[node name="CrossZ_-100_0_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, 3)
+mesh = SubResource("CrossZ__u002d_100_0_1_3Mesh364")
+
+[node name="CrossX_-100_0_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-95, 0.018, 10)
+mesh = SubResource("CrossX__u002d_100_0_1_5Mesh365")
+
+[node name="CrossZ_-100_0_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, 5)
+mesh = SubResource("CrossZ__u002d_100_0_1_5Mesh366")
+
+[node name="Signal_-100_0_-1" type="Entity3D" parent="."]
+position = Vector3(-110, 0.16, -12)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_-100_0_-1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_-100_0_-1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_-100_0_-1/Collision"]
+shape = SubResource("PropHull367")
+
+[node name="Signal_-100_0_1" type="Entity3D" parent="."]
+position = Vector3(-90, 0.16, 12)
+rotation = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_-100_0_1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_-100_0_1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_-100_0_1/Collision"]
+shape = SubResource("PropHull368")
+
+[node name="CrossX_-100_100_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-105, 0.018, 90)
+mesh = SubResource("CrossX__u002d_100_100__u002d_1__u002d_5Mesh369")
+
+[node name="CrossZ_-100_100_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, 95)
+mesh = SubResource("CrossZ__u002d_100_100__u002d_1__u002d_5Mesh370")
+
+[node name="CrossX_-100_100_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-103, 0.018, 90)
+mesh = SubResource("CrossX__u002d_100_100__u002d_1__u002d_3Mesh371")
+
+[node name="CrossZ_-100_100_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, 97)
+mesh = SubResource("CrossZ__u002d_100_100__u002d_1__u002d_3Mesh372")
+
+[node name="CrossX_-100_100_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-101, 0.018, 90)
+mesh = SubResource("CrossX__u002d_100_100__u002d_1__u002d_1Mesh373")
+
+[node name="CrossZ_-100_100_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, 99)
+mesh = SubResource("CrossZ__u002d_100_100__u002d_1__u002d_1Mesh374")
+
+[node name="CrossX_-100_100_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-99, 0.018, 90)
+mesh = SubResource("CrossX__u002d_100_100__u002d_1_1Mesh375")
+
+[node name="CrossZ_-100_100_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, 101)
+mesh = SubResource("CrossZ__u002d_100_100__u002d_1_1Mesh376")
+
+[node name="CrossX_-100_100_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-97, 0.018, 90)
+mesh = SubResource("CrossX__u002d_100_100__u002d_1_3Mesh377")
+
+[node name="CrossZ_-100_100_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, 103)
+mesh = SubResource("CrossZ__u002d_100_100__u002d_1_3Mesh378")
+
+[node name="CrossX_-100_100_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-95, 0.018, 90)
+mesh = SubResource("CrossX__u002d_100_100__u002d_1_5Mesh379")
+
+[node name="CrossZ_-100_100_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-110, 0.018, 105)
+mesh = SubResource("CrossZ__u002d_100_100__u002d_1_5Mesh380")
+
+[node name="CrossX_-100_100_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-105, 0.018, 110)
+mesh = SubResource("CrossX__u002d_100_100_1__u002d_5Mesh381")
+
+[node name="CrossZ_-100_100_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, 95)
+mesh = SubResource("CrossZ__u002d_100_100_1__u002d_5Mesh382")
+
+[node name="CrossX_-100_100_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-103, 0.018, 110)
+mesh = SubResource("CrossX__u002d_100_100_1__u002d_3Mesh383")
+
+[node name="CrossZ_-100_100_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, 97)
+mesh = SubResource("CrossZ__u002d_100_100_1__u002d_3Mesh384")
+
+[node name="CrossX_-100_100_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-101, 0.018, 110)
+mesh = SubResource("CrossX__u002d_100_100_1__u002d_1Mesh385")
+
+[node name="CrossZ_-100_100_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, 99)
+mesh = SubResource("CrossZ__u002d_100_100_1__u002d_1Mesh386")
+
+[node name="CrossX_-100_100_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-99, 0.018, 110)
+mesh = SubResource("CrossX__u002d_100_100_1_1Mesh387")
+
+[node name="CrossZ_-100_100_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, 101)
+mesh = SubResource("CrossZ__u002d_100_100_1_1Mesh388")
+
+[node name="CrossX_-100_100_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-97, 0.018, 110)
+mesh = SubResource("CrossX__u002d_100_100_1_3Mesh389")
+
+[node name="CrossZ_-100_100_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, 103)
+mesh = SubResource("CrossZ__u002d_100_100_1_3Mesh390")
+
+[node name="CrossX_-100_100_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-95, 0.018, 110)
+mesh = SubResource("CrossX__u002d_100_100_1_5Mesh391")
+
+[node name="CrossZ_-100_100_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-90, 0.018, 105)
+mesh = SubResource("CrossZ__u002d_100_100_1_5Mesh392")
+
+[node name="Signal_-100_100_-1" type="Entity3D" parent="."]
+position = Vector3(-110, 0.16, 88)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_-100_100_-1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_-100_100_-1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_-100_100_-1/Collision"]
+shape = SubResource("PropHull393")
+
+[node name="Signal_-100_100_1" type="Entity3D" parent="."]
+position = Vector3(-90, 0.16, 112)
+rotation = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_-100_100_1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_-100_100_1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_-100_100_1/Collision"]
+shape = SubResource("PropHull394")
+
+[node name="CrossX_0_-100_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-5, 0.018, -110)
+mesh = SubResource("CrossX_0__u002d_100__u002d_1__u002d_5Mesh395")
+
+[node name="CrossZ_0_-100_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, -105)
+mesh = SubResource("CrossZ_0__u002d_100__u002d_1__u002d_5Mesh396")
+
+[node name="CrossX_0_-100_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-3, 0.018, -110)
+mesh = SubResource("CrossX_0__u002d_100__u002d_1__u002d_3Mesh397")
+
+[node name="CrossZ_0_-100_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, -103)
+mesh = SubResource("CrossZ_0__u002d_100__u002d_1__u002d_3Mesh398")
+
+[node name="CrossX_0_-100_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.018, -110)
+mesh = SubResource("CrossX_0__u002d_100__u002d_1__u002d_1Mesh399")
+
+[node name="CrossZ_0_-100_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, -101)
+mesh = SubResource("CrossZ_0__u002d_100__u002d_1__u002d_1Mesh400")
+
+[node name="CrossX_0_-100_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.018, -110)
+mesh = SubResource("CrossX_0__u002d_100__u002d_1_1Mesh401")
+
+[node name="CrossZ_0_-100_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, -99)
+mesh = SubResource("CrossZ_0__u002d_100__u002d_1_1Mesh402")
+
+[node name="CrossX_0_-100_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(3, 0.018, -110)
+mesh = SubResource("CrossX_0__u002d_100__u002d_1_3Mesh403")
+
+[node name="CrossZ_0_-100_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, -97)
+mesh = SubResource("CrossZ_0__u002d_100__u002d_1_3Mesh404")
+
+[node name="CrossX_0_-100_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(5, 0.018, -110)
+mesh = SubResource("CrossX_0__u002d_100__u002d_1_5Mesh405")
+
+[node name="CrossZ_0_-100_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, -95)
+mesh = SubResource("CrossZ_0__u002d_100__u002d_1_5Mesh406")
+
+[node name="CrossX_0_-100_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-5, 0.018, -90)
+mesh = SubResource("CrossX_0__u002d_100_1__u002d_5Mesh407")
+
+[node name="CrossZ_0_-100_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, -105)
+mesh = SubResource("CrossZ_0__u002d_100_1__u002d_5Mesh408")
+
+[node name="CrossX_0_-100_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-3, 0.018, -90)
+mesh = SubResource("CrossX_0__u002d_100_1__u002d_3Mesh409")
+
+[node name="CrossZ_0_-100_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, -103)
+mesh = SubResource("CrossZ_0__u002d_100_1__u002d_3Mesh410")
+
+[node name="CrossX_0_-100_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.018, -90)
+mesh = SubResource("CrossX_0__u002d_100_1__u002d_1Mesh411")
+
+[node name="CrossZ_0_-100_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, -101)
+mesh = SubResource("CrossZ_0__u002d_100_1__u002d_1Mesh412")
+
+[node name="CrossX_0_-100_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.018, -90)
+mesh = SubResource("CrossX_0__u002d_100_1_1Mesh413")
+
+[node name="CrossZ_0_-100_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, -99)
+mesh = SubResource("CrossZ_0__u002d_100_1_1Mesh414")
+
+[node name="CrossX_0_-100_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(3, 0.018, -90)
+mesh = SubResource("CrossX_0__u002d_100_1_3Mesh415")
+
+[node name="CrossZ_0_-100_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, -97)
+mesh = SubResource("CrossZ_0__u002d_100_1_3Mesh416")
+
+[node name="CrossX_0_-100_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(5, 0.018, -90)
+mesh = SubResource("CrossX_0__u002d_100_1_5Mesh417")
+
+[node name="CrossZ_0_-100_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, -95)
+mesh = SubResource("CrossZ_0__u002d_100_1_5Mesh418")
+
+[node name="Signal_0_-100_-1" type="Entity3D" parent="."]
+position = Vector3(-10, 0.16, -112)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_0_-100_-1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_0_-100_-1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_0_-100_-1/Collision"]
+shape = SubResource("PropHull419")
+
+[node name="Signal_0_-100_1" type="Entity3D" parent="."]
+position = Vector3(10, 0.16, -88)
+rotation = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_0_-100_1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_0_-100_1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_0_-100_1/Collision"]
+shape = SubResource("PropHull420")
+
+[node name="CrossX_0_0_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-5, 0.018, -10)
+mesh = SubResource("CrossX_0_0__u002d_1__u002d_5Mesh421")
+
+[node name="CrossZ_0_0_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, -5)
+mesh = SubResource("CrossZ_0_0__u002d_1__u002d_5Mesh422")
+
+[node name="CrossX_0_0_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-3, 0.018, -10)
+mesh = SubResource("CrossX_0_0__u002d_1__u002d_3Mesh423")
+
+[node name="CrossZ_0_0_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, -3)
+mesh = SubResource("CrossZ_0_0__u002d_1__u002d_3Mesh424")
+
+[node name="CrossX_0_0_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.018, -10)
+mesh = SubResource("CrossX_0_0__u002d_1__u002d_1Mesh425")
+
+[node name="CrossZ_0_0_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, -1)
+mesh = SubResource("CrossZ_0_0__u002d_1__u002d_1Mesh426")
+
+[node name="CrossX_0_0_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.018, -10)
+mesh = SubResource("CrossX_0_0__u002d_1_1Mesh427")
+
+[node name="CrossZ_0_0_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, 1)
+mesh = SubResource("CrossZ_0_0__u002d_1_1Mesh428")
+
+[node name="CrossX_0_0_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(3, 0.018, -10)
+mesh = SubResource("CrossX_0_0__u002d_1_3Mesh429")
+
+[node name="CrossZ_0_0_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, 3)
+mesh = SubResource("CrossZ_0_0__u002d_1_3Mesh430")
+
+[node name="CrossX_0_0_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(5, 0.018, -10)
+mesh = SubResource("CrossX_0_0__u002d_1_5Mesh431")
+
+[node name="CrossZ_0_0_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, 5)
+mesh = SubResource("CrossZ_0_0__u002d_1_5Mesh432")
+
+[node name="CrossX_0_0_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-5, 0.018, 10)
+mesh = SubResource("CrossX_0_0_1__u002d_5Mesh433")
+
+[node name="CrossZ_0_0_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, -5)
+mesh = SubResource("CrossZ_0_0_1__u002d_5Mesh434")
+
+[node name="CrossX_0_0_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-3, 0.018, 10)
+mesh = SubResource("CrossX_0_0_1__u002d_3Mesh435")
+
+[node name="CrossZ_0_0_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, -3)
+mesh = SubResource("CrossZ_0_0_1__u002d_3Mesh436")
+
+[node name="CrossX_0_0_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.018, 10)
+mesh = SubResource("CrossX_0_0_1__u002d_1Mesh437")
+
+[node name="CrossZ_0_0_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, -1)
+mesh = SubResource("CrossZ_0_0_1__u002d_1Mesh438")
+
+[node name="CrossX_0_0_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.018, 10)
+mesh = SubResource("CrossX_0_0_1_1Mesh439")
+
+[node name="CrossZ_0_0_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, 1)
+mesh = SubResource("CrossZ_0_0_1_1Mesh440")
+
+[node name="CrossX_0_0_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(3, 0.018, 10)
+mesh = SubResource("CrossX_0_0_1_3Mesh441")
+
+[node name="CrossZ_0_0_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, 3)
+mesh = SubResource("CrossZ_0_0_1_3Mesh442")
+
+[node name="CrossX_0_0_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(5, 0.018, 10)
+mesh = SubResource("CrossX_0_0_1_5Mesh443")
+
+[node name="CrossZ_0_0_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, 5)
+mesh = SubResource("CrossZ_0_0_1_5Mesh444")
+
+[node name="Signal_0_0_-1" type="Entity3D" parent="."]
+position = Vector3(-10, 0.16, -12)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_0_0_-1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_0_0_-1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_0_0_-1/Collision"]
+shape = SubResource("PropHull445")
+
+[node name="Signal_0_0_1" type="Entity3D" parent="."]
+position = Vector3(10, 0.16, 12)
+rotation = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_0_0_1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_0_0_1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_0_0_1/Collision"]
+shape = SubResource("PropHull446")
+
+[node name="CrossX_0_100_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-5, 0.018, 90)
+mesh = SubResource("CrossX_0_100__u002d_1__u002d_5Mesh447")
+
+[node name="CrossZ_0_100_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, 95)
+mesh = SubResource("CrossZ_0_100__u002d_1__u002d_5Mesh448")
+
+[node name="CrossX_0_100_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-3, 0.018, 90)
+mesh = SubResource("CrossX_0_100__u002d_1__u002d_3Mesh449")
+
+[node name="CrossZ_0_100_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, 97)
+mesh = SubResource("CrossZ_0_100__u002d_1__u002d_3Mesh450")
+
+[node name="CrossX_0_100_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.018, 90)
+mesh = SubResource("CrossX_0_100__u002d_1__u002d_1Mesh451")
+
+[node name="CrossZ_0_100_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, 99)
+mesh = SubResource("CrossZ_0_100__u002d_1__u002d_1Mesh452")
+
+[node name="CrossX_0_100_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.018, 90)
+mesh = SubResource("CrossX_0_100__u002d_1_1Mesh453")
+
+[node name="CrossZ_0_100_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, 101)
+mesh = SubResource("CrossZ_0_100__u002d_1_1Mesh454")
+
+[node name="CrossX_0_100_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(3, 0.018, 90)
+mesh = SubResource("CrossX_0_100__u002d_1_3Mesh455")
+
+[node name="CrossZ_0_100_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, 103)
+mesh = SubResource("CrossZ_0_100__u002d_1_3Mesh456")
+
+[node name="CrossX_0_100_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(5, 0.018, 90)
+mesh = SubResource("CrossX_0_100__u002d_1_5Mesh457")
+
+[node name="CrossZ_0_100_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 0.018, 105)
+mesh = SubResource("CrossZ_0_100__u002d_1_5Mesh458")
+
+[node name="CrossX_0_100_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(-5, 0.018, 110)
+mesh = SubResource("CrossX_0_100_1__u002d_5Mesh459")
+
+[node name="CrossZ_0_100_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, 95)
+mesh = SubResource("CrossZ_0_100_1__u002d_5Mesh460")
+
+[node name="CrossX_0_100_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(-3, 0.018, 110)
+mesh = SubResource("CrossX_0_100_1__u002d_3Mesh461")
+
+[node name="CrossZ_0_100_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, 97)
+mesh = SubResource("CrossZ_0_100_1__u002d_3Mesh462")
+
+[node name="CrossX_0_100_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.018, 110)
+mesh = SubResource("CrossX_0_100_1__u002d_1Mesh463")
+
+[node name="CrossZ_0_100_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, 99)
+mesh = SubResource("CrossZ_0_100_1__u002d_1Mesh464")
+
+[node name="CrossX_0_100_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.018, 110)
+mesh = SubResource("CrossX_0_100_1_1Mesh465")
+
+[node name="CrossZ_0_100_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, 101)
+mesh = SubResource("CrossZ_0_100_1_1Mesh466")
+
+[node name="CrossX_0_100_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(3, 0.018, 110)
+mesh = SubResource("CrossX_0_100_1_3Mesh467")
+
+[node name="CrossZ_0_100_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, 103)
+mesh = SubResource("CrossZ_0_100_1_3Mesh468")
+
+[node name="CrossX_0_100_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(5, 0.018, 110)
+mesh = SubResource("CrossX_0_100_1_5Mesh469")
+
+[node name="CrossZ_0_100_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(10, 0.018, 105)
+mesh = SubResource("CrossZ_0_100_1_5Mesh470")
+
+[node name="Signal_0_100_-1" type="Entity3D" parent="."]
+position = Vector3(-10, 0.16, 88)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_0_100_-1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_0_100_-1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_0_100_-1/Collision"]
+shape = SubResource("PropHull471")
+
+[node name="Signal_0_100_1" type="Entity3D" parent="."]
+position = Vector3(10, 0.16, 112)
+rotation = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_0_100_1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_0_100_1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_0_100_1/Collision"]
+shape = SubResource("PropHull472")
+
+[node name="CrossX_100_-100_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(95, 0.018, -110)
+mesh = SubResource("CrossX_100__u002d_100__u002d_1__u002d_5Mesh473")
+
+[node name="CrossZ_100_-100_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, -105)
+mesh = SubResource("CrossZ_100__u002d_100__u002d_1__u002d_5Mesh474")
+
+[node name="CrossX_100_-100_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(97, 0.018, -110)
+mesh = SubResource("CrossX_100__u002d_100__u002d_1__u002d_3Mesh475")
+
+[node name="CrossZ_100_-100_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, -103)
+mesh = SubResource("CrossZ_100__u002d_100__u002d_1__u002d_3Mesh476")
+
+[node name="CrossX_100_-100_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(99, 0.018, -110)
+mesh = SubResource("CrossX_100__u002d_100__u002d_1__u002d_1Mesh477")
+
+[node name="CrossZ_100_-100_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, -101)
+mesh = SubResource("CrossZ_100__u002d_100__u002d_1__u002d_1Mesh478")
+
+[node name="CrossX_100_-100_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(101, 0.018, -110)
+mesh = SubResource("CrossX_100__u002d_100__u002d_1_1Mesh479")
+
+[node name="CrossZ_100_-100_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, -99)
+mesh = SubResource("CrossZ_100__u002d_100__u002d_1_1Mesh480")
+
+[node name="CrossX_100_-100_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(103, 0.018, -110)
+mesh = SubResource("CrossX_100__u002d_100__u002d_1_3Mesh481")
+
+[node name="CrossZ_100_-100_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, -97)
+mesh = SubResource("CrossZ_100__u002d_100__u002d_1_3Mesh482")
+
+[node name="CrossX_100_-100_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(105, 0.018, -110)
+mesh = SubResource("CrossX_100__u002d_100__u002d_1_5Mesh483")
+
+[node name="CrossZ_100_-100_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, -95)
+mesh = SubResource("CrossZ_100__u002d_100__u002d_1_5Mesh484")
+
+[node name="CrossX_100_-100_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(95, 0.018, -90)
+mesh = SubResource("CrossX_100__u002d_100_1__u002d_5Mesh485")
+
+[node name="CrossZ_100_-100_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, -105)
+mesh = SubResource("CrossZ_100__u002d_100_1__u002d_5Mesh486")
+
+[node name="CrossX_100_-100_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(97, 0.018, -90)
+mesh = SubResource("CrossX_100__u002d_100_1__u002d_3Mesh487")
+
+[node name="CrossZ_100_-100_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, -103)
+mesh = SubResource("CrossZ_100__u002d_100_1__u002d_3Mesh488")
+
+[node name="CrossX_100_-100_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(99, 0.018, -90)
+mesh = SubResource("CrossX_100__u002d_100_1__u002d_1Mesh489")
+
+[node name="CrossZ_100_-100_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, -101)
+mesh = SubResource("CrossZ_100__u002d_100_1__u002d_1Mesh490")
+
+[node name="CrossX_100_-100_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(101, 0.018, -90)
+mesh = SubResource("CrossX_100__u002d_100_1_1Mesh491")
+
+[node name="CrossZ_100_-100_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, -99)
+mesh = SubResource("CrossZ_100__u002d_100_1_1Mesh492")
+
+[node name="CrossX_100_-100_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(103, 0.018, -90)
+mesh = SubResource("CrossX_100__u002d_100_1_3Mesh493")
+
+[node name="CrossZ_100_-100_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, -97)
+mesh = SubResource("CrossZ_100__u002d_100_1_3Mesh494")
+
+[node name="CrossX_100_-100_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(105, 0.018, -90)
+mesh = SubResource("CrossX_100__u002d_100_1_5Mesh495")
+
+[node name="CrossZ_100_-100_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, -95)
+mesh = SubResource("CrossZ_100__u002d_100_1_5Mesh496")
+
+[node name="Signal_100_-100_-1" type="Entity3D" parent="."]
+position = Vector3(90, 0.16, -112)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_100_-100_-1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_100_-100_-1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_100_-100_-1/Collision"]
+shape = SubResource("PropHull497")
+
+[node name="Signal_100_-100_1" type="Entity3D" parent="."]
+position = Vector3(110, 0.16, -88)
+rotation = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_100_-100_1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_100_-100_1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_100_-100_1/Collision"]
+shape = SubResource("PropHull498")
+
+[node name="CrossX_100_0_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(95, 0.018, -10)
+mesh = SubResource("CrossX_100_0__u002d_1__u002d_5Mesh499")
+
+[node name="CrossZ_100_0_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, -5)
+mesh = SubResource("CrossZ_100_0__u002d_1__u002d_5Mesh500")
+
+[node name="CrossX_100_0_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(97, 0.018, -10)
+mesh = SubResource("CrossX_100_0__u002d_1__u002d_3Mesh501")
+
+[node name="CrossZ_100_0_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, -3)
+mesh = SubResource("CrossZ_100_0__u002d_1__u002d_3Mesh502")
+
+[node name="CrossX_100_0_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(99, 0.018, -10)
+mesh = SubResource("CrossX_100_0__u002d_1__u002d_1Mesh503")
+
+[node name="CrossZ_100_0_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, -1)
+mesh = SubResource("CrossZ_100_0__u002d_1__u002d_1Mesh504")
+
+[node name="CrossX_100_0_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(101, 0.018, -10)
+mesh = SubResource("CrossX_100_0__u002d_1_1Mesh505")
+
+[node name="CrossZ_100_0_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, 1)
+mesh = SubResource("CrossZ_100_0__u002d_1_1Mesh506")
+
+[node name="CrossX_100_0_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(103, 0.018, -10)
+mesh = SubResource("CrossX_100_0__u002d_1_3Mesh507")
+
+[node name="CrossZ_100_0_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, 3)
+mesh = SubResource("CrossZ_100_0__u002d_1_3Mesh508")
+
+[node name="CrossX_100_0_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(105, 0.018, -10)
+mesh = SubResource("CrossX_100_0__u002d_1_5Mesh509")
+
+[node name="CrossZ_100_0_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, 5)
+mesh = SubResource("CrossZ_100_0__u002d_1_5Mesh510")
+
+[node name="CrossX_100_0_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(95, 0.018, 10)
+mesh = SubResource("CrossX_100_0_1__u002d_5Mesh511")
+
+[node name="CrossZ_100_0_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, -5)
+mesh = SubResource("CrossZ_100_0_1__u002d_5Mesh512")
+
+[node name="CrossX_100_0_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(97, 0.018, 10)
+mesh = SubResource("CrossX_100_0_1__u002d_3Mesh513")
+
+[node name="CrossZ_100_0_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, -3)
+mesh = SubResource("CrossZ_100_0_1__u002d_3Mesh514")
+
+[node name="CrossX_100_0_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(99, 0.018, 10)
+mesh = SubResource("CrossX_100_0_1__u002d_1Mesh515")
+
+[node name="CrossZ_100_0_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, -1)
+mesh = SubResource("CrossZ_100_0_1__u002d_1Mesh516")
+
+[node name="CrossX_100_0_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(101, 0.018, 10)
+mesh = SubResource("CrossX_100_0_1_1Mesh517")
+
+[node name="CrossZ_100_0_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, 1)
+mesh = SubResource("CrossZ_100_0_1_1Mesh518")
+
+[node name="CrossX_100_0_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(103, 0.018, 10)
+mesh = SubResource("CrossX_100_0_1_3Mesh519")
+
+[node name="CrossZ_100_0_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, 3)
+mesh = SubResource("CrossZ_100_0_1_3Mesh520")
+
+[node name="CrossX_100_0_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(105, 0.018, 10)
+mesh = SubResource("CrossX_100_0_1_5Mesh521")
+
+[node name="CrossZ_100_0_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, 5)
+mesh = SubResource("CrossZ_100_0_1_5Mesh522")
+
+[node name="Signal_100_0_-1" type="Entity3D" parent="."]
+position = Vector3(90, 0.16, -12)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_100_0_-1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_100_0_-1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_100_0_-1/Collision"]
+shape = SubResource("PropHull523")
+
+[node name="Signal_100_0_1" type="Entity3D" parent="."]
+position = Vector3(110, 0.16, 12)
+rotation = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_100_0_1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_100_0_1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_100_0_1/Collision"]
+shape = SubResource("PropHull524")
+
+[node name="CrossX_100_100_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(95, 0.018, 90)
+mesh = SubResource("CrossX_100_100__u002d_1__u002d_5Mesh525")
+
+[node name="CrossZ_100_100_-1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, 95)
+mesh = SubResource("CrossZ_100_100__u002d_1__u002d_5Mesh526")
+
+[node name="CrossX_100_100_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(97, 0.018, 90)
+mesh = SubResource("CrossX_100_100__u002d_1__u002d_3Mesh527")
+
+[node name="CrossZ_100_100_-1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, 97)
+mesh = SubResource("CrossZ_100_100__u002d_1__u002d_3Mesh528")
+
+[node name="CrossX_100_100_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(99, 0.018, 90)
+mesh = SubResource("CrossX_100_100__u002d_1__u002d_1Mesh529")
+
+[node name="CrossZ_100_100_-1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, 99)
+mesh = SubResource("CrossZ_100_100__u002d_1__u002d_1Mesh530")
+
+[node name="CrossX_100_100_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(101, 0.018, 90)
+mesh = SubResource("CrossX_100_100__u002d_1_1Mesh531")
+
+[node name="CrossZ_100_100_-1_1" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, 101)
+mesh = SubResource("CrossZ_100_100__u002d_1_1Mesh532")
+
+[node name="CrossX_100_100_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(103, 0.018, 90)
+mesh = SubResource("CrossX_100_100__u002d_1_3Mesh533")
+
+[node name="CrossZ_100_100_-1_3" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, 103)
+mesh = SubResource("CrossZ_100_100__u002d_1_3Mesh534")
+
+[node name="CrossX_100_100_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(105, 0.018, 90)
+mesh = SubResource("CrossX_100_100__u002d_1_5Mesh535")
+
+[node name="CrossZ_100_100_-1_5" type="MeshInstance3D" parent="."]
+position = Vector3(90, 0.018, 105)
+mesh = SubResource("CrossZ_100_100__u002d_1_5Mesh536")
+
+[node name="CrossX_100_100_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(95, 0.018, 110)
+mesh = SubResource("CrossX_100_100_1__u002d_5Mesh537")
+
+[node name="CrossZ_100_100_1_-5" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, 95)
+mesh = SubResource("CrossZ_100_100_1__u002d_5Mesh538")
+
+[node name="CrossX_100_100_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(97, 0.018, 110)
+mesh = SubResource("CrossX_100_100_1__u002d_3Mesh539")
+
+[node name="CrossZ_100_100_1_-3" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, 97)
+mesh = SubResource("CrossZ_100_100_1__u002d_3Mesh540")
+
+[node name="CrossX_100_100_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(99, 0.018, 110)
+mesh = SubResource("CrossX_100_100_1__u002d_1Mesh541")
+
+[node name="CrossZ_100_100_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, 99)
+mesh = SubResource("CrossZ_100_100_1__u002d_1Mesh542")
+
+[node name="CrossX_100_100_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(101, 0.018, 110)
+mesh = SubResource("CrossX_100_100_1_1Mesh543")
+
+[node name="CrossZ_100_100_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, 101)
+mesh = SubResource("CrossZ_100_100_1_1Mesh544")
+
+[node name="CrossX_100_100_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(103, 0.018, 110)
+mesh = SubResource("CrossX_100_100_1_3Mesh545")
+
+[node name="CrossZ_100_100_1_3" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, 103)
+mesh = SubResource("CrossZ_100_100_1_3Mesh546")
+
+[node name="CrossX_100_100_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(105, 0.018, 110)
+mesh = SubResource("CrossX_100_100_1_5Mesh547")
+
+[node name="CrossZ_100_100_1_5" type="MeshInstance3D" parent="."]
+position = Vector3(110, 0.018, 105)
+mesh = SubResource("CrossZ_100_100_1_5Mesh548")
+
+[node name="Signal_100_100_-1" type="Entity3D" parent="."]
+position = Vector3(90, 0.16, 88)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_100_100_-1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_100_100_-1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_100_100_-1/Collision"]
+shape = SubResource("PropHull549")
+
+[node name="Signal_100_100_1" type="Entity3D" parent="."]
+position = Vector3(110, 0.16, 112)
+rotation = Vector3(0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Signal_100_100_1"]
+mesh = ExtResource("Mesh_traffic_signal")
+visibility_range_end = 140
+
+[node name="Collision" type="StaticBody3D" parent="Signal_100_100_1"]
+position = Vector3(0, 2.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Signal_100_100_1/Collision"]
+shape = SubResource("PropHull550")
+
+[node name="Park" parent="." instance=ExtResource("park")]
+
+[node name="Commercial" parent="." instance=ExtResource("commercial")]
+
+[node name="Residential" parent="." instance=ExtResource("residential")]
+
+[node name="Civic" parent="." instance=ExtResource("civic")]

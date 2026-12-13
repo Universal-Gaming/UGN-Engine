@@ -32,6 +32,7 @@ public:
 	static constexpr const char *ORBITAL_COURSE_ID = "orbital_course";
 	static constexpr const char *NEON_DISTRICT_ID = "neon_district";
 	static constexpr const char *AFTERLIGHT_DISTRICT_ID = "afterlight_district";
+	static constexpr const char *EXPLORE_CITY_ID = "explore_city";
 
 	static int get_count();
 	static const Entry &get_entry(int p_index);

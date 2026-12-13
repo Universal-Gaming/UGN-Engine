@@ -1,0 +1,511 @@
+[orb_scene load_steps=41 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/paving.svg" id="Texture_paving"]
+
+[ext_resource type="Prefab" path="res://assets/buildings/terrace_apartments.oscn" id="terrace_apartments"]
+
+[ext_resource type="Prefab" path="res://assets/buildings/copper_lofts.oscn" id="copper_lofts"]
+
+[ext_resource type="Prefab" path="res://assets/buildings/market_hall.oscn" id="market_hall"]
+
+[ext_resource type="Mesh" path="res://assets/meshes/street_tree.obj" id="Mesh_street_tree"]
+
+[ext_resource type="Mesh" path="res://assets/meshes/streetlight.obj" id="Mesh_streetlight"]
+
+[ext_resource type="Mesh" path="res://assets/meshes/bench.obj" id="Mesh_bench"]
+
+[ext_resource type="Mesh" path="res://assets/meshes/trash_can.obj" id="Mesh_trash_can"]
+
+[ext_resource type="Mesh" path="res://assets/meshes/bus_shelter.obj" id="Mesh_bus_shelter"]
+
+[sub_resource type="StandardMaterial3D" id="Material_paving"]
+albedo_color = Color(0.5, 0.5, 0.48, 1)
+roughness = 0.86
+albedo_texture = ExtResource("Texture_paving")
+uv1_triplanar = true
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="SidewalkMesh0"]
+size = Vector3(84, 0.16, 84)
+material = SubResource("Material_paving")
+
+[sub_resource type="BoxShape3D" id="SidewalkMesh0Shape"]
+size = Vector3(84, 0.16, 84)
+
+[sub_resource type="StandardMaterial3D" id="Material_stone"]
+albedo_color = Color(0.6, 0.58, 0.51, 1)
+roughness = 0.86
+
+[sub_resource type="BoxMesh" id="Curb_0__u002d_1Mesh3"]
+size = Vector3(0.28, 0.16, 84)
+material = SubResource("Material_stone")
+
+[sub_resource type="BoxMesh" id="Curb_2__u002d_1Mesh5"]
+size = Vector3(84, 0.16, 0.28)
+material = SubResource("Material_stone")
+
+[sub_resource type="BoxMesh" id="Curb_0_1Mesh6"]
+size = Vector3(0.28, 0.16, 84)
+material = SubResource("Material_stone")
+
+[sub_resource type="BoxMesh" id="Curb_2_1Mesh7"]
+size = Vector3(84, 0.16, 0.28)
+material = SubResource("Material_stone")
+
+[sub_resource type="BoxShape3D" id="PropHull8"]
+size = Vector3(0.44, 3.2, 0.44)
+
+[sub_resource type="BoxShape3D" id="PropHull9"]
+size = Vector3(0.26, 7, 0.26)
+
+[sub_resource type="BoxShape3D" id="PropHull10"]
+size = Vector3(0.44, 3.2, 0.44)
+
+[sub_resource type="BoxShape3D" id="PropHull11"]
+size = Vector3(0.26, 7, 0.26)
+
+[sub_resource type="BoxShape3D" id="PropHull12"]
+size = Vector3(0.44, 3.2, 0.44)
+
+[sub_resource type="BoxShape3D" id="PropHull13"]
+size = Vector3(0.44, 3.2, 0.44)
+
+[sub_resource type="BoxShape3D" id="PropHull14"]
+size = Vector3(0.44, 3.2, 0.44)
+
+[sub_resource type="BoxShape3D" id="PropHull15"]
+size = Vector3(0.26, 7, 0.26)
+
+[sub_resource type="BoxShape3D" id="PropHull16"]
+size = Vector3(0.44, 3.2, 0.44)
+
+[sub_resource type="BoxShape3D" id="PropHull17"]
+size = Vector3(0.26, 7, 0.26)
+
+[sub_resource type="BoxShape3D" id="PropHull18"]
+size = Vector3(0.44, 3.2, 0.44)
+
+[sub_resource type="BoxShape3D" id="PropHull19"]
+size = Vector3(0.44, 3.2, 0.44)
+
+[sub_resource type="BoxShape3D" id="PropHull20"]
+size = Vector3(0.44, 3.2, 0.44)
+
+[sub_resource type="BoxShape3D" id="PropHull21"]
+size = Vector3(0.26, 7, 0.26)
+
+[sub_resource type="BoxShape3D" id="PropHull22"]
+size = Vector3(0.44, 3.2, 0.44)
+
+[sub_resource type="BoxShape3D" id="PropHull23"]
+size = Vector3(0.26, 7, 0.26)
+
+[sub_resource type="BoxShape3D" id="PropHull24"]
+size = Vector3(1.8, 1.2, 0.7)
+
+[sub_resource type="BoxShape3D" id="PropHull25"]
+size = Vector3(0.65, 1, 0.65)
+
+[sub_resource type="BoxShape3D" id="PropHull26"]
+size = Vector3(1.8, 1.2, 0.7)
+
+[sub_resource type="BoxShape3D" id="PropHull27"]
+size = Vector3(0.65, 1, 0.65)
+
+[sub_resource type="BoxShape3D" id="PropHull28"]
+size = Vector3(1.8, 1.2, 0.7)
+
+[sub_resource type="BoxShape3D" id="PropHull29"]
+size = Vector3(0.65, 1, 0.65)
+
+[sub_resource type="BoxShape3D" id="PropHull30"]
+size = Vector3(3.5, 2.8, 1.8)
+
+[node name="Residential" type="Entity3D"]
+
+
+[node name="Sidewalk" type="StaticBody3D" parent="."]
+position = Vector3(-50, 0.08, 50)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Sidewalk"]
+mesh = SubResource("SidewalkMesh0")
+
+[node name="Shape" type="CollisionShape3D" parent="Sidewalk"]
+shape = SubResource("SidewalkMesh0Shape")
+
+[node name="Curb_0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-91.85, 0.08, 50)
+mesh = SubResource("Curb_0__u002d_1Mesh3")
+
+[node name="Curb_2_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-50, 0.08, 8.149999999999999)
+mesh = SubResource("Curb_2__u002d_1Mesh5")
+
+[node name="Curb_0_1" type="MeshInstance3D" parent="."]
+position = Vector3(-8.149999999999999, 0.08, 50)
+mesh = SubResource("Curb_0_1Mesh6")
+
+[node name="Curb_2_1" type="MeshInstance3D" parent="."]
+position = Vector3(-50, 0.08, 91.85)
+mesh = SubResource("Curb_2_1Mesh7")
+
+[node name="JuniperResidences" parent="." instance=ExtResource("terrace_apartments")]
+position = Vector3(-75, 0.16, 33)
+
+[node name="FoundryLofts" parent="." instance=ExtResource("copper_lofts")]
+position = Vector3(-35, 0.16, 30)
+
+[node name="WestApartments" parent="." instance=ExtResource("terrace_apartments")]
+position = Vector3(-73, 0.16, 73)
+
+[node name="CornerGrocer" parent="." instance=ExtResource("market_hall")]
+position = Vector3(-31, 0.16, 73)
+
+[node name="Tree_-1_0" type="Entity3D" parent="."]
+position = Vector3(-82, 0.16, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tree_-1_0"]
+mesh = ExtResource("Mesh_street_tree")
+visibility_range_end = 115
+
+[node name="Collision" type="StaticBody3D" parent="Tree_-1_0"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Tree_-1_0/Collision"]
+shape = SubResource("PropHull8")
+
+[node name="Lamp_-1_0" type="Entity3D" parent="."]
+position = Vector3(-78, 0.16, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Lamp_-1_0"]
+mesh = ExtResource("Mesh_streetlight")
+visibility_range_end = 160
+
+[node name="Collision" type="StaticBody3D" parent="Lamp_-1_0"]
+position = Vector3(0, 3.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp_-1_0/Collision"]
+shape = SubResource("PropHull9")
+
+[node name="Tree_1_0" type="Entity3D" parent="."]
+position = Vector3(-82, 0.16, 88)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tree_1_0"]
+mesh = ExtResource("Mesh_street_tree")
+visibility_range_end = 115
+
+[node name="Collision" type="StaticBody3D" parent="Tree_1_0"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Tree_1_0/Collision"]
+shape = SubResource("PropHull10")
+
+[node name="Lamp_1_0" type="Entity3D" parent="."]
+position = Vector3(-78, 0.16, 88)
+
+[node name="Mesh" type="MeshInstance3D" parent="Lamp_1_0"]
+mesh = ExtResource("Mesh_streetlight")
+visibility_range_end = 160
+
+[node name="Collision" type="StaticBody3D" parent="Lamp_1_0"]
+position = Vector3(0, 3.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp_1_0/Collision"]
+shape = SubResource("PropHull11")
+
+[node name="Tree_-1_1" type="Entity3D" parent="."]
+position = Vector3(-66, 0.16, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tree_-1_1"]
+mesh = ExtResource("Mesh_street_tree")
+visibility_range_end = 115
+
+[node name="Collision" type="StaticBody3D" parent="Tree_-1_1"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Tree_-1_1/Collision"]
+shape = SubResource("PropHull12")
+
+[node name="Tree_1_1" type="Entity3D" parent="."]
+position = Vector3(-66, 0.16, 88)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tree_1_1"]
+mesh = ExtResource("Mesh_street_tree")
+visibility_range_end = 115
+
+[node name="Collision" type="StaticBody3D" parent="Tree_1_1"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Tree_1_1/Collision"]
+shape = SubResource("PropHull13")
+
+[node name="Tree_-1_2" type="Entity3D" parent="."]
+position = Vector3(-50, 0.16, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tree_-1_2"]
+mesh = ExtResource("Mesh_street_tree")
+visibility_range_end = 115
+
+[node name="Collision" type="StaticBody3D" parent="Tree_-1_2"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Tree_-1_2/Collision"]
+shape = SubResource("PropHull14")
+
+[node name="Lamp_-1_2" type="Entity3D" parent="."]
+position = Vector3(-46, 0.16, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Lamp_-1_2"]
+mesh = ExtResource("Mesh_streetlight")
+visibility_range_end = 160
+
+[node name="Collision" type="StaticBody3D" parent="Lamp_-1_2"]
+position = Vector3(0, 3.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp_-1_2/Collision"]
+shape = SubResource("PropHull15")
+
+[node name="Tree_1_2" type="Entity3D" parent="."]
+position = Vector3(-50, 0.16, 88)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tree_1_2"]
+mesh = ExtResource("Mesh_street_tree")
+visibility_range_end = 115
+
+[node name="Collision" type="StaticBody3D" parent="Tree_1_2"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Tree_1_2/Collision"]
+shape = SubResource("PropHull16")
+
+[node name="Lamp_1_2" type="Entity3D" parent="."]
+position = Vector3(-46, 0.16, 88)
+
+[node name="Mesh" type="MeshInstance3D" parent="Lamp_1_2"]
+mesh = ExtResource("Mesh_streetlight")
+visibility_range_end = 160
+
+[node name="Collision" type="StaticBody3D" parent="Lamp_1_2"]
+position = Vector3(0, 3.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp_1_2/Collision"]
+shape = SubResource("PropHull17")
+
+[node name="Tree_-1_3" type="Entity3D" parent="."]
+position = Vector3(-34, 0.16, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tree_-1_3"]
+mesh = ExtResource("Mesh_street_tree")
+visibility_range_end = 115
+
+[node name="Collision" type="StaticBody3D" parent="Tree_-1_3"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Tree_-1_3/Collision"]
+shape = SubResource("PropHull18")
+
+[node name="Tree_1_3" type="Entity3D" parent="."]
+position = Vector3(-34, 0.16, 88)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tree_1_3"]
+mesh = ExtResource("Mesh_street_tree")
+visibility_range_end = 115
+
+[node name="Collision" type="StaticBody3D" parent="Tree_1_3"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Tree_1_3/Collision"]
+shape = SubResource("PropHull19")
+
+[node name="Tree_-1_4" type="Entity3D" parent="."]
+position = Vector3(-18, 0.16, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tree_-1_4"]
+mesh = ExtResource("Mesh_street_tree")
+visibility_range_end = 115
+
+[node name="Collision" type="StaticBody3D" parent="Tree_-1_4"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Tree_-1_4/Collision"]
+shape = SubResource("PropHull20")
+
+[node name="Lamp_-1_4" type="Entity3D" parent="."]
+position = Vector3(-14, 0.16, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Lamp_-1_4"]
+mesh = ExtResource("Mesh_streetlight")
+visibility_range_end = 160
+
+[node name="Collision" type="StaticBody3D" parent="Lamp_-1_4"]
+position = Vector3(0, 3.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp_-1_4/Collision"]
+shape = SubResource("PropHull21")
+
+[node name="Tree_1_4" type="Entity3D" parent="."]
+position = Vector3(-18, 0.16, 88)
+
+[node name="Mesh" type="MeshInstance3D" parent="Tree_1_4"]
+mesh = ExtResource("Mesh_street_tree")
+visibility_range_end = 115
+
+[node name="Collision" type="StaticBody3D" parent="Tree_1_4"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Tree_1_4/Collision"]
+shape = SubResource("PropHull22")
+
+[node name="Lamp_1_4" type="Entity3D" parent="."]
+position = Vector3(-14, 0.16, 88)
+
+[node name="Mesh" type="MeshInstance3D" parent="Lamp_1_4"]
+mesh = ExtResource("Mesh_streetlight")
+visibility_range_end = 160
+
+[node name="Collision" type="StaticBody3D" parent="Lamp_1_4"]
+position = Vector3(0, 3.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp_1_4/Collision"]
+shape = SubResource("PropHull23")
+
+[node name="Bench_0" type="Entity3D" parent="."]
+position = Vector3(-55, 0.16, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Bench_0"]
+mesh = ExtResource("Mesh_bench")
+visibility_range_end = 90
+
+[node name="Collision" type="StaticBody3D" parent="Bench_0"]
+position = Vector3(0, 0.6, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Bench_0/Collision"]
+shape = SubResource("PropHull24")
+
+[node name="Bin_0" type="Entity3D" parent="."]
+position = Vector3(-53, 0.16, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Bin_0"]
+mesh = ExtResource("Mesh_trash_can")
+visibility_range_end = 70
+
+[node name="Collision" type="StaticBody3D" parent="Bin_0"]
+position = Vector3(0, 0.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Bin_0/Collision"]
+shape = SubResource("PropHull25")
+
+[node name="Bench_1" type="Entity3D" parent="."]
+position = Vector3(-51, 0.16, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Bench_1"]
+mesh = ExtResource("Mesh_bench")
+visibility_range_end = 90
+
+[node name="Collision" type="StaticBody3D" parent="Bench_1"]
+position = Vector3(0, 0.6, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Bench_1/Collision"]
+shape = SubResource("PropHull26")
+
+[node name="Bin_1" type="Entity3D" parent="."]
+position = Vector3(-49, 0.16, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Bin_1"]
+mesh = ExtResource("Mesh_trash_can")
+visibility_range_end = 70
+
+[node name="Collision" type="StaticBody3D" parent="Bin_1"]
+position = Vector3(0, 0.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Bin_1/Collision"]
+shape = SubResource("PropHull27")
+
+[node name="Bench_2" type="Entity3D" parent="."]
+position = Vector3(-47, 0.16, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Bench_2"]
+mesh = ExtResource("Mesh_bench")
+visibility_range_end = 90
+
+[node name="Collision" type="StaticBody3D" parent="Bench_2"]
+position = Vector3(0, 0.6, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Bench_2/Collision"]
+shape = SubResource("PropHull28")
+
+[node name="Bin_2" type="Entity3D" parent="."]
+position = Vector3(-45, 0.16, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Bin_2"]
+mesh = ExtResource("Mesh_trash_can")
+visibility_range_end = 70
+
+[node name="Collision" type="StaticBody3D" parent="Bin_2"]
+position = Vector3(0, 0.5, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Bin_2/Collision"]
+shape = SubResource("PropHull29")
+
+[node name="BusStop" type="Entity3D" parent="."]
+position = Vector3(-14, 0.16, 50)
+rotation = Vector3(0, 1.5707963267948966, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BusStop"]
+mesh = ExtResource("Mesh_bus_shelter")
+visibility_range_end = 130
+
+[node name="Collision" type="StaticBody3D" parent="BusStop"]
+position = Vector3(0, 1.4, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BusStop/Collision"]
+shape = SubResource("PropHull30")

@@ -1,0 +1,12 @@
+[orb_resource type="GraphScript" format=3]
+
+[resource]
+base_type = &"Entity3D"
+variables = []
+signals = []
+functions = [
+{"name": "_start", "steps": [
+{"id": 1, "kind": "event", "position": Vector2(40, 60), "parameters": {}},
+{"id": 2, "kind": "print", "position": Vector2(400, 60), "parameters": {"text": "UGN_STARTER_READY:explore-city"}}
+], "wires": [[1, 0, 2, 0]], "frames": []}
+]
