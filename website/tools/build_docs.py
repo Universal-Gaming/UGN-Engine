@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs'
 SOURCE = ROOT / 'docs-source'
-BASE = 'https://universal-gaming.github.io/UGN-Engine/'
+BASE = 'https://engine.universalgaming.us/'
 RELEASE = '0.1.0-preview.4'
 REVISION = '5e996dcbf3e473ec03b5c33dee3399847326ce88'
 
