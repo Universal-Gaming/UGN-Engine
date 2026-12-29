@@ -44,6 +44,7 @@
   <meta name="twitter:image" content="https://engine.universalgaming.us/assets/ugn-approved-logo.png">
   <meta name="twitter:image:alt" content="UGN Engine logo with a purple and cyan hexagonal emblem and orbital rings">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"UGN Engine","url":"https://engine.universalgaming.us/","description":"Meet the UGN desktop game editor. Create 2D and 3D projects, explore the Windows preview and learn with the UGN Engine wiki."}</script>
+<style>#ugn-visit-counter{display:inline-flex;align-items:center;vertical-align:middle;width:max-content;max-width:100%;padding:4px 7px;border:1px solid #514373;border-radius:6px;background:#10162a;color:#e6edff;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:0;white-space:nowrap;pointer-events:none;box-sizing:border-box}#ugn-visit-counter img{display:block;height:20px;width:auto;max-width:100%;object-fit:contain}#ugn-visit-counter[hidden],#ugn-visit-counter [hidden]{display:none!important}</style>
 </head>
 <body class="product-home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,7 +68,7 @@
   <main id="main">
     <section class="hero wrap product-hero" aria-labelledby="hero-heading">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> UGN ENGINE / WINDOWS PREVIEW</p>
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> UGN ENGINE / WINDOWS PREVIEW</p><span id="ugn-visit-counter" title="Total page visits, including repeat visits" hidden><span id="ugn-visit-fallback" role="status">Visits: …</span><img id="ugn-visit-badge" alt="Total page visits, including repeat visits" height="20" referrerpolicy="no-referrer" hidden></span>
         <h1 id="hero-heading">Build worlds<br>that <span>move.</span></h1>
         <p class="hero-description">Bring your next game into view. Start a project, build a scene and shape it in the UGN desktop editor.</p>
         <div class="hero-actions">
@@ -193,5 +194,21 @@
     <div class="footer-top"><a class="brand" href="./" aria-label="UGN Engine home"><img class="approved-mark" src="assets/ugn-approved-logo.png" width="44" height="44" alt=""><span>UGN<span class="brand-light">ENGINE</span></span></a><nav aria-label="Footer navigation"><a href="#wiki">Wiki</a><a href="#wiki/installation">Get started</a><a href="https://universalgaming.us/">UGN Network</a><a href="https://github.com/Universal-Gaming/UGN-Engine/blob/main/LICENSE.md">License &amp; attribution</a></nav></div>
     <div class="footer-bottom"><p>© <span id="year">2026</span> Universal Gaming Network.</p><p>Build worlds that move.</p></div>
   </footer>
-<script defer src="./analytics.js"></script></body>
+<script defer src="./analytics.js"></script><script>
+/* UGN public page-visit counter; no requests on local previews. */
+(function(){
+ const official=location.hostname==="engine.universalgaming.us";
+ const legacy=location.hostname==='universal-gaming.github.io'&&(location.pathname==="/UGN-Engine"||location.pathname.startsWith("/UGN-Engine/"));
+ if(location.protocol!=='https:'||(!official&&!legacy))return;
+ const counter=document.getElementById('ugn-visit-counter'),fallback=document.getElementById('ugn-visit-fallback'),badge=document.getElementById('ugn-visit-badge');
+ if(!counter||!fallback||!badge||badge.hasAttribute('src'))return;
+ counter.hidden=false;
+ const unavailable=()=>{badge.hidden=true;fallback.hidden=false;fallback.textContent='Visits: —';counter.title='Visit counter unavailable';};
+ const timeout=setTimeout(unavailable,10000);
+ badge.onload=()=>{clearTimeout(timeout);badge.hidden=false;fallback.hidden=true;counter.title='Total page visits, including repeat visits';};
+ badge.onerror=()=>{clearTimeout(timeout);unavailable();};
+ badge.src="https://hits.sh/universal-gaming.github.io/UGN-Engine.svg?view=total&style=flat-square&label=Visits&color=4b367f&labelColor=10162a";
+})();
+</script>
+</body>
 </html>
