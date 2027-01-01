@@ -45,8 +45,8 @@
     if (u.protocol !== 'https:') return null;
     const host=u.hostname, path=u.pathname.toLowerCase();
     const invite = (host==='discord.gg' ? path.split('/')[1] : host==='discord.com' && path.startsWith('/invite/') ? path.split('/')[2] : '');
-    const invites = {newgfwxxe5:'ugn_gaming',h5ypngnjcq:'ugn_studios',udkywsyee:'fbnc',nqydzzquwm:'ugn_worlds',apxvuyhugh:'project_extinction'};
-    if (host==='discord.universalgaming.us') return ['discord_join_click','ugn_gaming'];
+    const invites = {newgfwxxe5:'ugn_gaming',h5ypngnjcq:'ugn_studios',udkywsyee:'fbnc',nqydzzquwm:'ugn_gaming','4ea5cvjdqc':'ugn_development',apxvuyhugh:'project_extinction'};
+    if (host==='discord.universalgaming.us') return ['discord_directory_click','ugn_discord_directory'];
     if (host==='studios-discord.universalgaming.us') return ['discord_join_click','ugn_studios'];
     if (invite) return ['discord_join_click',invites[invite] || (invite==='yndcvnudwy' || invite==='zytcjcrm5h' ? 'fbnc' : 'other')];
     if (host==='discord.com' && path==='/oauth2/authorize' && u.searchParams.get('client_id')==='1586280252575981580') return ['game_preview_click','ugn_craft_discord'];
